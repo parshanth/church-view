@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Church View · Scripture</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main class="reader">
+    <header id="controls">
+      <div class="presentation">
+        <div class="output">
+          <button id="display" title="Open the congregation window on an extended display">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="3" width="20" height="14" rx="2"/>
+              <path d="M12 17v4M8 21h8"/>
+            </svg>
+            Second screen
+          </button>
+          <span id="live" role="status">Screen blank</span>
+        </div>
+        <div class="switches">
+          <button id="auto-live" role="switch" aria-checked="false" disabled
+                  title="When on, complete spoken references go live. Manual verse selections always go live.">
+            <span aria-hidden="true"></span>Auto live
+          </button>
+          <button id="blank" disabled title="Clear the second screen and turn off Auto live">Blank</button>
+        </div>
+      </div>
+      <p id="display-help" role="status" hidden></p>
+      <div class="reference">
+        <label>Book
+          <select id="book"><option value="" disabled>—</option></select>
+        </label>
+        <label>Chapter
+          <select id="chapter" aria-keyshortcuts="[" title="Press [ to focus Chapter. Type a number or choose from the list." disabled><option value="">—</option></select>
+        </label>
+        <label>Verse
+          <select id="verse" aria-keyshortcuts="]" title="Press ] to focus Verse. Type or choose a verse to send it live. Enter confirms a spoken verse." disabled><option value="">—</option></select>
+        </label>
+      </div>
+      <div class="verse-nav">
+        <button id="previous" disabled><span aria-hidden="true">‹</span> Previous verse</button>
+        <button id="next" disabled>Next verse <span aria-hidden="true">›</span></button>
+      </div>
+      <div class="actions">
+        <select id="translation" aria-label="Translation">
+          <option value="ta">தமிழ்</option>
+          <option value="en">English</option>
+          <option value="both">தமிழ் + English</option>
+        </select>
+        <button id="microphone" disabled>Stop listening</button>
+        <span id="listening-status" role="status"></span>
+        <button id="fullscreen" aria-label="Toggle full screen" title="Toggle full screen">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>
+          </svg>
+        </button>
+        <a href="/attribution.html" target="_blank" rel="noopener" aria-label="Bible sources" title="Bible sources">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 11v5m0-9v.3"/>
+          </svg>
+        </a>
+        <button id="only-verse" disabled title="Show only the reference and verse. Tap or press Escape to return.">Only verse</button>
+      </div>
+      <p id="message" role="status"></p>
+      <details>
+        <summary>Recognition details</summary>
+        <p id="detected-book"></p>
+        <p id="heard"></p>
+        <p id="recognition-speed"></p>
+        <p id="memory-status"></p>
+        <p id="saved-count">Saved corrections</p>
+        <p>These examples remember matching transcripts. They do not retrain the speech model.</p>
+        <ul id="saved-examples"></ul>
+        <div class="actions">
+        <button id="correct" disabled>Correct recognition</button>
+        <button id="save-correction" hidden>Save example</button>
+        <button id="cancel-correction" hidden>Cancel correction</button>
+        </div>
+        <p id="correction-help" hidden>Choose the correct book, chapter and verse above, then save. The recording and transcript are stored locally.</p>
+      </details>
+    </header>
+    <section id="stage" aria-live="polite" aria-atomic="true">
+      <article id="passage" hidden>
+        <h1 id="reference-title"></h1>
+        <div id="verse-text"></div>
+      </article>
+    </section>
+    <button id="return" hidden>Show controls</button>
+  </main>
+</body>
+</html>

@@ -1,0 +1,104 @@
+[
+  {
+    "sample": {
+      "path": "159_silence.wav",
+      "language": "none",
+      "expected_books": [],
+      "expected_references": [],
+      "category": "negative",
+      "source": "deterministic generated signal"
+    },
+    "decoded": "",
+    "refs": [],
+    "message": "",
+    "seconds": 0.03474045800976455
+  },
+  {
+    "sample": {
+      "path": "160_white_noise.wav",
+      "language": "none",
+      "expected_books": [],
+      "expected_references": [],
+      "category": "negative",
+      "source": "deterministic generated signal"
+    },
+    "decoded": "",
+    "refs": [],
+    "message": "",
+    "seconds": 0.004949374997522682
+  },
+  {
+    "sample": {
+      "path": "161_hum.wav",
+      "language": "none",
+      "expected_books": [],
+      "expected_references": [],
+      "category": "negative",
+      "source": "deterministic generated signal"
+    },
+    "decoded": "",
+    "refs": [],
+    "message": "",
+    "seconds": 0.00461133400676772
+  },
+  {
+    "sample": {
+      "path": "149_ta.aiff",
+      "text": "நாளை காலையில் நாம் எல்லோரும் சந்திப்போம்",
+      "language": "ta",
+      "expected_books": [],
+      "category": "negative",
+      "expected_references": [],
+      "source": "macOS synthetic speech"
+    },
+    "decoded": "நாளைக் காலையில் நாம் எல்லோரும் சந்திப்போம்.",
+    "refs": [],
+    "message": "",
+    "seconds": 1.765964874997735
+  },
+  {
+    "sample": {
+      "path": "150_ta.aiff",
+      "text": "இன்று நல்ல மழை பெய்கிறது",
+      "language": "ta",
+      "expected_books": [],
+      "category": "negative",
+      "expected_references": [],
+      "source": "macOS synthetic speech"
+    },
+    "decoded": "இன்று நல்ல மழைப் பெரிகிறது.",
+    "refs": [],
+    "message": "",
+    "seconds": 1.4279816249909345
+  },
+  {
+    "sample": {
+      "path": "151_ta.aiff",
+      "text": "உங்கள் குடும்பத்திற்காக ஜெபிக்கிறோம்",
+      "language": "ta",
+      "expected_books": [],
+      "category": "negative",
+      "expected_references": [],
+      "source": "macOS synthetic speech"
+    },
+    "decoded": "உங்கள் குடும்பத்திருக்காக எப்பிக்கிறோம்.",
+    "refs": [],
+    "message": "",
+    "seconds": 1.39772016601637
+  },
+  {
+    "sample": {
+      "path": "152_ta.aiff",
+      "text": "நன்றி நன்றி நன்றி நன்றி",
+      "language": "ta",
+      "expected_books": [],
+      "category": "negative",
+      "expected_references": [],
+      "source": "macOS synthetic speech"
+    },
+    "decoded": "நன்றி, நன்றி, நன்றி, நன்றி.",
+    "refs": [],
+    "message": "",
+    "seconds": 1.212696041999152
+  }
+]

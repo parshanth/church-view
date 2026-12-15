@@ -1,0 +1,282 @@
+[
+  {
+    "path": "/tmp/church-john.aiff",
+    "seconds": 0.6059375,
+    "rms": 0.131483793258667,
+    "peak": 0.645782470703125,
+    "engines": [
+      {
+        "model": "anuragshas/wav2vec2-xlsr-53-tamil",
+        "decoded": "ான்",
+        "blank_id": 49,
+        "tokenizer_pad_id": 49,
+        "blank_fraction": 0.8333333134651184,
+        "candidate_count": 66,
+        "frame_count": 30,
+        "top": [
+          {
+            "book": "ஆகாய்",
+            "score": 1.3467447757720947
+          },
+          {
+            "book": "யோவான்",
+            "score": 1.3510991334915161
+          },
+          {
+            "book": "யோனா",
+            "score": 1.362127423286438
+          }
+        ],
+        "latency": 0.12666904198704287
+      },
+      {
+        "model": "facebook/wav2vec2-base-960h",
+        "decoded": "JOHN",
+        "blank_id": 0,
+        "tokenizer_pad_id": 0,
+        "blank_fraction": 0.7666666507720947,
+        "candidate_count": 66,
+        "frame_count": 30,
+        "top": [
+          {
+            "book": "யோனா",
+            "score": 1.0077687501907349
+          },
+          {
+            "book": "யோவான்",
+            "score": 1.1569441556930542
+          },
+          {
+            "book": "யோவேல்",
+            "score": 1.5474848747253418
+          }
+        ],
+        "latency": 0.03663774998858571
+      }
+    ]
+  },
+  {
+    "path": "/tmp/church-john-ta.aiff",
+    "seconds": 0.7520625,
+    "rms": 0.12142181396484375,
+    "peak": 0.46917724609375,
+    "engines": [
+      {
+        "model": "anuragshas/wav2vec2-xlsr-53-tamil",
+        "decoded": "யோவான்",
+        "blank_id": 49,
+        "tokenizer_pad_id": 49,
+        "blank_fraction": 0.7837837934494019,
+        "candidate_count": 66,
+        "frame_count": 37,
+        "top": [
+          {
+            "book": "யோவான்",
+            "score": 0.22308246791362762
+          },
+          {
+            "book": "யோவேல்",
+            "score": 0.6536523103713989
+          },
+          {
+            "book": "யோனா",
+            "score": 0.9385116100311279
+          }
+        ],
+        "latency": 0.06287633301690221
+      },
+      {
+        "model": "facebook/wav2vec2-base-960h",
+        "decoded": "YUMAN",
+        "blank_id": 0,
+        "tokenizer_pad_id": 0,
+        "blank_fraction": 0.8108108043670654,
+        "candidate_count": 66,
+        "frame_count": 37,
+        "top": [
+          {
+            "book": "ரோமர்",
+            "score": 0.46913671493530273
+          },
+          {
+            "book": "யோவான்",
+            "score": 0.60169517993927
+          },
+          {
+            "book": "யோனா",
+            "score": 0.6030281186103821
+          }
+        ],
+        "latency": 0.022383667004760355
+      }
+    ]
+  },
+  {
+    "path": "/tmp/church-reference.aiff",
+    "seconds": 2.08375,
+    "rms": 0.14995047450065613,
+    "peak": 0.691925048828125,
+    "engines": [
+      {
+        "model": "anuragshas/wav2vec2-xlsr-53-tamil",
+        "decoded": "சான் ஷாட்சரதி வேசெக்சீன்",
+        "blank_id": 49,
+        "tokenizer_pad_id": 49,
+        "blank_fraction": 0.6796116232872009,
+        "candidate_count": 66,
+        "frame_count": 103,
+        "top": [
+          {
+            "book": "1 இராஜாக்கள்",
+            "score": 1.2593580484390259
+          },
+          {
+            "book": "1 கொரிந்தியர்",
+            "score": 1.290012240409851
+          },
+          {
+            "book": "1 யோவான்",
+            "score": 1.3077995777130127
+          }
+        ],
+        "latency": 0.10321058300905861
+      },
+      {
+        "model": "facebook/wav2vec2-base-960h",
+        "decoded": "JOHN CHAPTER THREE VERSE SIXTEEN",
+        "blank_id": 0,
+        "tokenizer_pad_id": 0,
+        "blank_fraction": 0.5922330021858215,
+        "candidate_count": 66,
+        "frame_count": 103,
+        "top": [
+          {
+            "book": "1 நாளாகமம்",
+            "score": 2.1347737312316895
+          },
+          {
+            "book": "1 தெசலோனிக்கேயர்",
+            "score": 2.1350302696228027
+          },
+          {
+            "book": "1 பேதுரு",
+            "score": 2.1589267253875732
+          }
+        ],
+        "latency": 0.03889058297500014
+      }
+    ]
+  },
+  {
+    "path": "/tmp/church-reference-ta.aiff",
+    "seconds": 2.946,
+    "rms": 0.14695066213607788,
+    "peak": 0.473175048828125,
+    "engines": [
+      {
+        "model": "anuragshas/wav2vec2-xlsr-53-tamil",
+        "decoded": "யோபான் மூன்றாம் அதிகாரம் பதினாடு வசனம்",
+        "blank_id": 49,
+        "tokenizer_pad_id": 49,
+        "blank_fraction": 0.6734693646430969,
+        "candidate_count": 66,
+        "frame_count": 147,
+        "top": [
+          {
+            "book": "3 யோவான்",
+            "score": 1.669740915298462
+          },
+          {
+            "book": "1 கொரிந்தியர்",
+            "score": 1.6809755563735962
+          },
+          {
+            "book": "யாத்திராகமம்",
+            "score": 1.7234975099563599
+          }
+        ],
+        "latency": 0.12879799999063835
+      },
+      {
+        "model": "facebook/wav2vec2-base-960h",
+        "decoded": "YO VAN MOUN DRAM ADIGADEN PADIN A RIWASANEM",
+        "blank_id": 0,
+        "tokenizer_pad_id": 0,
+        "blank_fraction": 0.6530612111091614,
+        "candidate_count": 66,
+        "frame_count": 147,
+        "top": [
+          {
+            "book": "1 கொரிந்தியர்",
+            "score": 1.1765459775924683
+          },
+          {
+            "book": "புலம்பல்",
+            "score": 1.2307246923446655
+          },
+          {
+            "book": "2 கொரிந்தியர்",
+            "score": 1.2539091110229492
+          }
+        ],
+        "latency": 0.08735366698238067
+      }
+    ]
+  },
+  {
+    "path": "/tmp/church-negative.aiff",
+    "seconds": 2.296875,
+    "rms": 0.17906172573566437,
+    "peak": 0.8116455078125,
+    "engines": [
+      {
+        "model": "anuragshas/wav2vec2-xlsr-53-tamil",
+        "decoded": "ீச்வி மெம்ப்சிபிங் இலாஞ்ச்டு மாழா",
+        "blank_id": 49,
+        "tokenizer_pad_id": 49,
+        "blank_fraction": 0.6140350699424744,
+        "candidate_count": 66,
+        "frame_count": 114,
+        "top": [
+          {
+            "book": "உன்னதப்பாட்டு",
+            "score": 1.241135597229004
+          },
+          {
+            "book": "1 யோவான்",
+            "score": 1.2431981563568115
+          },
+          {
+            "book": "3 யோவான்",
+            "score": 1.2687331438064575
+          }
+        ],
+        "latency": 0.1714384589868132
+      },
+      {
+        "model": "facebook/wav2vec2-base-960h",
+        "decoded": "PLEASE REMEMBER TO BRING YOUR LUNCH TO MORROW",
+        "blank_id": 0,
+        "tokenizer_pad_id": 0,
+        "blank_fraction": 0.3947368562221527,
+        "candidate_count": 66,
+        "frame_count": 114,
+        "top": [
+          {
+            "book": "உன்னதப்பாட்டு",
+            "score": 4.630327224731445
+          },
+          {
+            "book": "1 கொரிந்தியர்",
+            "score": 4.851196765899658
+          },
+          {
+            "book": "புலம்பல்",
+            "score": 4.913485527038574
+          }
+        ],
+        "latency": 0.03919212499749847
+      }
+    ]
+  }
+]

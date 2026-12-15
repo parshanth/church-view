@@ -1,0 +1,564 @@
+{"language": "ta", "text": "ஆதியாகமம்", "category": "book", "book": "Genesis", "id": "prompt-0000"}
+{"language": "ta", "text": "ஆதியாகமம் ஒன்று இரண்டு", "category": "reference", "book": "Genesis", "id": "prompt-0001"}
+{"language": "ta", "text": "யாத்திராகமம்", "category": "book", "book": "Exodus", "id": "prompt-0002"}
+{"language": "ta", "text": "யாத்திராகமம் ஒன்று இரண்டு", "category": "reference", "book": "Exodus", "id": "prompt-0003"}
+{"language": "ta", "text": "லேவியராகமம்", "category": "book", "book": "Leviticus", "id": "prompt-0004"}
+{"language": "ta", "text": "லேவியராகமம் ஒன்று இரண்டு", "category": "reference", "book": "Leviticus", "id": "prompt-0005"}
+{"language": "ta", "text": "எண்ணாகமம்", "category": "book", "book": "Numbers", "id": "prompt-0006"}
+{"language": "ta", "text": "எண்ணாகமம் ஒன்று இரண்டு", "category": "reference", "book": "Numbers", "id": "prompt-0007"}
+{"language": "ta", "text": "உபாகமம்", "category": "book", "book": "Deuteronomy", "id": "prompt-0008"}
+{"language": "ta", "text": "உபாகமம் ஒன்று இரண்டு", "category": "reference", "book": "Deuteronomy", "id": "prompt-0009"}
+{"language": "ta", "text": "யோசுவா", "category": "book", "book": "Joshua", "id": "prompt-0010"}
+{"language": "ta", "text": "யோசுவா ஒன்று இரண்டு", "category": "reference", "book": "Joshua", "id": "prompt-0011"}
+{"language": "ta", "text": "நியாயாதிபதிகள்", "category": "book", "book": "Judges", "id": "prompt-0012"}
+{"language": "ta", "text": "நியாயாதிபதிகள் ஒன்று இரண்டு", "category": "reference", "book": "Judges", "id": "prompt-0013"}
+{"language": "ta", "text": "ரூத்", "category": "book", "book": "Ruth", "id": "prompt-0014"}
+{"language": "ta", "text": "ரூத் ஒன்று இரண்டு", "category": "reference", "book": "Ruth", "id": "prompt-0015"}
+{"language": "ta", "text": "ஒன்று சாமுவேல்", "category": "book", "book": "1 Samuel", "id": "prompt-0016"}
+{"language": "ta", "text": "ஒன்று சாமுவேல் ஒன்று இரண்டு", "category": "reference", "book": "1 Samuel", "id": "prompt-0017"}
+{"language": "ta", "text": "இரண்டு சாமுவேல்", "category": "book", "book": "2 Samuel", "id": "prompt-0018"}
+{"language": "ta", "text": "இரண்டு சாமுவேல் ஒன்று இரண்டு", "category": "reference", "book": "2 Samuel", "id": "prompt-0019"}
+{"language": "ta", "text": "ஒன்று இராஜாக்கள்", "category": "book", "book": "1 Kings", "id": "prompt-0020"}
+{"language": "ta", "text": "ஒன்று இராஜாக்கள் ஒன்று இரண்டு", "category": "reference", "book": "1 Kings", "id": "prompt-0021"}
+{"language": "ta", "text": "இரண்டு இராஜாக்கள்", "category": "book", "book": "2 Kings", "id": "prompt-0022"}
+{"language": "ta", "text": "இரண்டு இராஜாக்கள் ஒன்று இரண்டு", "category": "reference", "book": "2 Kings", "id": "prompt-0023"}
+{"language": "ta", "text": "ஒன்று நாளாகமம்", "category": "book", "book": "1 Chronicles", "id": "prompt-0024"}
+{"language": "ta", "text": "ஒன்று நாளாகமம் ஒன்று இரண்டு", "category": "reference", "book": "1 Chronicles", "id": "prompt-0025"}
+{"language": "ta", "text": "இரண்டு நாளாகமம்", "category": "book", "book": "2 Chronicles", "id": "prompt-0026"}
+{"language": "ta", "text": "இரண்டு நாளாகமம் ஒன்று இரண்டு", "category": "reference", "book": "2 Chronicles", "id": "prompt-0027"}
+{"language": "ta", "text": "எஸ்றா", "category": "book", "book": "Ezra", "id": "prompt-0028"}
+{"language": "ta", "text": "எஸ்றா ஒன்று இரண்டு", "category": "reference", "book": "Ezra", "id": "prompt-0029"}
+{"language": "ta", "text": "நெகேமியா", "category": "book", "book": "Nehemiah", "id": "prompt-0030"}
+{"language": "ta", "text": "நெகேமியா ஒன்று இரண்டு", "category": "reference", "book": "Nehemiah", "id": "prompt-0031"}
+{"language": "ta", "text": "எஸ்தர்", "category": "book", "book": "Esther", "id": "prompt-0032"}
+{"language": "ta", "text": "எஸ்தர் ஒன்று இரண்டு", "category": "reference", "book": "Esther", "id": "prompt-0033"}
+{"language": "ta", "text": "யோபு", "category": "book", "book": "Job", "id": "prompt-0034"}
+{"language": "ta", "text": "யோபு ஒன்று இரண்டு", "category": "reference", "book": "Job", "id": "prompt-0035"}
+{"language": "ta", "text": "சங்கீதம்", "category": "book", "book": "Psalms", "id": "prompt-0036"}
+{"language": "ta", "text": "சங்கீதம் ஒன்று இரண்டு", "category": "reference", "book": "Psalms", "id": "prompt-0037"}
+{"language": "ta", "text": "நீதிமொழிகள்", "category": "book", "book": "Proverbs", "id": "prompt-0038"}
+{"language": "ta", "text": "நீதிமொழிகள் ஒன்று இரண்டு", "category": "reference", "book": "Proverbs", "id": "prompt-0039"}
+{"language": "ta", "text": "பிரசங்கி", "category": "book", "book": "Ecclesiastes", "id": "prompt-0040"}
+{"language": "ta", "text": "பிரசங்கி ஒன்று இரண்டு", "category": "reference", "book": "Ecclesiastes", "id": "prompt-0041"}
+{"language": "ta", "text": "உன்னதப்பாட்டு", "category": "book", "book": "Song of Solomon", "id": "prompt-0042"}
+{"language": "ta", "text": "உன்னதப்பாட்டு ஒன்று இரண்டு", "category": "reference", "book": "Song of Solomon", "id": "prompt-0043"}
+{"language": "ta", "text": "ஏசாயா", "category": "book", "book": "Isaiah", "id": "prompt-0044"}
+{"language": "ta", "text": "ஏசாயா ஒன்று இரண்டு", "category": "reference", "book": "Isaiah", "id": "prompt-0045"}
+{"language": "ta", "text": "எரேமியா", "category": "book", "book": "Jeremiah", "id": "prompt-0046"}
+{"language": "ta", "text": "எரேமியா ஒன்று இரண்டு", "category": "reference", "book": "Jeremiah", "id": "prompt-0047"}
+{"language": "ta", "text": "புலம்பல்", "category": "book", "book": "Lamentations", "id": "prompt-0048"}
+{"language": "ta", "text": "புலம்பல் ஒன்று இரண்டு", "category": "reference", "book": "Lamentations", "id": "prompt-0049"}
+{"language": "ta", "text": "எசேக்கியேல்", "category": "book", "book": "Ezekiel", "id": "prompt-0050"}
+{"language": "ta", "text": "எசேக்கியேல் ஒன்று இரண்டு", "category": "reference", "book": "Ezekiel", "id": "prompt-0051"}
+{"language": "ta", "text": "தானியேல்", "category": "book", "book": "Daniel", "id": "prompt-0052"}
+{"language": "ta", "text": "தானியேல் ஒன்று இரண்டு", "category": "reference", "book": "Daniel", "id": "prompt-0053"}
+{"language": "ta", "text": "ஓசியா", "category": "book", "book": "Hosea", "id": "prompt-0054"}
+{"language": "ta", "text": "ஓசியா ஒன்று இரண்டு", "category": "reference", "book": "Hosea", "id": "prompt-0055"}
+{"language": "ta", "text": "யோவேல்", "category": "book", "book": "Joel", "id": "prompt-0056"}
+{"language": "ta", "text": "யோவேல் ஒன்று இரண்டு", "category": "reference", "book": "Joel", "id": "prompt-0057"}
+{"language": "ta", "text": "ஆமோஸ்", "category": "book", "book": "Amos", "id": "prompt-0058"}
+{"language": "ta", "text": "ஆமோஸ் ஒன்று இரண்டு", "category": "reference", "book": "Amos", "id": "prompt-0059"}
+{"language": "ta", "text": "ஒபதியா", "category": "book", "book": "Obadiah", "id": "prompt-0060"}
+{"language": "ta", "text": "ஒபதியா ஒன்று இரண்டு", "category": "reference", "book": "Obadiah", "id": "prompt-0061"}
+{"language": "ta", "text": "யோனா", "category": "book", "book": "Jonah", "id": "prompt-0062"}
+{"language": "ta", "text": "யோனா ஒன்று இரண்டு", "category": "reference", "book": "Jonah", "id": "prompt-0063"}
+{"language": "ta", "text": "மீகா", "category": "book", "book": "Micah", "id": "prompt-0064"}
+{"language": "ta", "text": "மீகா ஒன்று இரண்டு", "category": "reference", "book": "Micah", "id": "prompt-0065"}
+{"language": "ta", "text": "நாகூம்", "category": "book", "book": "Nahum", "id": "prompt-0066"}
+{"language": "ta", "text": "நாகூம் ஒன்று இரண்டு", "category": "reference", "book": "Nahum", "id": "prompt-0067"}
+{"language": "ta", "text": "ஆபகூக்", "category": "book", "book": "Habakkuk", "id": "prompt-0068"}
+{"language": "ta", "text": "ஆபகூக் ஒன்று இரண்டு", "category": "reference", "book": "Habakkuk", "id": "prompt-0069"}
+{"language": "ta", "text": "செப்பனியா", "category": "book", "book": "Zephaniah", "id": "prompt-0070"}
+{"language": "ta", "text": "செப்பனியா ஒன்று இரண்டு", "category": "reference", "book": "Zephaniah", "id": "prompt-0071"}
+{"language": "ta", "text": "ஆகாய்", "category": "book", "book": "Haggai", "id": "prompt-0072"}
+{"language": "ta", "text": "ஆகாய் ஒன்று இரண்டு", "category": "reference", "book": "Haggai", "id": "prompt-0073"}
+{"language": "ta", "text": "சகரியா", "category": "book", "book": "Zechariah", "id": "prompt-0074"}
+{"language": "ta", "text": "சகரியா ஒன்று இரண்டு", "category": "reference", "book": "Zechariah", "id": "prompt-0075"}
+{"language": "ta", "text": "மல்கியா", "category": "book", "book": "Malachi", "id": "prompt-0076"}
+{"language": "ta", "text": "மல்கியா ஒன்று இரண்டு", "category": "reference", "book": "Malachi", "id": "prompt-0077"}
+{"language": "ta", "text": "மத்தேயு", "category": "book", "book": "Matthew", "id": "prompt-0078"}
+{"language": "ta", "text": "மத்தேயு ஒன்று இரண்டு", "category": "reference", "book": "Matthew", "id": "prompt-0079"}
+{"language": "ta", "text": "மாற்கு", "category": "book", "book": "Mark", "id": "prompt-0080"}
+{"language": "ta", "text": "மாற்கு ஒன்று இரண்டு", "category": "reference", "book": "Mark", "id": "prompt-0081"}
+{"language": "ta", "text": "லூக்கா", "category": "book", "book": "Luke", "id": "prompt-0082"}
+{"language": "ta", "text": "லூக்கா ஒன்று இரண்டு", "category": "reference", "book": "Luke", "id": "prompt-0083"}
+{"language": "ta", "text": "யோவான்", "category": "book", "book": "John", "id": "prompt-0084"}
+{"language": "ta", "text": "யோவான் ஒன்று இரண்டு", "category": "reference", "book": "John", "id": "prompt-0085"}
+{"language": "ta", "text": "அப்போஸ்தலர்", "category": "book", "book": "Acts", "id": "prompt-0086"}
+{"language": "ta", "text": "அப்போஸ்தலர் ஒன்று இரண்டு", "category": "reference", "book": "Acts", "id": "prompt-0087"}
+{"language": "ta", "text": "ரோமர்", "category": "book", "book": "Romans", "id": "prompt-0088"}
+{"language": "ta", "text": "ரோமர் ஒன்று இரண்டு", "category": "reference", "book": "Romans", "id": "prompt-0089"}
+{"language": "ta", "text": "ஒன்று கொரிந்தியர்", "category": "book", "book": "1 Corinthians", "id": "prompt-0090"}
+{"language": "ta", "text": "ஒன்று கொரிந்தியர் ஒன்று இரண்டு", "category": "reference", "book": "1 Corinthians", "id": "prompt-0091"}
+{"language": "ta", "text": "இரண்டு கொரிந்தியர்", "category": "book", "book": "2 Corinthians", "id": "prompt-0092"}
+{"language": "ta", "text": "இரண்டு கொரிந்தியர் ஒன்று இரண்டு", "category": "reference", "book": "2 Corinthians", "id": "prompt-0093"}
+{"language": "ta", "text": "கலாத்தியர்", "category": "book", "book": "Galatians", "id": "prompt-0094"}
+{"language": "ta", "text": "கலாத்தியர் ஒன்று இரண்டு", "category": "reference", "book": "Galatians", "id": "prompt-0095"}
+{"language": "ta", "text": "எபேசியர்", "category": "book", "book": "Ephesians", "id": "prompt-0096"}
+{"language": "ta", "text": "எபேசியர் ஒன்று இரண்டு", "category": "reference", "book": "Ephesians", "id": "prompt-0097"}
+{"language": "ta", "text": "பிலிப்பியர்", "category": "book", "book": "Philippians", "id": "prompt-0098"}
+{"language": "ta", "text": "பிலிப்பியர் ஒன்று இரண்டு", "category": "reference", "book": "Philippians", "id": "prompt-0099"}
+{"language": "ta", "text": "கொலோசெயர்", "category": "book", "book": "Colossians", "id": "prompt-0100"}
+{"language": "ta", "text": "கொலோசெயர் ஒன்று இரண்டு", "category": "reference", "book": "Colossians", "id": "prompt-0101"}
+{"language": "ta", "text": "ஒன்று தெசலோனிக்கேயர்", "category": "book", "book": "1 Thessalonians", "id": "prompt-0102"}
+{"language": "ta", "text": "ஒன்று தெசலோனிக்கேயர் ஒன்று இரண்டு", "category": "reference", "book": "1 Thessalonians", "id": "prompt-0103"}
+{"language": "ta", "text": "இரண்டு தெசலோனிக்கேயர்", "category": "book", "book": "2 Thessalonians", "id": "prompt-0104"}
+{"language": "ta", "text": "இரண்டு தெசலோனிக்கேயர் ஒன்று இரண்டு", "category": "reference", "book": "2 Thessalonians", "id": "prompt-0105"}
+{"language": "ta", "text": "ஒன்று தீமோத்தேயு", "category": "book", "book": "1 Timothy", "id": "prompt-0106"}
+{"language": "ta", "text": "ஒன்று தீமோத்தேயு ஒன்று இரண்டு", "category": "reference", "book": "1 Timothy", "id": "prompt-0107"}
+{"language": "ta", "text": "இரண்டு தீமோத்தேயு", "category": "book", "book": "2 Timothy", "id": "prompt-0108"}
+{"language": "ta", "text": "இரண்டு தீமோத்தேயு ஒன்று இரண்டு", "category": "reference", "book": "2 Timothy", "id": "prompt-0109"}
+{"language": "ta", "text": "தீத்து", "category": "book", "book": "Titus", "id": "prompt-0110"}
+{"language": "ta", "text": "தீத்து ஒன்று இரண்டு", "category": "reference", "book": "Titus", "id": "prompt-0111"}
+{"language": "ta", "text": "பிலேமோன்", "category": "book", "book": "Philemon", "id": "prompt-0112"}
+{"language": "ta", "text": "பிலேமோன் ஒன்று இரண்டு", "category": "reference", "book": "Philemon", "id": "prompt-0113"}
+{"language": "ta", "text": "எபிரெயர்", "category": "book", "book": "Hebrews", "id": "prompt-0114"}
+{"language": "ta", "text": "எபிரெயர் ஒன்று இரண்டு", "category": "reference", "book": "Hebrews", "id": "prompt-0115"}
+{"language": "ta", "text": "யாக்கோபு", "category": "book", "book": "James", "id": "prompt-0116"}
+{"language": "ta", "text": "யாக்கோபு ஒன்று இரண்டு", "category": "reference", "book": "James", "id": "prompt-0117"}
+{"language": "ta", "text": "ஒன்று பேதுரு", "category": "book", "book": "1 Peter", "id": "prompt-0118"}
+{"language": "ta", "text": "ஒன்று பேதுரு ஒன்று இரண்டு", "category": "reference", "book": "1 Peter", "id": "prompt-0119"}
+{"language": "ta", "text": "இரண்டு பேதுரு", "category": "book", "book": "2 Peter", "id": "prompt-0120"}
+{"language": "ta", "text": "இரண்டு பேதுரு ஒன்று இரண்டு", "category": "reference", "book": "2 Peter", "id": "prompt-0121"}
+{"language": "ta", "text": "ஒன்று யோவான்", "category": "book", "book": "1 John", "id": "prompt-0122"}
+{"language": "ta", "text": "ஒன்று யோவான் ஒன்று இரண்டு", "category": "reference", "book": "1 John", "id": "prompt-0123"}
+{"language": "ta", "text": "இரண்டு யோவான்", "category": "book", "book": "2 John", "id": "prompt-0124"}
+{"language": "ta", "text": "இரண்டு யோவான் ஒன்று இரண்டு", "category": "reference", "book": "2 John", "id": "prompt-0125"}
+{"language": "ta", "text": "மூன்று யோவான்", "category": "book", "book": "3 John", "id": "prompt-0126"}
+{"language": "ta", "text": "மூன்று யோவான் ஒன்று இரண்டு", "category": "reference", "book": "3 John", "id": "prompt-0127"}
+{"language": "ta", "text": "யூதா", "category": "book", "book": "Jude", "id": "prompt-0128"}
+{"language": "ta", "text": "யூதா ஒன்று இரண்டு", "category": "reference", "book": "Jude", "id": "prompt-0129"}
+{"language": "ta", "text": "வெளிப்படுத்தின விசேஷம்", "category": "book", "book": "Revelation", "id": "prompt-0130"}
+{"language": "ta", "text": "வெளிப்படுத்தின விசேஷம் ஒன்று இரண்டு", "category": "reference", "book": "Revelation", "id": "prompt-0131"}
+{"language": "ta", "text": "ஒன்று", "category": "number", "number": 1, "id": "prompt-0132"}
+{"language": "ta", "text": "இரண்டு", "category": "number", "number": 2, "id": "prompt-0133"}
+{"language": "ta", "text": "மூன்று", "category": "number", "number": 3, "id": "prompt-0134"}
+{"language": "ta", "text": "நான்கு", "category": "number", "number": 4, "id": "prompt-0135"}
+{"language": "ta", "text": "ஐந்து", "category": "number", "number": 5, "id": "prompt-0136"}
+{"language": "ta", "text": "ஆறு", "category": "number", "number": 6, "id": "prompt-0137"}
+{"language": "ta", "text": "ஏழு", "category": "number", "number": 7, "id": "prompt-0138"}
+{"language": "ta", "text": "எட்டு", "category": "number", "number": 8, "id": "prompt-0139"}
+{"language": "ta", "text": "ஒன்பது", "category": "number", "number": 9, "id": "prompt-0140"}
+{"language": "ta", "text": "பத்து", "category": "number", "number": 10, "id": "prompt-0141"}
+{"language": "ta", "text": "பதினொன்று", "category": "number", "number": 11, "id": "prompt-0142"}
+{"language": "ta", "text": "பன்னிரண்டு", "category": "number", "number": 12, "id": "prompt-0143"}
+{"language": "ta", "text": "பதின்மூன்று", "category": "number", "number": 13, "id": "prompt-0144"}
+{"language": "ta", "text": "பதினான்கு", "category": "number", "number": 14, "id": "prompt-0145"}
+{"language": "ta", "text": "பதினைந்து", "category": "number", "number": 15, "id": "prompt-0146"}
+{"language": "ta", "text": "பதினாறு", "category": "number", "number": 16, "id": "prompt-0147"}
+{"language": "ta", "text": "பதினேழு", "category": "number", "number": 17, "id": "prompt-0148"}
+{"language": "ta", "text": "பதினெட்டு", "category": "number", "number": 18, "id": "prompt-0149"}
+{"language": "ta", "text": "பத்தொன்பது", "category": "number", "number": 19, "id": "prompt-0150"}
+{"language": "ta", "text": "இருபது", "category": "number", "number": 20, "id": "prompt-0151"}
+{"language": "ta", "text": "இருபத்தி ஒன்று", "category": "number", "number": 21, "id": "prompt-0152"}
+{"language": "ta", "text": "இருபத்தி இரண்டு", "category": "number", "number": 22, "id": "prompt-0153"}
+{"language": "ta", "text": "இருபத்தி மூன்று", "category": "number", "number": 23, "id": "prompt-0154"}
+{"language": "ta", "text": "இருபத்தி நான்கு", "category": "number", "number": 24, "id": "prompt-0155"}
+{"language": "ta", "text": "இருபத்தி ஐந்து", "category": "number", "number": 25, "id": "prompt-0156"}
+{"language": "ta", "text": "இருபத்தி ஆறு", "category": "number", "number": 26, "id": "prompt-0157"}
+{"language": "ta", "text": "இருபத்தி ஏழு", "category": "number", "number": 27, "id": "prompt-0158"}
+{"language": "ta", "text": "இருபத்தி எட்டு", "category": "number", "number": 28, "id": "prompt-0159"}
+{"language": "ta", "text": "இருபத்தி ஒன்பது", "category": "number", "number": 29, "id": "prompt-0160"}
+{"language": "ta", "text": "முப்பது", "category": "number", "number": 30, "id": "prompt-0161"}
+{"language": "ta", "text": "முப்பத்தி ஒன்று", "category": "number", "number": 31, "id": "prompt-0162"}
+{"language": "ta", "text": "முப்பத்தி இரண்டு", "category": "number", "number": 32, "id": "prompt-0163"}
+{"language": "ta", "text": "முப்பத்தி மூன்று", "category": "number", "number": 33, "id": "prompt-0164"}
+{"language": "ta", "text": "முப்பத்தி நான்கு", "category": "number", "number": 34, "id": "prompt-0165"}
+{"language": "ta", "text": "முப்பத்தி ஐந்து", "category": "number", "number": 35, "id": "prompt-0166"}
+{"language": "ta", "text": "முப்பத்தி ஆறு", "category": "number", "number": 36, "id": "prompt-0167"}
+{"language": "ta", "text": "முப்பத்தி ஏழு", "category": "number", "number": 37, "id": "prompt-0168"}
+{"language": "ta", "text": "முப்பத்தி எட்டு", "category": "number", "number": 38, "id": "prompt-0169"}
+{"language": "ta", "text": "முப்பத்தி ஒன்பது", "category": "number", "number": 39, "id": "prompt-0170"}
+{"language": "ta", "text": "நாற்பது", "category": "number", "number": 40, "id": "prompt-0171"}
+{"language": "ta", "text": "நாற்பத்தி ஒன்று", "category": "number", "number": 41, "id": "prompt-0172"}
+{"language": "ta", "text": "நாற்பத்தி இரண்டு", "category": "number", "number": 42, "id": "prompt-0173"}
+{"language": "ta", "text": "நாற்பத்தி மூன்று", "category": "number", "number": 43, "id": "prompt-0174"}
+{"language": "ta", "text": "நாற்பத்தி நான்கு", "category": "number", "number": 44, "id": "prompt-0175"}
+{"language": "ta", "text": "நாற்பத்தி ஐந்து", "category": "number", "number": 45, "id": "prompt-0176"}
+{"language": "ta", "text": "நாற்பத்தி ஆறு", "category": "number", "number": 46, "id": "prompt-0177"}
+{"language": "ta", "text": "நாற்பத்தி ஏழு", "category": "number", "number": 47, "id": "prompt-0178"}
+{"language": "ta", "text": "நாற்பத்தி எட்டு", "category": "number", "number": 48, "id": "prompt-0179"}
+{"language": "ta", "text": "நாற்பத்தி ஒன்பது", "category": "number", "number": 49, "id": "prompt-0180"}
+{"language": "ta", "text": "ஐம்பது", "category": "number", "number": 50, "id": "prompt-0181"}
+{"language": "ta", "text": "ஐம்பத்தி ஒன்று", "category": "number", "number": 51, "id": "prompt-0182"}
+{"language": "ta", "text": "ஐம்பத்தி இரண்டு", "category": "number", "number": 52, "id": "prompt-0183"}
+{"language": "ta", "text": "ஐம்பத்தி மூன்று", "category": "number", "number": 53, "id": "prompt-0184"}
+{"language": "ta", "text": "ஐம்பத்தி நான்கு", "category": "number", "number": 54, "id": "prompt-0185"}
+{"language": "ta", "text": "ஐம்பத்தி ஐந்து", "category": "number", "number": 55, "id": "prompt-0186"}
+{"language": "ta", "text": "ஐம்பத்தி ஆறு", "category": "number", "number": 56, "id": "prompt-0187"}
+{"language": "ta", "text": "ஐம்பத்தி ஏழு", "category": "number", "number": 57, "id": "prompt-0188"}
+{"language": "ta", "text": "ஐம்பத்தி எட்டு", "category": "number", "number": 58, "id": "prompt-0189"}
+{"language": "ta", "text": "ஐம்பத்தி ஒன்பது", "category": "number", "number": 59, "id": "prompt-0190"}
+{"language": "ta", "text": "அறுபது", "category": "number", "number": 60, "id": "prompt-0191"}
+{"language": "ta", "text": "அறுபத்தி ஒன்று", "category": "number", "number": 61, "id": "prompt-0192"}
+{"language": "ta", "text": "அறுபத்தி இரண்டு", "category": "number", "number": 62, "id": "prompt-0193"}
+{"language": "ta", "text": "அறுபத்தி மூன்று", "category": "number", "number": 63, "id": "prompt-0194"}
+{"language": "ta", "text": "அறுபத்தி நான்கு", "category": "number", "number": 64, "id": "prompt-0195"}
+{"language": "ta", "text": "அறுபத்தி ஐந்து", "category": "number", "number": 65, "id": "prompt-0196"}
+{"language": "ta", "text": "அறுபத்தி ஆறு", "category": "number", "number": 66, "id": "prompt-0197"}
+{"language": "ta", "text": "அறுபத்தி ஏழு", "category": "number", "number": 67, "id": "prompt-0198"}
+{"language": "ta", "text": "அறுபத்தி எட்டு", "category": "number", "number": 68, "id": "prompt-0199"}
+{"language": "ta", "text": "அறுபத்தி ஒன்பது", "category": "number", "number": 69, "id": "prompt-0200"}
+{"language": "ta", "text": "எழுபது", "category": "number", "number": 70, "id": "prompt-0201"}
+{"language": "ta", "text": "எழுபத்தி ஒன்று", "category": "number", "number": 71, "id": "prompt-0202"}
+{"language": "ta", "text": "எழுபத்தி இரண்டு", "category": "number", "number": 72, "id": "prompt-0203"}
+{"language": "ta", "text": "எழுபத்தி மூன்று", "category": "number", "number": 73, "id": "prompt-0204"}
+{"language": "ta", "text": "எழுபத்தி நான்கு", "category": "number", "number": 74, "id": "prompt-0205"}
+{"language": "ta", "text": "எழுபத்தி ஐந்து", "category": "number", "number": 75, "id": "prompt-0206"}
+{"language": "ta", "text": "எழுபத்தி ஆறு", "category": "number", "number": 76, "id": "prompt-0207"}
+{"language": "ta", "text": "எழுபத்தி ஏழு", "category": "number", "number": 77, "id": "prompt-0208"}
+{"language": "ta", "text": "எழுபத்தி எட்டு", "category": "number", "number": 78, "id": "prompt-0209"}
+{"language": "ta", "text": "எழுபத்தி ஒன்பது", "category": "number", "number": 79, "id": "prompt-0210"}
+{"language": "ta", "text": "எண்பது", "category": "number", "number": 80, "id": "prompt-0211"}
+{"language": "ta", "text": "எண்பத்தி ஒன்று", "category": "number", "number": 81, "id": "prompt-0212"}
+{"language": "ta", "text": "எண்பத்தி இரண்டு", "category": "number", "number": 82, "id": "prompt-0213"}
+{"language": "ta", "text": "எண்பத்தி மூன்று", "category": "number", "number": 83, "id": "prompt-0214"}
+{"language": "ta", "text": "எண்பத்தி நான்கு", "category": "number", "number": 84, "id": "prompt-0215"}
+{"language": "ta", "text": "எண்பத்தி ஐந்து", "category": "number", "number": 85, "id": "prompt-0216"}
+{"language": "ta", "text": "எண்பத்தி ஆறு", "category": "number", "number": 86, "id": "prompt-0217"}
+{"language": "ta", "text": "எண்பத்தி ஏழு", "category": "number", "number": 87, "id": "prompt-0218"}
+{"language": "ta", "text": "எண்பத்தி எட்டு", "category": "number", "number": 88, "id": "prompt-0219"}
+{"language": "ta", "text": "எண்பத்தி ஒன்பது", "category": "number", "number": 89, "id": "prompt-0220"}
+{"language": "ta", "text": "தொண்ணூறு", "category": "number", "number": 90, "id": "prompt-0221"}
+{"language": "ta", "text": "தொண்ணூற்றி ஒன்று", "category": "number", "number": 91, "id": "prompt-0222"}
+{"language": "ta", "text": "தொண்ணூற்றி இரண்டு", "category": "number", "number": 92, "id": "prompt-0223"}
+{"language": "ta", "text": "தொண்ணூற்றி மூன்று", "category": "number", "number": 93, "id": "prompt-0224"}
+{"language": "ta", "text": "தொண்ணூற்றி நான்கு", "category": "number", "number": 94, "id": "prompt-0225"}
+{"language": "ta", "text": "தொண்ணூற்றி ஐந்து", "category": "number", "number": 95, "id": "prompt-0226"}
+{"language": "ta", "text": "தொண்ணூற்றி ஆறு", "category": "number", "number": 96, "id": "prompt-0227"}
+{"language": "ta", "text": "தொண்ணூற்றி ஏழு", "category": "number", "number": 97, "id": "prompt-0228"}
+{"language": "ta", "text": "தொண்ணூற்றி எட்டு", "category": "number", "number": 98, "id": "prompt-0229"}
+{"language": "ta", "text": "தொண்ணூற்றி ஒன்பது", "category": "number", "number": 99, "id": "prompt-0230"}
+{"language": "ta", "text": "நூறு", "category": "number", "number": 100, "id": "prompt-0231"}
+{"language": "ta", "text": "நூற்றி ஒன்று", "category": "number", "number": 101, "id": "prompt-0232"}
+{"language": "ta", "text": "நூற்றி இரண்டு", "category": "number", "number": 102, "id": "prompt-0233"}
+{"language": "ta", "text": "நூற்றி மூன்று", "category": "number", "number": 103, "id": "prompt-0234"}
+{"language": "ta", "text": "நூற்றி நான்கு", "category": "number", "number": 104, "id": "prompt-0235"}
+{"language": "ta", "text": "நூற்றி ஐந்து", "category": "number", "number": 105, "id": "prompt-0236"}
+{"language": "ta", "text": "நூற்றி ஆறு", "category": "number", "number": 106, "id": "prompt-0237"}
+{"language": "ta", "text": "நூற்றி ஏழு", "category": "number", "number": 107, "id": "prompt-0238"}
+{"language": "ta", "text": "நூற்றி எட்டு", "category": "number", "number": 108, "id": "prompt-0239"}
+{"language": "ta", "text": "நூற்றி ஒன்பது", "category": "number", "number": 109, "id": "prompt-0240"}
+{"language": "ta", "text": "நூற்றி பத்து", "category": "number", "number": 110, "id": "prompt-0241"}
+{"language": "ta", "text": "நூற்றி பதினொன்று", "category": "number", "number": 111, "id": "prompt-0242"}
+{"language": "ta", "text": "நூற்றி பன்னிரண்டு", "category": "number", "number": 112, "id": "prompt-0243"}
+{"language": "ta", "text": "நூற்றி பதின்மூன்று", "category": "number", "number": 113, "id": "prompt-0244"}
+{"language": "ta", "text": "நூற்றி பதினான்கு", "category": "number", "number": 114, "id": "prompt-0245"}
+{"language": "ta", "text": "நூற்றி பதினைந்து", "category": "number", "number": 115, "id": "prompt-0246"}
+{"language": "ta", "text": "நூற்றி பதினாறு", "category": "number", "number": 116, "id": "prompt-0247"}
+{"language": "ta", "text": "நூற்றி பதினேழு", "category": "number", "number": 117, "id": "prompt-0248"}
+{"language": "ta", "text": "நூற்றி பதினெட்டு", "category": "number", "number": 118, "id": "prompt-0249"}
+{"language": "ta", "text": "நூற்றி பத்தொன்பது", "category": "number", "number": 119, "id": "prompt-0250"}
+{"language": "ta", "text": "நூற்றி இருபது", "category": "number", "number": 120, "id": "prompt-0251"}
+{"language": "ta", "text": "நூற்றி இருபத்தி ஒன்று", "category": "number", "number": 121, "id": "prompt-0252"}
+{"language": "ta", "text": "நூற்றி இருபத்தி இரண்டு", "category": "number", "number": 122, "id": "prompt-0253"}
+{"language": "ta", "text": "நூற்றி இருபத்தி மூன்று", "category": "number", "number": 123, "id": "prompt-0254"}
+{"language": "ta", "text": "நூற்றி இருபத்தி நான்கு", "category": "number", "number": 124, "id": "prompt-0255"}
+{"language": "ta", "text": "நூற்றி இருபத்தி ஐந்து", "category": "number", "number": 125, "id": "prompt-0256"}
+{"language": "ta", "text": "நூற்றி இருபத்தி ஆறு", "category": "number", "number": 126, "id": "prompt-0257"}
+{"language": "ta", "text": "நூற்றி இருபத்தி ஏழு", "category": "number", "number": 127, "id": "prompt-0258"}
+{"language": "ta", "text": "நூற்றி இருபத்தி எட்டு", "category": "number", "number": 128, "id": "prompt-0259"}
+{"language": "ta", "text": "நூற்றி இருபத்தி ஒன்பது", "category": "number", "number": 129, "id": "prompt-0260"}
+{"language": "ta", "text": "நூற்றி முப்பது", "category": "number", "number": 130, "id": "prompt-0261"}
+{"language": "ta", "text": "நூற்றி முப்பத்தி ஒன்று", "category": "number", "number": 131, "id": "prompt-0262"}
+{"language": "ta", "text": "நூற்றி முப்பத்தி இரண்டு", "category": "number", "number": 132, "id": "prompt-0263"}
+{"language": "ta", "text": "நூற்றி முப்பத்தி மூன்று", "category": "number", "number": 133, "id": "prompt-0264"}
+{"language": "ta", "text": "நூற்றி முப்பத்தி நான்கு", "category": "number", "number": 134, "id": "prompt-0265"}
+{"language": "ta", "text": "நூற்றி முப்பத்தி ஐந்து", "category": "number", "number": 135, "id": "prompt-0266"}
+{"language": "ta", "text": "நூற்றி முப்பத்தி ஆறு", "category": "number", "number": 136, "id": "prompt-0267"}
+{"language": "ta", "text": "நூற்றி முப்பத்தி ஏழு", "category": "number", "number": 137, "id": "prompt-0268"}
+{"language": "ta", "text": "நூற்றி முப்பத்தி எட்டு", "category": "number", "number": 138, "id": "prompt-0269"}
+{"language": "ta", "text": "நூற்றி முப்பத்தி ஒன்பது", "category": "number", "number": 139, "id": "prompt-0270"}
+{"language": "ta", "text": "நூற்றி நாற்பது", "category": "number", "number": 140, "id": "prompt-0271"}
+{"language": "ta", "text": "நூற்றி நாற்பத்தி ஒன்று", "category": "number", "number": 141, "id": "prompt-0272"}
+{"language": "ta", "text": "நூற்றி நாற்பத்தி இரண்டு", "category": "number", "number": 142, "id": "prompt-0273"}
+{"language": "ta", "text": "நூற்றி நாற்பத்தி மூன்று", "category": "number", "number": 143, "id": "prompt-0274"}
+{"language": "ta", "text": "நூற்றி நாற்பத்தி நான்கு", "category": "number", "number": 144, "id": "prompt-0275"}
+{"language": "ta", "text": "நூற்றி நாற்பத்தி ஐந்து", "category": "number", "number": 145, "id": "prompt-0276"}
+{"language": "ta", "text": "நூற்றி நாற்பத்தி ஆறு", "category": "number", "number": 146, "id": "prompt-0277"}
+{"language": "ta", "text": "நூற்றி நாற்பத்தி ஏழு", "category": "number", "number": 147, "id": "prompt-0278"}
+{"language": "ta", "text": "நூற்றி நாற்பத்தி எட்டு", "category": "number", "number": 148, "id": "prompt-0279"}
+{"language": "ta", "text": "நூற்றி நாற்பத்தி ஒன்பது", "category": "number", "number": 149, "id": "prompt-0280"}
+{"language": "ta", "text": "நூற்றி ஐம்பது", "category": "number", "number": 150, "id": "prompt-0281"}
+{"language": "en", "text": "Genesis", "category": "book", "book": "Genesis", "id": "prompt-0282"}
+{"language": "en", "text": "Genesis one two", "category": "reference", "book": "Genesis", "id": "prompt-0283"}
+{"language": "en", "text": "Exodus", "category": "book", "book": "Exodus", "id": "prompt-0284"}
+{"language": "en", "text": "Exodus one two", "category": "reference", "book": "Exodus", "id": "prompt-0285"}
+{"language": "en", "text": "Leviticus", "category": "book", "book": "Leviticus", "id": "prompt-0286"}
+{"language": "en", "text": "Leviticus one two", "category": "reference", "book": "Leviticus", "id": "prompt-0287"}
+{"language": "en", "text": "Numbers", "category": "book", "book": "Numbers", "id": "prompt-0288"}
+{"language": "en", "text": "Numbers one two", "category": "reference", "book": "Numbers", "id": "prompt-0289"}
+{"language": "en", "text": "Deuteronomy", "category": "book", "book": "Deuteronomy", "id": "prompt-0290"}
+{"language": "en", "text": "Deuteronomy one two", "category": "reference", "book": "Deuteronomy", "id": "prompt-0291"}
+{"language": "en", "text": "Joshua", "category": "book", "book": "Joshua", "id": "prompt-0292"}
+{"language": "en", "text": "Joshua one two", "category": "reference", "book": "Joshua", "id": "prompt-0293"}
+{"language": "en", "text": "Judges", "category": "book", "book": "Judges", "id": "prompt-0294"}
+{"language": "en", "text": "Judges one two", "category": "reference", "book": "Judges", "id": "prompt-0295"}
+{"language": "en", "text": "Ruth", "category": "book", "book": "Ruth", "id": "prompt-0296"}
+{"language": "en", "text": "Ruth one two", "category": "reference", "book": "Ruth", "id": "prompt-0297"}
+{"language": "en", "text": "one Samuel", "category": "book", "book": "1 Samuel", "id": "prompt-0298"}
+{"language": "en", "text": "one Samuel one two", "category": "reference", "book": "1 Samuel", "id": "prompt-0299"}
+{"language": "en", "text": "two Samuel", "category": "book", "book": "2 Samuel", "id": "prompt-0300"}
+{"language": "en", "text": "two Samuel one two", "category": "reference", "book": "2 Samuel", "id": "prompt-0301"}
+{"language": "en", "text": "one Kings", "category": "book", "book": "1 Kings", "id": "prompt-0302"}
+{"language": "en", "text": "one Kings one two", "category": "reference", "book": "1 Kings", "id": "prompt-0303"}
+{"language": "en", "text": "two Kings", "category": "book", "book": "2 Kings", "id": "prompt-0304"}
+{"language": "en", "text": "two Kings one two", "category": "reference", "book": "2 Kings", "id": "prompt-0305"}
+{"language": "en", "text": "one Chronicles", "category": "book", "book": "1 Chronicles", "id": "prompt-0306"}
+{"language": "en", "text": "one Chronicles one two", "category": "reference", "book": "1 Chronicles", "id": "prompt-0307"}
+{"language": "en", "text": "two Chronicles", "category": "book", "book": "2 Chronicles", "id": "prompt-0308"}
+{"language": "en", "text": "two Chronicles one two", "category": "reference", "book": "2 Chronicles", "id": "prompt-0309"}
+{"language": "en", "text": "Ezra", "category": "book", "book": "Ezra", "id": "prompt-0310"}
+{"language": "en", "text": "Ezra one two", "category": "reference", "book": "Ezra", "id": "prompt-0311"}
+{"language": "en", "text": "Nehemiah", "category": "book", "book": "Nehemiah", "id": "prompt-0312"}
+{"language": "en", "text": "Nehemiah one two", "category": "reference", "book": "Nehemiah", "id": "prompt-0313"}
+{"language": "en", "text": "Esther", "category": "book", "book": "Esther", "id": "prompt-0314"}
+{"language": "en", "text": "Esther one two", "category": "reference", "book": "Esther", "id": "prompt-0315"}
+{"language": "en", "text": "Job", "category": "book", "book": "Job", "id": "prompt-0316"}
+{"language": "en", "text": "Job one two", "category": "reference", "book": "Job", "id": "prompt-0317"}
+{"language": "en", "text": "Psalms", "category": "book", "book": "Psalms", "id": "prompt-0318"}
+{"language": "en", "text": "Psalms one two", "category": "reference", "book": "Psalms", "id": "prompt-0319"}
+{"language": "en", "text": "Proverbs", "category": "book", "book": "Proverbs", "id": "prompt-0320"}
+{"language": "en", "text": "Proverbs one two", "category": "reference", "book": "Proverbs", "id": "prompt-0321"}
+{"language": "en", "text": "Ecclesiastes", "category": "book", "book": "Ecclesiastes", "id": "prompt-0322"}
+{"language": "en", "text": "Ecclesiastes one two", "category": "reference", "book": "Ecclesiastes", "id": "prompt-0323"}
+{"language": "en", "text": "Song of Solomon", "category": "book", "book": "Song of Solomon", "id": "prompt-0324"}
+{"language": "en", "text": "Song of Solomon one two", "category": "reference", "book": "Song of Solomon", "id": "prompt-0325"}
+{"language": "en", "text": "Isaiah", "category": "book", "book": "Isaiah", "id": "prompt-0326"}
+{"language": "en", "text": "Isaiah one two", "category": "reference", "book": "Isaiah", "id": "prompt-0327"}
+{"language": "en", "text": "Jeremiah", "category": "book", "book": "Jeremiah", "id": "prompt-0328"}
+{"language": "en", "text": "Jeremiah one two", "category": "reference", "book": "Jeremiah", "id": "prompt-0329"}
+{"language": "en", "text": "Lamentations", "category": "book", "book": "Lamentations", "id": "prompt-0330"}
+{"language": "en", "text": "Lamentations one two", "category": "reference", "book": "Lamentations", "id": "prompt-0331"}
+{"language": "en", "text": "Ezekiel", "category": "book", "book": "Ezekiel", "id": "prompt-0332"}
+{"language": "en", "text": "Ezekiel one two", "category": "reference", "book": "Ezekiel", "id": "prompt-0333"}
+{"language": "en", "text": "Daniel", "category": "book", "book": "Daniel", "id": "prompt-0334"}
+{"language": "en", "text": "Daniel one two", "category": "reference", "book": "Daniel", "id": "prompt-0335"}
+{"language": "en", "text": "Hosea", "category": "book", "book": "Hosea", "id": "prompt-0336"}
+{"language": "en", "text": "Hosea one two", "category": "reference", "book": "Hosea", "id": "prompt-0337"}
+{"language": "en", "text": "Joel", "category": "book", "book": "Joel", "id": "prompt-0338"}
+{"language": "en", "text": "Joel one two", "category": "reference", "book": "Joel", "id": "prompt-0339"}
+{"language": "en", "text": "Amos", "category": "book", "book": "Amos", "id": "prompt-0340"}
+{"language": "en", "text": "Amos one two", "category": "reference", "book": "Amos", "id": "prompt-0341"}
+{"language": "en", "text": "Obadiah", "category": "book", "book": "Obadiah", "id": "prompt-0342"}
+{"language": "en", "text": "Obadiah one two", "category": "reference", "book": "Obadiah", "id": "prompt-0343"}
+{"language": "en", "text": "Jonah", "category": "book", "book": "Jonah", "id": "prompt-0344"}
+{"language": "en", "text": "Jonah one two", "category": "reference", "book": "Jonah", "id": "prompt-0345"}
+{"language": "en", "text": "Micah", "category": "book", "book": "Micah", "id": "prompt-0346"}
+{"language": "en", "text": "Micah one two", "category": "reference", "book": "Micah", "id": "prompt-0347"}
+{"language": "en", "text": "Nahum", "category": "book", "book": "Nahum", "id": "prompt-0348"}
+{"language": "en", "text": "Nahum one two", "category": "reference", "book": "Nahum", "id": "prompt-0349"}
+{"language": "en", "text": "Habakkuk", "category": "book", "book": "Habakkuk", "id": "prompt-0350"}
+{"language": "en", "text": "Habakkuk one two", "category": "reference", "book": "Habakkuk", "id": "prompt-0351"}
+{"language": "en", "text": "Zephaniah", "category": "book", "book": "Zephaniah", "id": "prompt-0352"}
+{"language": "en", "text": "Zephaniah one two", "category": "reference", "book": "Zephaniah", "id": "prompt-0353"}
+{"language": "en", "text": "Haggai", "category": "book", "book": "Haggai", "id": "prompt-0354"}
+{"language": "en", "text": "Haggai one two", "category": "reference", "book": "Haggai", "id": "prompt-0355"}
+{"language": "en", "text": "Zechariah", "category": "book", "book": "Zechariah", "id": "prompt-0356"}
+{"language": "en", "text": "Zechariah one two", "category": "reference", "book": "Zechariah", "id": "prompt-0357"}
+{"language": "en", "text": "Malachi", "category": "book", "book": "Malachi", "id": "prompt-0358"}
+{"language": "en", "text": "Malachi one two", "category": "reference", "book": "Malachi", "id": "prompt-0359"}
+{"language": "en", "text": "Matthew", "category": "book", "book": "Matthew", "id": "prompt-0360"}
+{"language": "en", "text": "Matthew one two", "category": "reference", "book": "Matthew", "id": "prompt-0361"}
+{"language": "en", "text": "Mark", "category": "book", "book": "Mark", "id": "prompt-0362"}
+{"language": "en", "text": "Mark one two", "category": "reference", "book": "Mark", "id": "prompt-0363"}
+{"language": "en", "text": "Luke", "category": "book", "book": "Luke", "id": "prompt-0364"}
+{"language": "en", "text": "Luke one two", "category": "reference", "book": "Luke", "id": "prompt-0365"}
+{"language": "en", "text": "John", "category": "book", "book": "John", "id": "prompt-0366"}
+{"language": "en", "text": "John one two", "category": "reference", "book": "John", "id": "prompt-0367"}
+{"language": "en", "text": "Acts", "category": "book", "book": "Acts", "id": "prompt-0368"}
+{"language": "en", "text": "Acts one two", "category": "reference", "book": "Acts", "id": "prompt-0369"}
+{"language": "en", "text": "Romans", "category": "book", "book": "Romans", "id": "prompt-0370"}
+{"language": "en", "text": "Romans one two", "category": "reference", "book": "Romans", "id": "prompt-0371"}
+{"language": "en", "text": "one Corinthians", "category": "book", "book": "1 Corinthians", "id": "prompt-0372"}
+{"language": "en", "text": "one Corinthians one two", "category": "reference", "book": "1 Corinthians", "id": "prompt-0373"}
+{"language": "en", "text": "two Corinthians", "category": "book", "book": "2 Corinthians", "id": "prompt-0374"}
+{"language": "en", "text": "two Corinthians one two", "category": "reference", "book": "2 Corinthians", "id": "prompt-0375"}
+{"language": "en", "text": "Galatians", "category": "book", "book": "Galatians", "id": "prompt-0376"}
+{"language": "en", "text": "Galatians one two", "category": "reference", "book": "Galatians", "id": "prompt-0377"}
+{"language": "en", "text": "Ephesians", "category": "book", "book": "Ephesians", "id": "prompt-0378"}
+{"language": "en", "text": "Ephesians one two", "category": "reference", "book": "Ephesians", "id": "prompt-0379"}
+{"language": "en", "text": "Philippians", "category": "book", "book": "Philippians", "id": "prompt-0380"}
+{"language": "en", "text": "Philippians one two", "category": "reference", "book": "Philippians", "id": "prompt-0381"}
+{"language": "en", "text": "Colossians", "category": "book", "book": "Colossians", "id": "prompt-0382"}
+{"language": "en", "text": "Colossians one two", "category": "reference", "book": "Colossians", "id": "prompt-0383"}
+{"language": "en", "text": "one Thessalonians", "category": "book", "book": "1 Thessalonians", "id": "prompt-0384"}
+{"language": "en", "text": "one Thessalonians one two", "category": "reference", "book": "1 Thessalonians", "id": "prompt-0385"}
+{"language": "en", "text": "two Thessalonians", "category": "book", "book": "2 Thessalonians", "id": "prompt-0386"}
+{"language": "en", "text": "two Thessalonians one two", "category": "reference", "book": "2 Thessalonians", "id": "prompt-0387"}
+{"language": "en", "text": "one Timothy", "category": "book", "book": "1 Timothy", "id": "prompt-0388"}
+{"language": "en", "text": "one Timothy one two", "category": "reference", "book": "1 Timothy", "id": "prompt-0389"}
+{"language": "en", "text": "two Timothy", "category": "book", "book": "2 Timothy", "id": "prompt-0390"}
+{"language": "en", "text": "two Timothy one two", "category": "reference", "book": "2 Timothy", "id": "prompt-0391"}
+{"language": "en", "text": "Titus", "category": "book", "book": "Titus", "id": "prompt-0392"}
+{"language": "en", "text": "Titus one two", "category": "reference", "book": "Titus", "id": "prompt-0393"}
+{"language": "en", "text": "Philemon", "category": "book", "book": "Philemon", "id": "prompt-0394"}
+{"language": "en", "text": "Philemon one two", "category": "reference", "book": "Philemon", "id": "prompt-0395"}
+{"language": "en", "text": "Hebrews", "category": "book", "book": "Hebrews", "id": "prompt-0396"}
+{"language": "en", "text": "Hebrews one two", "category": "reference", "book": "Hebrews", "id": "prompt-0397"}
+{"language": "en", "text": "James", "category": "book", "book": "James", "id": "prompt-0398"}
+{"language": "en", "text": "James one two", "category": "reference", "book": "James", "id": "prompt-0399"}
+{"language": "en", "text": "one Peter", "category": "book", "book": "1 Peter", "id": "prompt-0400"}
+{"language": "en", "text": "one Peter one two", "category": "reference", "book": "1 Peter", "id": "prompt-0401"}
+{"language": "en", "text": "two Peter", "category": "book", "book": "2 Peter", "id": "prompt-0402"}
+{"language": "en", "text": "two Peter one two", "category": "reference", "book": "2 Peter", "id": "prompt-0403"}
+{"language": "en", "text": "one John", "category": "book", "book": "1 John", "id": "prompt-0404"}
+{"language": "en", "text": "one John one two", "category": "reference", "book": "1 John", "id": "prompt-0405"}
+{"language": "en", "text": "two John", "category": "book", "book": "2 John", "id": "prompt-0406"}
+{"language": "en", "text": "two John one two", "category": "reference", "book": "2 John", "id": "prompt-0407"}
+{"language": "en", "text": "three John", "category": "book", "book": "3 John", "id": "prompt-0408"}
+{"language": "en", "text": "three John one two", "category": "reference", "book": "3 John", "id": "prompt-0409"}
+{"language": "en", "text": "Jude", "category": "book", "book": "Jude", "id": "prompt-0410"}
+{"language": "en", "text": "Jude one two", "category": "reference", "book": "Jude", "id": "prompt-0411"}
+{"language": "en", "text": "Revelation", "category": "book", "book": "Revelation", "id": "prompt-0412"}
+{"language": "en", "text": "Revelation one two", "category": "reference", "book": "Revelation", "id": "prompt-0413"}
+{"language": "en", "text": "one", "category": "number", "number": 1, "id": "prompt-0414"}
+{"language": "en", "text": "two", "category": "number", "number": 2, "id": "prompt-0415"}
+{"language": "en", "text": "three", "category": "number", "number": 3, "id": "prompt-0416"}
+{"language": "en", "text": "four", "category": "number", "number": 4, "id": "prompt-0417"}
+{"language": "en", "text": "five", "category": "number", "number": 5, "id": "prompt-0418"}
+{"language": "en", "text": "six", "category": "number", "number": 6, "id": "prompt-0419"}
+{"language": "en", "text": "seven", "category": "number", "number": 7, "id": "prompt-0420"}
+{"language": "en", "text": "eight", "category": "number", "number": 8, "id": "prompt-0421"}
+{"language": "en", "text": "nine", "category": "number", "number": 9, "id": "prompt-0422"}
+{"language": "en", "text": "ten", "category": "number", "number": 10, "id": "prompt-0423"}
+{"language": "en", "text": "eleven", "category": "number", "number": 11, "id": "prompt-0424"}
+{"language": "en", "text": "twelve", "category": "number", "number": 12, "id": "prompt-0425"}
+{"language": "en", "text": "thirteen", "category": "number", "number": 13, "id": "prompt-0426"}
+{"language": "en", "text": "fourteen", "category": "number", "number": 14, "id": "prompt-0427"}
+{"language": "en", "text": "fifteen", "category": "number", "number": 15, "id": "prompt-0428"}
+{"language": "en", "text": "sixteen", "category": "number", "number": 16, "id": "prompt-0429"}
+{"language": "en", "text": "seventeen", "category": "number", "number": 17, "id": "prompt-0430"}
+{"language": "en", "text": "eighteen", "category": "number", "number": 18, "id": "prompt-0431"}
+{"language": "en", "text": "nineteen", "category": "number", "number": 19, "id": "prompt-0432"}
+{"language": "en", "text": "twenty", "category": "number", "number": 20, "id": "prompt-0433"}
+{"language": "en", "text": "twenty one", "category": "number", "number": 21, "id": "prompt-0434"}
+{"language": "en", "text": "twenty two", "category": "number", "number": 22, "id": "prompt-0435"}
+{"language": "en", "text": "twenty three", "category": "number", "number": 23, "id": "prompt-0436"}
+{"language": "en", "text": "twenty four", "category": "number", "number": 24, "id": "prompt-0437"}
+{"language": "en", "text": "twenty five", "category": "number", "number": 25, "id": "prompt-0438"}
+{"language": "en", "text": "twenty six", "category": "number", "number": 26, "id": "prompt-0439"}
+{"language": "en", "text": "twenty seven", "category": "number", "number": 27, "id": "prompt-0440"}
+{"language": "en", "text": "twenty eight", "category": "number", "number": 28, "id": "prompt-0441"}
+{"language": "en", "text": "twenty nine", "category": "number", "number": 29, "id": "prompt-0442"}
+{"language": "en", "text": "thirty", "category": "number", "number": 30, "id": "prompt-0443"}
+{"language": "en", "text": "thirty one", "category": "number", "number": 31, "id": "prompt-0444"}
+{"language": "en", "text": "thirty two", "category": "number", "number": 32, "id": "prompt-0445"}
+{"language": "en", "text": "thirty three", "category": "number", "number": 33, "id": "prompt-0446"}
+{"language": "en", "text": "thirty four", "category": "number", "number": 34, "id": "prompt-0447"}
+{"language": "en", "text": "thirty five", "category": "number", "number": 35, "id": "prompt-0448"}
+{"language": "en", "text": "thirty six", "category": "number", "number": 36, "id": "prompt-0449"}
+{"language": "en", "text": "thirty seven", "category": "number", "number": 37, "id": "prompt-0450"}
+{"language": "en", "text": "thirty eight", "category": "number", "number": 38, "id": "prompt-0451"}
+{"language": "en", "text": "thirty nine", "category": "number", "number": 39, "id": "prompt-0452"}
+{"language": "en", "text": "forty", "category": "number", "number": 40, "id": "prompt-0453"}
+{"language": "en", "text": "forty one", "category": "number", "number": 41, "id": "prompt-0454"}
+{"language": "en", "text": "forty two", "category": "number", "number": 42, "id": "prompt-0455"}
+{"language": "en", "text": "forty three", "category": "number", "number": 43, "id": "prompt-0456"}
+{"language": "en", "text": "forty four", "category": "number", "number": 44, "id": "prompt-0457"}
+{"language": "en", "text": "forty five", "category": "number", "number": 45, "id": "prompt-0458"}
+{"language": "en", "text": "forty six", "category": "number", "number": 46, "id": "prompt-0459"}
+{"language": "en", "text": "forty seven", "category": "number", "number": 47, "id": "prompt-0460"}
+{"language": "en", "text": "forty eight", "category": "number", "number": 48, "id": "prompt-0461"}
+{"language": "en", "text": "forty nine", "category": "number", "number": 49, "id": "prompt-0462"}
+{"language": "en", "text": "fifty", "category": "number", "number": 50, "id": "prompt-0463"}
+{"language": "en", "text": "fifty one", "category": "number", "number": 51, "id": "prompt-0464"}
+{"language": "en", "text": "fifty two", "category": "number", "number": 52, "id": "prompt-0465"}
+{"language": "en", "text": "fifty three", "category": "number", "number": 53, "id": "prompt-0466"}
+{"language": "en", "text": "fifty four", "category": "number", "number": 54, "id": "prompt-0467"}
+{"language": "en", "text": "fifty five", "category": "number", "number": 55, "id": "prompt-0468"}
+{"language": "en", "text": "fifty six", "category": "number", "number": 56, "id": "prompt-0469"}
+{"language": "en", "text": "fifty seven", "category": "number", "number": 57, "id": "prompt-0470"}
+{"language": "en", "text": "fifty eight", "category": "number", "number": 58, "id": "prompt-0471"}
+{"language": "en", "text": "fifty nine", "category": "number", "number": 59, "id": "prompt-0472"}
+{"language": "en", "text": "sixty", "category": "number", "number": 60, "id": "prompt-0473"}
+{"language": "en", "text": "sixty one", "category": "number", "number": 61, "id": "prompt-0474"}
+{"language": "en", "text": "sixty two", "category": "number", "number": 62, "id": "prompt-0475"}
+{"language": "en", "text": "sixty three", "category": "number", "number": 63, "id": "prompt-0476"}
+{"language": "en", "text": "sixty four", "category": "number", "number": 64, "id": "prompt-0477"}
+{"language": "en", "text": "sixty five", "category": "number", "number": 65, "id": "prompt-0478"}
+{"language": "en", "text": "sixty six", "category": "number", "number": 66, "id": "prompt-0479"}
+{"language": "en", "text": "sixty seven", "category": "number", "number": 67, "id": "prompt-0480"}
+{"language": "en", "text": "sixty eight", "category": "number", "number": 68, "id": "prompt-0481"}
+{"language": "en", "text": "sixty nine", "category": "number", "number": 69, "id": "prompt-0482"}
+{"language": "en", "text": "seventy", "category": "number", "number": 70, "id": "prompt-0483"}
+{"language": "en", "text": "seventy one", "category": "number", "number": 71, "id": "prompt-0484"}
+{"language": "en", "text": "seventy two", "category": "number", "number": 72, "id": "prompt-0485"}
+{"language": "en", "text": "seventy three", "category": "number", "number": 73, "id": "prompt-0486"}
+{"language": "en", "text": "seventy four", "category": "number", "number": 74, "id": "prompt-0487"}
+{"language": "en", "text": "seventy five", "category": "number", "number": 75, "id": "prompt-0488"}
+{"language": "en", "text": "seventy six", "category": "number", "number": 76, "id": "prompt-0489"}
+{"language": "en", "text": "seventy seven", "category": "number", "number": 77, "id": "prompt-0490"}
+{"language": "en", "text": "seventy eight", "category": "number", "number": 78, "id": "prompt-0491"}
+{"language": "en", "text": "seventy nine", "category": "number", "number": 79, "id": "prompt-0492"}
+{"language": "en", "text": "eighty", "category": "number", "number": 80, "id": "prompt-0493"}
+{"language": "en", "text": "eighty one", "category": "number", "number": 81, "id": "prompt-0494"}
+{"language": "en", "text": "eighty two", "category": "number", "number": 82, "id": "prompt-0495"}
+{"language": "en", "text": "eighty three", "category": "number", "number": 83, "id": "prompt-0496"}
+{"language": "en", "text": "eighty four", "category": "number", "number": 84, "id": "prompt-0497"}
+{"language": "en", "text": "eighty five", "category": "number", "number": 85, "id": "prompt-0498"}
+{"language": "en", "text": "eighty six", "category": "number", "number": 86, "id": "prompt-0499"}
+{"language": "en", "text": "eighty seven", "category": "number", "number": 87, "id": "prompt-0500"}
+{"language": "en", "text": "eighty eight", "category": "number", "number": 88, "id": "prompt-0501"}
+{"language": "en", "text": "eighty nine", "category": "number", "number": 89, "id": "prompt-0502"}
+{"language": "en", "text": "ninety", "category": "number", "number": 90, "id": "prompt-0503"}
+{"language": "en", "text": "ninety one", "category": "number", "number": 91, "id": "prompt-0504"}
+{"language": "en", "text": "ninety two", "category": "number", "number": 92, "id": "prompt-0505"}
+{"language": "en", "text": "ninety three", "category": "number", "number": 93, "id": "prompt-0506"}
+{"language": "en", "text": "ninety four", "category": "number", "number": 94, "id": "prompt-0507"}
+{"language": "en", "text": "ninety five", "category": "number", "number": 95, "id": "prompt-0508"}
+{"language": "en", "text": "ninety six", "category": "number", "number": 96, "id": "prompt-0509"}
+{"language": "en", "text": "ninety seven", "category": "number", "number": 97, "id": "prompt-0510"}
+{"language": "en", "text": "ninety eight", "category": "number", "number": 98, "id": "prompt-0511"}
+{"language": "en", "text": "ninety nine", "category": "number", "number": 99, "id": "prompt-0512"}
+{"language": "en", "text": "one hundred", "category": "number", "number": 100, "id": "prompt-0513"}
+{"language": "en", "text": "one hundred and one", "category": "number", "number": 101, "id": "prompt-0514"}
+{"language": "en", "text": "one hundred and two", "category": "number", "number": 102, "id": "prompt-0515"}
+{"language": "en", "text": "one hundred and three", "category": "number", "number": 103, "id": "prompt-0516"}
+{"language": "en", "text": "one hundred and four", "category": "number", "number": 104, "id": "prompt-0517"}
+{"language": "en", "text": "one hundred and five", "category": "number", "number": 105, "id": "prompt-0518"}
+{"language": "en", "text": "one hundred and six", "category": "number", "number": 106, "id": "prompt-0519"}
+{"language": "en", "text": "one hundred and seven", "category": "number", "number": 107, "id": "prompt-0520"}
+{"language": "en", "text": "one hundred and eight", "category": "number", "number": 108, "id": "prompt-0521"}
+{"language": "en", "text": "one hundred and nine", "category": "number", "number": 109, "id": "prompt-0522"}
+{"language": "en", "text": "one hundred and ten", "category": "number", "number": 110, "id": "prompt-0523"}
+{"language": "en", "text": "one hundred and eleven", "category": "number", "number": 111, "id": "prompt-0524"}
+{"language": "en", "text": "one hundred and twelve", "category": "number", "number": 112, "id": "prompt-0525"}
+{"language": "en", "text": "one hundred and thirteen", "category": "number", "number": 113, "id": "prompt-0526"}
+{"language": "en", "text": "one hundred and fourteen", "category": "number", "number": 114, "id": "prompt-0527"}
+{"language": "en", "text": "one hundred and fifteen", "category": "number", "number": 115, "id": "prompt-0528"}
+{"language": "en", "text": "one hundred and sixteen", "category": "number", "number": 116, "id": "prompt-0529"}
+{"language": "en", "text": "one hundred and seventeen", "category": "number", "number": 117, "id": "prompt-0530"}
+{"language": "en", "text": "one hundred and eighteen", "category": "number", "number": 118, "id": "prompt-0531"}
+{"language": "en", "text": "one hundred and nineteen", "category": "number", "number": 119, "id": "prompt-0532"}
+{"language": "en", "text": "one hundred and twenty", "category": "number", "number": 120, "id": "prompt-0533"}
+{"language": "en", "text": "one hundred and twenty one", "category": "number", "number": 121, "id": "prompt-0534"}
+{"language": "en", "text": "one hundred and twenty two", "category": "number", "number": 122, "id": "prompt-0535"}
+{"language": "en", "text": "one hundred and twenty three", "category": "number", "number": 123, "id": "prompt-0536"}
+{"language": "en", "text": "one hundred and twenty four", "category": "number", "number": 124, "id": "prompt-0537"}
+{"language": "en", "text": "one hundred and twenty five", "category": "number", "number": 125, "id": "prompt-0538"}
+{"language": "en", "text": "one hundred and twenty six", "category": "number", "number": 126, "id": "prompt-0539"}
+{"language": "en", "text": "one hundred and twenty seven", "category": "number", "number": 127, "id": "prompt-0540"}
+{"language": "en", "text": "one hundred and twenty eight", "category": "number", "number": 128, "id": "prompt-0541"}
+{"language": "en", "text": "one hundred and twenty nine", "category": "number", "number": 129, "id": "prompt-0542"}
+{"language": "en", "text": "one hundred and thirty", "category": "number", "number": 130, "id": "prompt-0543"}
+{"language": "en", "text": "one hundred and thirty one", "category": "number", "number": 131, "id": "prompt-0544"}
+{"language": "en", "text": "one hundred and thirty two", "category": "number", "number": 132, "id": "prompt-0545"}
+{"language": "en", "text": "one hundred and thirty three", "category": "number", "number": 133, "id": "prompt-0546"}
+{"language": "en", "text": "one hundred and thirty four", "category": "number", "number": 134, "id": "prompt-0547"}
+{"language": "en", "text": "one hundred and thirty five", "category": "number", "number": 135, "id": "prompt-0548"}
+{"language": "en", "text": "one hundred and thirty six", "category": "number", "number": 136, "id": "prompt-0549"}
+{"language": "en", "text": "one hundred and thirty seven", "category": "number", "number": 137, "id": "prompt-0550"}
+{"language": "en", "text": "one hundred and thirty eight", "category": "number", "number": 138, "id": "prompt-0551"}
+{"language": "en", "text": "one hundred and thirty nine", "category": "number", "number": 139, "id": "prompt-0552"}
+{"language": "en", "text": "one hundred and forty", "category": "number", "number": 140, "id": "prompt-0553"}
+{"language": "en", "text": "one hundred and forty one", "category": "number", "number": 141, "id": "prompt-0554"}
+{"language": "en", "text": "one hundred and forty two", "category": "number", "number": 142, "id": "prompt-0555"}
+{"language": "en", "text": "one hundred and forty three", "category": "number", "number": 143, "id": "prompt-0556"}
+{"language": "en", "text": "one hundred and forty four", "category": "number", "number": 144, "id": "prompt-0557"}
+{"language": "en", "text": "one hundred and forty five", "category": "number", "number": 145, "id": "prompt-0558"}
+{"language": "en", "text": "one hundred and forty six", "category": "number", "number": 146, "id": "prompt-0559"}
+{"language": "en", "text": "one hundred and forty seven", "category": "number", "number": 147, "id": "prompt-0560"}
+{"language": "en", "text": "one hundred and forty eight", "category": "number", "number": 148, "id": "prompt-0561"}
+{"language": "en", "text": "one hundred and forty nine", "category": "number", "number": 149, "id": "prompt-0562"}
+{"language": "en", "text": "one hundred and fifty", "category": "number", "number": 150, "id": "prompt-0563"}

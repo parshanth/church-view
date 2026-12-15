@@ -1,0 +1,23 @@
+[
+  {
+    "expected": "Genesis 1:2",
+    "model": "large-v3-turbo",
+    "transcript": "இதற்கு தீரனும் இதற்குது",
+    "parsed": [],
+    "seconds": 4.72
+  },
+  {
+    "expected": "2 Chronicles 36:4",
+    "model": "large-v3-turbo",
+    "transcript": "",
+    "parsed": [],
+    "seconds": 0.01
+  },
+  {
+    "expected": "Judges 21:25",
+    "model": "large-v3-turbo",
+    "transcript": "ஞாயதிபதிகள் 21-25",
+    "parsed": [],
+    "seconds": 4.57
+  }
+]

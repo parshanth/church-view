@@ -1,0 +1,20 @@
+[
+  {
+    "spoken": "ஆதியாகமம் நாலு அஞ்சி",
+    "decoded": "ஆதி ஆகமம் நாளு அன்யே.",
+    "references": [],
+    "message": "Need an unambiguous book, chapter and verse."
+  },
+  {
+    "spoken": "யோவான் மூணு பத்தொம்பது",
+    "decoded": "யோவான் 319",
+    "references": [],
+    "message": "Need an unambiguous book, chapter and verse."
+  },
+  {
+    "spoken": "ஆதியாகமம் ஒனு பத்தொம்பது",
+    "decoded": "ஆதி ஆகமம் ஓனுப் பட்டோன்பது",
+    "references": [],
+    "message": "Need an unambiguous book, chapter and verse."
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "decoded": "ஒன்று சாமு வேல்",
+    "before": "Best guess (low confidence): Mark / மாற்கு | Chapter: ? | Verse: ? (unconfirmed)",
+    "after": "Needs review (second recognizer): 1 Samuel / 1 சாமுவேல் | Chapter: ? | Verse: ? (unconfirmed)"
+  },
+  {
+    "decoded": "இரண்டு சாமுவில்",
+    "before": "Best guess (low confidence): Joel / யோவேல் | Chapter: ? | Verse: ? (unconfirmed)",
+    "after": "Needs review (second recognizer): 2 Samuel / 2 சாமுவேல் | Chapter: ? | Verse: ? (unconfirmed)"
+  },
+  {
+    "decoded": "இரண்டு சாமவில்",
+    "before": "Best guess (low confidence): Daniel / தானியேல் | Chapter: ? | Verse: ? (unconfirmed)",
+    "after": "Needs review (second recognizer): 2 Samuel / 2 சாமுவேல் | Chapter: ? | Verse: ? (unconfirmed)"
+  },
+  {
+    "decoded": "இரண்டு சாமுவில்",
+    "before": "Best guess (low confidence): Daniel / தானியேல் | Chapter: ? | Verse: ? (unconfirmed)",
+    "after": "Needs review (second recognizer): 2 Samuel / 2 சாமுவேல் | Chapter: ? | Verse: ? (unconfirmed)"
+  }
+]

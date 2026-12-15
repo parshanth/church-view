@@ -1,0 +1,23 @@
+[
+  {
+    "audio": "/tmp/church-natural-reference-ta.aiff",
+    "language": "ta",
+    "exit_code": 0,
+    "stdout": "Loading local Bible keyword models...\nReference candidate: 1 Samuel 2:3 (verify before projection)\n",
+    "stderr": ""
+  },
+  {
+    "audio": "/tmp/church-samuel-2-3.aiff",
+    "language": "auto",
+    "exit_code": 0,
+    "stdout": "Loading local Bible keyword models...\nKeyword: 1 Samuel / 1 சாமுவேல் | Chapter: ? | Verse: ?\n",
+    "stderr": ""
+  },
+  {
+    "audio": "/tmp/church-best-guess.aiff",
+    "language": "auto",
+    "exit_code": 1,
+    "stdout": "Loading local Bible keyword models...\nPlease specify 1 Samuel or 2 Samuel, then the chapter and verse.\n",
+    "stderr": ""
+  }
+]

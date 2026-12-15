@@ -1,0 +1,38 @@
+[
+  {
+    "audio": "/tmp/church-samuel-2-3.aiff",
+    "ctc": [
+      "ஒன்று சாமுவேல் இடண்டு மூன்று"
+    ],
+    "number_recovery": {
+      "used": true,
+      "decoded": "ஒன்று சாமுவேல் இரண்டு மூன்று",
+      "segments": [
+        {
+          "text": " ஒன்று சாமுவேல் இரண்டு மூன்று",
+          "avg_logprob": -0.21941414365062006,
+          "no_speech_prob": 0.4064696133136749
+        }
+      ],
+      "latency": 1.3097987920045853,
+      "references": [
+        "1 Samuel 2:3"
+      ],
+      "source": "offline_small_second_pass"
+    },
+    "display": "Reference candidate: 1 Samuel 2:3 (verify before projection)",
+    "inference_seconds": 1.5142246249888558
+  },
+  {
+    "audio": "/tmp/church-natural-reference-ta.aiff",
+    "ctc": [
+      "ஒன்னு சாபுவேல் ரேண்டாம் அதிகார மூநாம் பசனம்"
+    ],
+    "number_recovery": {
+      "used": false,
+      "reason": "primary_complete_or_clarification_or_no_speech"
+    },
+    "display": "Reference candidate: 1 Samuel 2:3 (verify before projection)",
+    "inference_seconds": 0.1750020829786081
+  }
+]

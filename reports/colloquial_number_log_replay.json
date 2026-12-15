@@ -1,0 +1,26 @@
+[
+  {
+    "log_line": 71,
+    "ctc": [
+      "அதியாகமவும் நாளு அஞ்சி"
+    ],
+    "number_recovery_text": "ஆதியாகமும் நாலு அஞ்சி",
+    "previous_display": "Book or numbers unclear. Please repeat the book, chapter and verse.",
+    "new_references": [
+      "Genesis 4:5"
+    ],
+    "message": ""
+  },
+  {
+    "log_line": 72,
+    "ctc": [
+      "அதியாகமம் நாளு அஞ்சி"
+    ],
+    "number_recovery_text": "ஆதியாக அம் நாலு அஞ்சி",
+    "previous_display": "Needs review: Genesis / ஆதியாகமம் | Chapter: 4 | Verse: ?",
+    "new_references": [
+      "Genesis 4:5"
+    ],
+    "message": ""
+  }
+]

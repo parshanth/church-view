@@ -1,0 +1,14 @@
+[
+  {
+    "mode": "best_guess",
+    "return_code": 1,
+    "stdout": "Loading local Bible keyword models...\nBest guess [ta, low confidence]: 2 Samuel / 2 சாமுவேல் | Chapter: 2 | Verse: 3 (unconfirmed)\n",
+    "stderr": ""
+  },
+  {
+    "mode": "strict",
+    "return_code": 1,
+    "stdout": "Loading local Bible keyword models...\n",
+    "stderr": ""
+  }
+]

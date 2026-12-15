@@ -1,0 +1,12 @@
+{
+  "en_kjv.json": {
+    "sha256": "f627b3c24a617013a4514ab24b6dd1bb305b09af237994c018f74cb9c7e71f41",
+    "source": "https://raw.githubusercontent.com/thiagobodruk/bible/master/json/en_kjv.json",
+    "downloaded": "2026-12-13"
+  },
+  "ta_irvtam.json": {
+    "sha256": "907e315989ae6a197b767ef4941326179f8166686da454275a92e1eb613cee51",
+    "source": "https://raw.githubusercontent.com/thiagobodruk/bible/master/json/ta_irvtam.json",
+    "downloaded": "2026-12-13"
+  }
+}

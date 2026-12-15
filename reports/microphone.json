@@ -1,0 +1,25 @@
+{
+  "device": {
+    "name": "MacBook Air Microphone",
+    "index": 1,
+    "hostapi": 0,
+    "max_input_channels": 1,
+    "max_output_channels": 0,
+    "default_low_input_latency": 0.042854166666666665,
+    "default_low_output_latency": 0.01,
+    "default_high_input_latency": 0.0521875,
+    "default_high_output_latency": 0.1,
+    "default_samplerate": 48000.0
+  },
+  "requested_sample_rate": 16000,
+  "frame_ms": 30,
+  "frames": 100,
+  "duration_seconds": 3.1486630419967696,
+  "peak": 0.102081298828125,
+  "median_frame_rms": 0.016627313569188118,
+  "voiced_frames": 23,
+  "overflow_frames": 0,
+  "clipped_frames": 0,
+  "recording_saved": false,
+  "note": "Quiet input is not a recognition benchmark. Speak during this probe to test speech amplitude/VAD."
+}

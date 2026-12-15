@@ -1,0 +1,120 @@
+[
+  {
+    "sample": "English synthetic John 3:16",
+    "result": {
+      "duration": 2.08375,
+      "rms": 0.14995047450065613,
+      "peak": 0.691925048828125,
+      "models": [
+        {
+          "language": "en",
+          "latency": 0.9474821250187233,
+          "blank_fraction": 0.6504065040650406,
+          "frames": 123,
+          "matches": [
+            {
+              "book": "John",
+              "tamil": "யோவான்",
+              "language": "en",
+              "start": 0.0221239837398374,
+              "end": 0.22405487804878055,
+              "status": "accepted",
+              "evidence": "exact_acoustic_keyword",
+              "similarity": 100.0,
+              "acoustic_gap": 0.0
+            }
+          ],
+          "decoded": "JOHN CHAPTER THREE VERSE SIXTEEN",
+          "decisions": [
+            {
+              "text": "JOHN",
+              "book": "John",
+              "similarity": 100.0,
+              "margin": 33.33333333333333,
+              "acoustic_gap": 0.0,
+              "status": "accepted"
+            }
+          ]
+        }
+      ],
+      "latency": 0.9479589580150787,
+      "reason": "matched",
+      "final_matches": [
+        {
+          "book": "John",
+          "tamil": "யோவான்",
+          "language": "en",
+          "start": 0.0221239837398374,
+          "end": 0.22405487804878055,
+          "status": "accepted",
+          "evidence": "exact_acoustic_keyword",
+          "similarity": 100.0,
+          "acoustic_gap": 0.0
+        }
+      ],
+      "reference_candidates": [
+        "John 3:16"
+      ],
+      "clarification": ""
+    }
+  },
+  {
+    "sample": "Tamil synthetic 1 Samuel 2:3",
+    "result": {
+      "duration": 3.086,
+      "rms": 0.15340682864189148,
+      "peak": 0.4736328125,
+      "models": [
+        {
+          "language": "ta",
+          "latency": 0.20681433400022797,
+          "blank_fraction": 0.6896551724137931,
+          "frames": 174,
+          "matches": [
+            {
+              "book": "1 Samuel",
+              "tamil": "1 சாமுவேல்",
+              "language": "ta",
+              "start": 0.0,
+              "end": 0.901896551724138,
+              "status": "accepted",
+              "evidence": "exact_acoustic_keyword",
+              "similarity": 100.0,
+              "acoustic_gap": 0.0
+            }
+          ],
+          "decoded": "ஒன்னு சாமுவேல் ரேண்டாம் அதிகார மூநாம் பசனம்",
+          "decisions": [
+            {
+              "text": "ஒன்னு சாமுவேல்",
+              "book": "1 Samuel",
+              "similarity": 100.0,
+              "margin": 38.72909698996655,
+              "acoustic_gap": 0.0,
+              "status": "accepted"
+            }
+          ]
+        }
+      ],
+      "latency": 0.20691974999499507,
+      "reason": "matched",
+      "final_matches": [
+        {
+          "book": "1 Samuel",
+          "tamil": "1 சாமுவேல்",
+          "language": "ta",
+          "start": 0.0,
+          "end": 0.901896551724138,
+          "status": "accepted",
+          "evidence": "exact_acoustic_keyword",
+          "similarity": 100.0,
+          "acoustic_gap": 0.0
+        }
+      ],
+      "reference_candidates": [
+        "1 Samuel 2:3"
+      ],
+      "clarification": ""
+    }
+  }
+]

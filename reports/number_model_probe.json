@@ -1,0 +1,74 @@
+[
+  {
+    "model": "small",
+    "audio": "/tmp/church-samuel-2-3.aiff",
+    "segments": [
+      {
+        "text": " ஒன்று சாமுவேல் இரண்டு மூன்று",
+        "avg_logprob": -0.17352937989764744,
+        "no_speech": 0.8196382522583008
+      }
+    ],
+    "seconds": 1.3223393330117688
+  },
+  {
+    "model": "small",
+    "audio": "/tmp/church-natural-reference-ta.aiff",
+    "segments": [
+      {
+        "text": " ஒன்னு சாமுவேல் இரண்டாம் அதிகாரம் மூனாம் வசனம்.",
+        "avg_logprob": -0.24892021715641022,
+        "no_speech": 0.6256103515625
+      }
+    ],
+    "seconds": 1.420610500004841
+  },
+  {
+    "model": "small",
+    "audio": "/tmp/church-best-guess.aiff",
+    "segments": [
+      {
+        "text": " இரண்டு சாமுவேல் இரண்டாம் அதிகாரம் மூனாம் வசனம்.",
+        "avg_logprob": -0.21825863314526422,
+        "no_speech": 0.7075926661491394
+      }
+    ],
+    "seconds": 1.4249655829917174
+  },
+  {
+    "model": "large-v3-turbo",
+    "audio": "/tmp/church-samuel-2-3.aiff",
+    "segments": [
+      {
+        "text": " ஒன்று சாமுவேல் இரண்டு மூன்று",
+        "avg_logprob": -0.2321612283035561,
+        "no_speech": 2.696709543670295e-06
+      }
+    ],
+    "seconds": 4.627585916983662
+  },
+  {
+    "model": "large-v3-turbo",
+    "audio": "/tmp/church-natural-reference-ta.aiff",
+    "segments": [
+      {
+        "text": " 9. சாமுவேல் 2. அதிகாரம் 3. வசனம்",
+        "avg_logprob": -0.30165750881036124,
+        "no_speech": 5.599428277491825e-06
+      }
+    ],
+    "seconds": 4.6485562499728985
+  },
+  {
+    "model": "large-v3-turbo",
+    "audio": "/tmp/church-best-guess.aiff",
+    "segments": [
+      {
+        "text": " ரெண்டு சாமுவேல் ரெண்டாம் அதிகாரம் மூனாம் வசனம்.",
+        "avg_logprob": -0.23988970670294255,
+        "no_speech": 2.0509969544946216e-06
+      }
+    ],
+    "seconds": 4.865497457998572
+  }
+]

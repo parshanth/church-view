@@ -1,0 +1,23 @@
+[
+  {
+    "audio": "/tmp/church-samuel-2-3.aiff",
+    "text": "",
+    "refs": [],
+    "message": "Need an unambiguous book, chapter and verse.",
+    "seconds": 1.3148489579907618
+  },
+  {
+    "audio": "/tmp/church-natural-reference-ta.aiff",
+    "text": "",
+    "refs": [],
+    "message": "Need an unambiguous book, chapter and verse.",
+    "seconds": 1.4456700840091798
+  },
+  {
+    "audio": "/tmp/church-best-guess.aiff",
+    "text": "",
+    "refs": [],
+    "message": "Need an unambiguous book, chapter and verse.",
+    "seconds": 1.4286705830018036
+  }
+]

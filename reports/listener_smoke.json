@@ -1,0 +1,9 @@
+{
+  "startup": [
+    "Loading local Bible keyword models...",
+    "Listening for Bible keywords. A keyword alone does not project a verse. Ctrl+C stops."
+  ],
+  "shutdown_output": "Church View stopped.",
+  "stderr": "",
+  "exit_code": 0
+}

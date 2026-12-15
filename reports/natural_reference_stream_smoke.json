@@ -1,0 +1,32 @@
+[
+  {
+    "decoded": [
+      "ஒன்னு சாகுவேல் ரேண்டாம் அதிகார மூநாம் பசனம்"
+    ],
+    "matches": [
+      {
+        "book": "1 Samuel",
+        "tamil": "1 சாமுவேல்",
+        "language": "ta",
+        "start": 0.0,
+        "end": 1.0875739644970415,
+        "status": "review",
+        "evidence": "approximate_keyword_needs_review",
+        "similarity": 92.05128205128204,
+        "acoustic_gap": 0.12714549211355355
+      }
+    ],
+    "references": [
+      "1 Samuel 2:3"
+    ],
+    "clarification": ""
+  },
+  {
+    "decoded": [
+      "அம்பசனம்"
+    ],
+    "matches": [],
+    "references": [],
+    "clarification": ""
+  }
+]

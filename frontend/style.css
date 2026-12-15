@@ -1,0 +1,220 @@
+:root {
+  color-scheme: dark;
+  background: #080808;
+  color: #f7f6f2;
+  font: 100%/1.5 system-ui, sans-serif;
+  --accent: #efd3a0;
+  --edge: #343434;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+a { color: var(--accent); }
+main { max-width: 72rem; margin: auto; padding: 1.5rem; }
+
+.reader {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-width: 90rem;
+  padding: clamp(1rem, 3vw, 3rem);
+}
+
+#controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem 2rem;
+}
+
+.reference {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 7rem 6rem;
+  gap: .75rem;
+  flex: 1 1 32rem;
+  min-width: 0;
+}
+
+label {
+  display: grid;
+  gap: .4rem;
+  min-width: 0;
+  color: #bdbdbd;
+  font-size: .875rem;
+  font-weight: 500;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+  max-width: 100%;
+}
+
+button, select, .actions a {
+  background: #181818;
+  color: #f7f6f2;
+  border: 1px solid var(--edge);
+  border-radius: .65rem;
+  min-height: 3rem;
+  padding: .5rem .75rem;
+  font: 500 1rem/1.4 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+select {
+  appearance: none;
+  min-width: 0;
+  max-width: 100%;
+  padding-right: 2.1rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23bdbdbd' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right .75rem center;
+  background-size: 1rem;
+  text-overflow: ellipsis;
+}
+.reference select { width: 100%; font-size: 1.125rem; }
+.actions a, .actions button { display: grid; place-items: center; }
+svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+:disabled { opacity: .55; cursor: default; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+button:enabled:hover, select:enabled:hover, .actions a:hover { background-color: #272727; }
+#only-verse { color: var(--accent); border-color: #736349; padding-inline: 1rem; }
+#listen[aria-pressed="true"] { color: #ff9999; border-color: #944545; background: #311818; }
+#message { flex-basis: 100%; color: var(--accent); margin: 0; overflow-wrap: anywhere; }
+#message:empty { display: none; }
+
+.presentation, .output, .switches, #display, #auto-live {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .65rem;
+}
+.presentation {
+  width: 100%;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--edge);
+  padding-bottom: 1rem;
+}
+#live, #listening-status { color: #bbb; font-size: .9rem; }
+#live.on, #microphone[aria-pressed="true"] { color: #95e9b3; }
+#auto-live { background: transparent; border: 0; }
+#auto-live span {
+  width: 2.5rem;
+  padding: 3px;
+  border-radius: 2rem;
+  background: #555;
+}
+#auto-live span::before {
+  content: "";
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  background: white;
+  border-radius: 50%;
+}
+#auto-live[aria-checked="true"] span { background: #23814a; }
+#auto-live[aria-checked="true"] span::before { margin-left: auto; }
+.reference select:focus { border-color: var(--accent); box-shadow: 0 0 0 2px #efd3a033; }
+.reference select.typing { color: var(--accent); }
+.verse-nav { display: flex; gap: .5rem; flex-wrap: wrap; }
+.verse-nav button {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  color: var(--accent);
+  border-color: #63543d;
+}
+.verse-nav span { font-size: 1.5rem; line-height: 1; }
+@media (max-width: 42rem) {
+  .verse-nav { width: 100%; }
+  .verse-nav button { flex: 1 1 auto; justify-content: center; padding-inline: .45rem; }
+}
+#display-help { margin: 0; color: var(--accent); flex-basis: 100%; }
+#detected-book:empty, #listening-status:empty { display: none; }
+#controls summary { cursor: pointer; color: #bbb; padding-block: .75rem; }
+#controls details { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 42rem) {
+  .output, .switches { width: 100%; justify-content: space-between; }
+  .switches { gap: .4rem; }
+  #auto-live, #blank { padding-inline: .55rem; }
+  #auto-live { padding-left: 0; }
+}
+
+#stage {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding-block: clamp(2rem, 6vh, 5rem);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+#passage { width: 100%; max-width: 68rem; min-width: 0; }
+#reference-title {
+  color: var(--accent);
+  font-size: clamp(1.25rem, 2vw, 2rem);
+  font-weight: 550;
+  line-height: 1.45;
+  margin: 0 0 1.2em;
+}
+
+#verse-text p {
+  font: 400 clamp(1.5rem, 3.2vw, 3rem)/1.8 Georgia, "Tamil MN", "Noto Serif Tamil", serif;
+  margin: 0;
+  text-wrap: balance;
+}
+
+#verse-text p[lang="en"] { line-height: 1.45; }
+#verse-text p + p { margin-top: 1em; }
+.reader.verse-only { max-width: none; }
+.verse-only #stage { padding-block: 0; }
+.verse-only #passage { max-width: 86vw; }
+.verse-only #reference-title { font-size: clamp(1.4rem, 2.4vw, 3rem); }
+.verse-only #verse-text p { font-size: clamp(1.65rem, 3.9vw, 5rem); }
+
+#return { position: fixed; top: 1rem; right: 1rem; }
+.projector {
+  display: grid;
+  place-items: center;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  text-align: center;
+  user-select: none;
+  background: #000;
+}
+:fullscreen .projector { cursor: none; }
+.projector #passage { width: 90vw; max-width: none; padding: 0; overflow-wrap: anywhere; }
+.projector #reference-title { font-size: .68em; margin-bottom: .8em; }
+.projector #verse-text p { font-size: 1em; line-height: 1.6; }
+.projector #verse-text p[lang="en"] { line-height: 1.32; }
+.projector #verse-text p + p { margin-top: .5em; }
+#return:not(:focus-visible) {
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+
+@media (max-width: 36rem) {
+  .reference { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reference label:first-child { grid-column: 1 / -1; }
+  .actions { width: 100%; }
+  #translation { flex: 1 1 8rem; }
+  #only-verse { flex: 1 1 auto; }
+}

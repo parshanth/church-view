@@ -1,0 +1,235 @@
+[
+  {
+    "spoken": "ஒன்னு சாமுவேல்",
+    "matches": [
+      {
+        "book": "1 Samuel",
+        "tamil": "1 சாமுவேல்",
+        "language": "ta",
+        "start": 0.0,
+        "end": 1.147125,
+        "status": "accepted",
+        "evidence": "exact_acoustic_keyword",
+        "similarity": 100.0,
+        "acoustic_gap": 0.0
+      }
+    ],
+    "diagnostics": {
+      "duration": 1.147125,
+      "rms": 0.1501486748456955,
+      "peak": 0.527801513671875,
+      "models": [
+        {
+          "language": "ta",
+          "latency": 0.15138512500561774,
+          "blank_fraction": 0.7792207792207793,
+          "frames": 77,
+          "matches": [
+            {
+              "book": "1 Samuel",
+              "tamil": "1 சாமுவேல்",
+              "language": "ta",
+              "start": 0.0,
+              "end": 1.147125,
+              "status": "accepted",
+              "evidence": "exact_acoustic_keyword",
+              "similarity": 100.0,
+              "acoustic_gap": 0.0
+            }
+          ],
+          "decoded": "ஒன்னு சாமுவேல்",
+          "decisions": [
+            {
+              "text": "ஒன்னு சாமுவேல்",
+              "book": "1 Samuel",
+              "similarity": 100.0,
+              "margin": 38.72909698996655,
+              "acoustic_gap": 0.0,
+              "status": "accepted"
+            }
+          ]
+        }
+      ],
+      "latency": 0.15151308401254937,
+      "reason": "matched"
+    }
+  },
+  {
+    "spoken": "ரெண்டு சாமுவேல்",
+    "matches": [],
+    "diagnostics": {
+      "duration": 1.185625,
+      "rms": 0.14301635324954987,
+      "peak": 0.517242431640625,
+      "models": [
+        {
+          "language": "ta",
+          "latency": 0.0905101659882348,
+          "blank_fraction": 0.7341772151898734,
+          "frames": 79,
+          "matches": [],
+          "decoded": "ரரேண்டு சாமுவேல்",
+          "decisions": [
+            {
+              "text": "ரரேண்டு சாமுவேல்",
+              "book": "Revelation",
+              "acoustic_gap": 6.511985965073109,
+              "acoustic_margin": 1.7522748932242393,
+              "status": "rejected",
+              "reason": "insufficient_acoustic_separation"
+            }
+          ]
+        }
+      ],
+      "latency": 0.09059370800969191,
+      "reason": "no_supported_keyword"
+    }
+  },
+  {
+    "spoken": "ஒண்ணு பேதுரு",
+    "matches": [],
+    "diagnostics": {
+      "duration": 1.0310625,
+      "rms": 0.14243493974208832,
+      "peak": 0.489227294921875,
+      "models": [
+        {
+          "language": "ta",
+          "latency": 0.08615979200112633,
+          "blank_fraction": 0.7605633802816901,
+          "frames": 71,
+          "matches": [],
+          "decoded": "ஒண்ணு பேய்துடு",
+          "decisions": [
+            {
+              "text": "ஒண்ணு பேய்துடு",
+              "book": "1 Peter",
+              "similarity": 83.33333333333334,
+              "margin": 23.985507246376827,
+              "acoustic_gap": 2.026567990129644,
+              "status": "review"
+            },
+            {
+              "text": "ஒண்ணு பேய்துடு",
+              "book": "1 Peter",
+              "acoustic_gap": 2.026567990129644,
+              "acoustic_margin": 2.7079401507522123,
+              "status": "rejected",
+              "reason": "insufficient_acoustic_separation"
+            }
+          ]
+        }
+      ],
+      "latency": 0.08624091700767167,
+      "reason": "no_supported_keyword"
+    }
+  },
+  {
+    "spoken": "ரெண்டு பேதுரு",
+    "matches": [],
+    "diagnostics": {
+      "duration": 1.046375,
+      "rms": 0.13328824937343597,
+      "peak": 0.50286865234375,
+      "models": [
+        {
+          "language": "ta",
+          "latency": 0.08647179199033417,
+          "blank_fraction": 0.75,
+          "frames": 72,
+          "matches": [],
+          "decoded": "ரேண்டு பேய்துடு",
+          "decisions": [
+            {
+              "text": "ரேண்டு பேய்துடு",
+              "book": "Revelation",
+              "acoustic_gap": 6.762453835457563,
+              "acoustic_margin": 1.1003453459304113,
+              "status": "rejected",
+              "reason": "insufficient_acoustic_separation"
+            }
+          ]
+        }
+      ],
+      "latency": 0.08654800002113916,
+      "reason": "no_supported_keyword"
+    }
+  },
+  {
+    "spoken": "மூணு யோவான்",
+    "matches": [
+      {
+        "book": "3 John",
+        "tamil": "3 யோவான்",
+        "language": "ta",
+        "start": 0.0,
+        "end": 1.0419375,
+        "status": "accepted",
+        "evidence": "exact_acoustic_keyword",
+        "similarity": 100.0,
+        "acoustic_gap": 0.0
+      }
+    ],
+    "diagnostics": {
+      "duration": 1.0419375,
+      "rms": 0.14831028878688812,
+      "peak": 0.463043212890625,
+      "models": [
+        {
+          "language": "ta",
+          "latency": 0.08468487500795163,
+          "blank_fraction": 0.8028169014084507,
+          "frames": 71,
+          "matches": [
+            {
+              "book": "3 John",
+              "tamil": "3 யோவான்",
+              "language": "ta",
+              "start": 0.0,
+              "end": 1.0419375,
+              "status": "accepted",
+              "evidence": "exact_acoustic_keyword",
+              "similarity": 100.0,
+              "acoustic_gap": 0.0
+            }
+          ],
+          "decoded": "மூனு யோவான்",
+          "decisions": [
+            {
+              "text": "மூனு யோவான்",
+              "book": "3 John",
+              "similarity": 100.0,
+              "margin": 100.0,
+              "acoustic_gap": 0.0,
+              "status": "accepted"
+            }
+          ]
+        }
+      ],
+      "latency": 0.0847703330218792,
+      "reason": "matched"
+    }
+  },
+  {
+    "spoken": "மூணு பேதுரு",
+    "matches": [],
+    "diagnostics": {
+      "duration": 1.03025,
+      "rms": 0.14398501813411713,
+      "peak": 0.487548828125,
+      "models": [
+        {
+          "language": "ta",
+          "latency": 0.08378341599018313,
+          "blank_fraction": 0.7887323943661971,
+          "frames": 71,
+          "matches": [],
+          "decoded": "மூனு பேய்துடு",
+          "decisions": []
+        }
+      ],
+      "latency": 0.08385687501868233,
+      "reason": "no_supported_keyword"
+    }
+  }
+]

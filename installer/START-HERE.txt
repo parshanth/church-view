@@ -1,0 +1,35 @@
+CHURCH VIEW   /   Windows x64 preview
+
+1. Extract the entire ZIP to a local folder. Double-click Church View.exe.
+   Keep the runtime folder beside the EXE. No Python setup is needed.
+2. Connect the projector. Press Windows + P, then choose Extend.
+3. Click Second screen. If the window stays on the laptop, drag it to the
+   projector or use Windows + Shift + Right Arrow. Double-click the black
+   window or press F there to enter full screen.
+4. Tamil listening starts automatically. Choose Tamil, English or both for
+   display. Choose or say a book. Type a chapter, then a verse. Pause briefly
+   or press Enter between numbers. Previous verse and Next verse step across
+   chapters and books. Manual selections go live immediately.
+5. Auto live starts off. Spoken references fill the selectors. Press Enter
+   in Verse to confirm one. Enable Auto live to send complete single spoken
+   references automatically. Speech recognition can make mistakes. Rehearse
+   first and use manual mode if the room is noisy.
+6. Blank clears the projector and switches off Auto live. Only verse hides
+   the controls on the laptop. Tap the laptop screen or press Esc to return.
+7. Click Stop listening when finished. Close both windows to exit. The local
+   server and microphone shut down when the operator window closes.
+
+Church View opens its own desktop windows. Windows requires Microsoft
+WebView2 Runtime and .NET Framework 4.6.2 or newer. If WebView2 is missing,
+install it from https://developer.microsoft.com/microsoft-edge/webview2/
+before launching the application.
+
+This preview uses the system default microphone. If needed, allow desktop
+apps to use the microphone in Windows Settings, then restart Church View.
+The computer runs recognition locally. Saving a correction stores the
+example recording and transcript in .church-view/corrections in your user
+profile. Never share this folder as part of an app distribution.
+
+Pilot build for testing. No phone connection is enabled. See the information
+icon and runtime/bible_data/ATTRIBUTION.md for Bible credits. Third-party
+notices and the speech model credit are included in the runtime folder.
