@@ -285,7 +285,9 @@ $('bible-exit').onclick = async () => {
 
 async function loadSongs(reset = false, preserveVisible = false) {
   const query = $('song-search').value.trim();
-  if (!query) {
+  const filter = $('song-filter').value;
+  const language = $('song-language').value;
+  if (!query && filter === 'all') {
     songOffset = 0;
     songTotal = 0;
     songs = [];
@@ -293,20 +295,47 @@ async function loadSongs(reset = false, preserveVisible = false) {
     renderSongs();
     return;
   }
-  if (reset) { songOffset = 0; songs = []; if (!preserveVisible) songVisible = 6; }
-  const params = new URLSearchParams({q:query,offset:songOffset,language:$('song-language').value,filter:$('song-filter').value});
+  if (reset) { songOffset = 0; songs = []; if (!preserveVisible) songVisible = filter === 'all' ? 6 : Infinity; }
+  const allRecent = filter === 'recent' && !query;
+  const requestedFilter = !query && filter === 'recent' ? 'all' : filter;
+  const params = new URLSearchParams({q:query,offset:songOffset,language,filter:requestedFilter});
   try {
     const result = await request('songs?' + params);
-    if (query !== $('song-search').value.trim()) return;
-    songs = reset ? result.songs : [...songs, ...result.songs]; songOffset = songs.length; songTotal = result.total;
+    if (query !== $('song-search').value.trim() || filter !== $('song-filter').value || language !== $('song-language').value) return;
+    let found = result.songs;
+    if (allRecent) {
+      while (found.length < result.total) {
+        const page = await request('songs?' + new URLSearchParams({q:'',offset:found.length,language,filter:'all'}));
+        if (filter !== $('song-filter').value || language !== $('song-language').value || !page.songs.length) break;
+        found.push(...page.songs);
+      }
+      const seen = new Set();
+      found = found.filter(song => {
+        if (!song.last_projected || seen.has(song.id)) return false;
+        seen.add(song.id);
+        return true;
+      }).sort((a,b) => String(b.last_projected).localeCompare(String(a.last_projected)));
+      songTotal = found.length;
+    } else if (requestedFilter !== 'all') {
+      while (found.length < result.total) {
+        const page = await request('songs?' + new URLSearchParams({q:query,offset:found.length,language,filter:requestedFilter}));
+        if (query !== $('song-search').value.trim() || filter !== $('song-filter').value || language !== $('song-language').value || !page.songs.length) break;
+        found.push(...page.songs);
+      }
+    }
+    if (query !== $('song-search').value.trim() || filter !== $('song-filter').value || language !== $('song-language').value) return;
+    songs = reset ? found : [...songs, ...found]; songOffset = songs.length;
+    if (allRecent) songTotal = found.length;
+    else songTotal = result.total;
   } catch {
     const all = await storedSongs().catch(() => cached('songs') || []);
-    if (query !== $('song-search').value.trim()) return;
-    const searchText = query.toLowerCase(), language = $('song-language').value, filter = $('song-filter').value;
+    if (query !== $('song-search').value.trim() || filter !== $('song-filter').value || language !== $('song-language').value) return;
+    const searchText = query.toLowerCase();
     const matches = all.filter(song => (!language || song.language === language) &&
       (filter !== 'favourites' || song.favourite) && (filter !== 'recent' || song.last_projected) &&
       (song.title + ' ' + (song.alternate_title || '') + ' ' + song.stanzas?.map(s => s.lyrics + ' ' + s.transliteration).join(' ')).toLowerCase().includes(searchText));
-    songTotal = matches.length; const page = matches.slice(songOffset, songOffset + 80); songs = reset ? page : [...songs, ...page]; songOffset += page.length;
+    songTotal = matches.length; const page = filter === 'all' ? matches.slice(songOffset, songOffset + 80) : matches;
+    songs = reset ? page : [...songs, ...page]; songOffset += page.length;
   }
   renderSongs();
 }
@@ -386,11 +415,7 @@ $('song-search').oninput = () => {
 };
 $('song-language').onchange = () => loadSongs(true);
 $('song-filter').onchange = () => loadSongs(true);
-$('song-more').onclick = () => {
-  songVisible += 6;
-  if (songVisible > songs.length && songs.length < songTotal) loadSongs();
-  else renderSongs();
-};
+$('song-more').onclick = () => { songVisible = Infinity; renderSongs(); };
 
 async function loadMedia() { try { media = await request('mobile/media-library'); cache('media', media); } catch { media = cached('media') || media; } renderMedia(); }
 function renderMedia() {
