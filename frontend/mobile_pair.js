@@ -17,7 +17,7 @@
       const qr = qrcode(0, 'M');
       qr.addData(url);
       qr.make();
-      code.innerHTML = qr.createSvgTag(10, 4);
+      code.innerHTML = qr.createSvgTag(10, 40);
       help.textContent = 'If scanning fails, check the Windows Firewall prompt and allow Church View on private networks.';
     } catch (error) {
       help.textContent = error.message || 'Could not create the pairing code.';
