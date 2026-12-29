@@ -284,18 +284,28 @@ $('bible-exit').onclick = async () => {
 };
 
 async function loadSongs(reset = false, preserveVisible = false) {
+  const query = $('song-search').value.trim();
+  if (!query) {
+    songOffset = 0;
+    songTotal = 0;
+    songs = [];
+    songVisible = 6;
+    renderSongs();
+    return;
+  }
   if (reset) { songOffset = 0; songs = []; if (!preserveVisible) songVisible = 6; }
-  const params = new URLSearchParams({q:$('song-search').value,offset:songOffset,language:$('song-language').value,filter:$('song-filter').value});
+  const params = new URLSearchParams({q:query,offset:songOffset,language:$('song-language').value,filter:$('song-filter').value});
   try {
     const result = await request('songs?' + params);
+    if (query !== $('song-search').value.trim()) return;
     songs = reset ? result.songs : [...songs, ...result.songs]; songOffset = songs.length; songTotal = result.total;
-    if (!$('song-search').value && $('song-filter').value === 'all' && !$('song-language').value) cache('songs', songs);
   } catch {
     const all = await storedSongs().catch(() => cached('songs') || []);
-    const query = $('song-search').value.toLowerCase(), language = $('song-language').value, filter = $('song-filter').value;
+    if (query !== $('song-search').value.trim()) return;
+    const searchText = query.toLowerCase(), language = $('song-language').value, filter = $('song-filter').value;
     const matches = all.filter(song => (!language || song.language === language) &&
       (filter !== 'favourites' || song.favourite) && (filter !== 'recent' || song.last_projected) &&
-      (!query || (song.title + ' ' + (song.alternate_title || '') + ' ' + song.stanzas?.map(s => s.lyrics + ' ' + s.transliteration).join(' ')).toLowerCase().includes(query)));
+      (song.title + ' ' + (song.alternate_title || '') + ' ' + song.stanzas?.map(s => s.lyrics + ' ' + s.transliteration).join(' ')).toLowerCase().includes(searchText));
     songTotal = matches.length; const page = matches.slice(songOffset, songOffset + 80); songs = reset ? page : [...songs, ...page]; songOffset += page.length;
   }
   renderSongs();
@@ -370,7 +380,11 @@ $('song-form').onsubmit = async event => {
     if (importQueue.length) openEditor(importQueue.shift());
   } catch (error) { notice(error.message); }
 };
-$('song-search').oninput = () => { clearTimeout(searchTimer); searchTimer = setTimeout(() => loadSongs(true), 250); };
+$('song-search').oninput = () => {
+  clearTimeout(searchTimer);
+  if (!$('song-search').value.trim()) loadSongs(true);
+  else searchTimer = setTimeout(() => loadSongs(true), 250);
+};
 $('song-language').onchange = () => loadSongs(true);
 $('song-filter').onchange = () => loadSongs(true);
 $('song-more').onclick = () => {
