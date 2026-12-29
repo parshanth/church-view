@@ -77,6 +77,7 @@ function renderState(next) {
       fillChapters();
       $('verse').value = next.verse || '';
     }
+    if (!$('mobile-verse-list').hidden && (next.book !== previous.book || next.chapter !== previous.chapter)) loadMobileVerseList();
   }
   if (currentSong && JSON.stringify(previous.song_live)!==JSON.stringify(next.song_live)) renderSongDetail();
 }
@@ -128,10 +129,6 @@ function fillBooks() {
 }
 function fillChapters() {
   const book = books.find(item => item.name === $('book').value);
-  $('chapter-options').replaceChildren();
-  for (let i = 1; i <= (book?.chapters.length || 0); i++) {
-    const option = node('option'); option.value = String(i); $('chapter-options').append(option);
-  }
   $('chapter').max = String(book?.chapters.length || 1);
   fillVerses();
 }
@@ -146,6 +143,7 @@ function fillVerses() {
     const option = node('option'); option.value = String(i); $('verse-options').append(option);
   }
   $('verse').max = String(count || 1);
+  if (!$('mobile-verse-list').hidden) loadMobileVerseList();
 }
 function validBibleReference() {
   const book = books.find(item => item.name === $('book').value);
@@ -178,6 +176,111 @@ bookSearch.addEventListener('blur', () => setTimeout(() => $('book-suggestions')
 $('chapter').addEventListener('input', () => { bibleEdit = true; $('verse').value = ''; fillVerses(); scheduleBibleDisplay(); });
 $('verse').addEventListener('input', () => { bibleEdit = true; scheduleBibleDisplay(); });
 $('verse').addEventListener('change', scheduleBibleDisplay);
+let verseListRequest = 0;
+async function loadMobileVerseList() {
+  const book = books.find(item => item.name === $('book').value);
+  const chapter = Number($('chapter').value);
+  const panel = $('mobile-verse-items');
+  const requestId = ++verseListRequest;
+  if (!book || !Number.isInteger(chapter) || chapter < 1 || chapter > book.chapters.length) {
+    $('mobile-verse-title').textContent = 'Choose a book and chapter';
+    panel.replaceChildren();
+    return;
+  }
+  $('mobile-verse-title').textContent = book.name + ' ' + chapter;
+  panel.replaceChildren(node('p', 'Loading chapter…'));
+  try {
+    const language = state.translation || 'ta';
+    const count = Math.min(book.chapters[chapter - 1], book.tamil_chapters[chapter - 1]);
+    let verses;
+    if (online) verses = await request('chapter-verses?' + new URLSearchParams({book:book.name,chapter,language}));
+    else if (bibleCopy) {
+      const languages = language === 'both' ? ['ta', 'en'] : [language];
+      verses = Array.from({length:count}, (_, index) => ({verse:index + 1,
+        texts:Object.fromEntries(languages.map(lang => [lang,bibleCopy[lang][book.name][chapter - 1][index]]))}));
+    } else throw Error('Connect to load this chapter.');
+    if (requestId !== verseListRequest || book.name !== $('book').value || chapter !== Number($('chapter').value)) return;
+    panel.replaceChildren(...verses.map(item => {
+      const row = button('', async () => {
+        $('verse').value = String(item.verse);
+        clearTimeout(bibleTimer);
+        ++bibleRequest;
+        await call('select', {book:book.name,chapter,verse:item.verse});
+        $('bible-status').textContent = book.name + ' ' + chapter + ':' + item.verse + ' is displayed.';
+        bibleEdit = false;
+        markMobileVerse();
+      }, 'mobile-verse-row');
+      row.append(node('span', String(item.verse), 'mobile-verse-number'));
+      const content = node('span', null, 'mobile-verse-content');
+      for (const [lang, verseText] of Object.entries(item.texts)) {
+        const line = node('span', verseText, 'mobile-verse-line'); line.lang = lang; content.append(line);
+      }
+      row.append(content);
+      row.dataset.verse = String(item.verse);
+      return row;
+    }));
+    markMobileVerse();
+  } catch (error) {
+    if (requestId === verseListRequest) panel.replaceChildren(node('p', error.message));
+  }
+}
+function markMobileVerse() {
+  for (const row of $('mobile-verse-items').querySelectorAll('.mobile-verse-row')) {
+    row.classList.toggle('current', row.dataset.verse === $('verse').value);
+  }
+}
+function closeMobileVerseList() {
+  ++verseListRequest;
+  $('mobile-verse-list').hidden = true;
+  $('bible-list').setAttribute('aria-expanded', 'false');
+}
+$('bible-list').onclick = () => {
+  if (!$('mobile-verse-list').hidden) return closeMobileVerseList();
+  $('mobile-verse-list').hidden = false;
+  $('bible-list').setAttribute('aria-expanded', 'true');
+  loadMobileVerseList();
+};
+$('bible-list-close').onclick = closeMobileVerseList;
+async function stepMobileVerse(direction) {
+  const selected = validBibleReference() || (state.book && state.chapter && state.verse &&
+    {book:state.book,chapter:state.chapter,verse:state.verse});
+  if (!selected) throw Error('Choose a verse first.');
+  let index = books.findIndex(item => item.name === selected.book);
+  if (index < 0) throw Error('Choose a book first.');
+  let {chapter,verse} = selected;
+  verse += direction;
+  if (verse < 1) {
+    if (--chapter < 1) {
+      if (--index < 0) throw Error('Beginning of the Bible.');
+      chapter = books[index].chapters.length;
+    }
+    verse = Math.min(books[index].chapters[chapter - 1], books[index].tamil_chapters[chapter - 1]);
+  } else if (verse > Math.min(books[index].chapters[chapter - 1], books[index].tamil_chapters[chapter - 1])) {
+    verse = 1;
+    if (++chapter > books[index].chapters.length) {
+      if (++index >= books.length) throw Error('End of the Bible.');
+      chapter = 1;
+    }
+  }
+  const book = books[index].name;
+  clearTimeout(bibleTimer);
+  ++bibleRequest;
+  await call('select', {book,chapter,verse});
+  bibleEdit = false;
+  $('book').value = book;
+  bookSearch.value = book;
+  $('chapter').value = String(chapter);
+  fillChapters();
+  $('verse').value = String(verse);
+  $('bible-status').textContent = book + ' ' + chapter + ':' + verse + ' is displayed.';
+  markMobileVerse();
+}
+$('bible-previous').onclick = () => stepMobileVerse(-1).catch(error => notice(error.message));
+$('bible-next').onclick = () => stepMobileVerse(1).catch(error => notice(error.message));
+$('bible-exit').onclick = async () => {
+  try { await call('mobile/close', {}); closeMobileVerseList(); $('bible-status').textContent = 'Projector closed.'; }
+  catch (error) { notice(error.message); }
+};
 
 async function loadSongs(reset = false) {
   if (reset) { songOffset = 0; songs = []; }
