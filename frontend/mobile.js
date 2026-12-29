@@ -198,8 +198,13 @@ async function loadSongs(reset = false) {
 }
 function renderSongs() {
   $('song-list').replaceChildren(...songs.map(song => {
-    const row = node('div', null, 'item'); row.append(node('div', song.title, 'item-title'), node('div', song.language, 'item-sub'));
-    row.append(button('Open', () => openSong(song.id))); return row;
+    const row = node('div', null, 'item song-list-item');
+    const title = button(song.title, async () => {
+      await openSong(song.id);
+      await projectSongStanza(currentSong, 1);
+    }, 'song-list-title');
+    row.append(title, node('div', song.language, 'item-sub'));
+    return row;
   }));
   $('song-more').hidden = songOffset >= songTotal;
 }
@@ -207,6 +212,11 @@ async function openSong(id) {
   try { currentSong = await request('mobile/song/' + id); await storeSongPage([currentSong]); }
   catch { currentSong = (await storedSongs()).find(song => song.id === id); if (!currentSong) throw Error('This song has not downloaded yet.'); }
   renderSongDetail(); $('song-detail').scrollIntoView({behavior:'smooth'});
+}
+async function projectSongStanza(song, stanzaNumber) {
+  if (!song || !online) throw Error('Connect to Church View to display a song.');
+  await call('songs/project', {id:song.id,stanza:stanzaNumber,slide:0});
+  notice(song.title + ' is displayed.');
 }
 function renderSongDetail() {
   const song = currentSong; if (!song) return;
@@ -222,9 +232,8 @@ function renderSongDetail() {
   actions.append(button('Previous slide',()=>call('songs/step',{step:-1})),button('Next slide',()=>call('songs/step',{step:1})));
   box.append(actions);
   for (const stanza of song.stanzas) {
-    const row = node('div', null, 'item');
-    row.append(node('div', 'Stanza ' + stanza.stanza_number + ' · ' + stanza.stanza_type, 'item-sub'), node('div', stanza.lyrics));
-    row.append(button('Project stanza', () => call('songs/project',{id:song.id,stanza:stanza.stanza_number,slide:0}), 'primary'));
+    const row = button(stanza.lyrics, () => projectSongStanza(song, stanza.stanza_number), 'song-lyrics-tile');
+    row.classList.toggle('projected', state.song_live?.song_id === song.id && state.song_live.stanza_number === stanza.stanza_number);
     box.append(row);
   }
   if (state.song_live?.song_id === song.id) box.prepend(node('p','Live stanza ' + state.song_live.stanza_number + ' of ' + state.song_live.stanza_count));
