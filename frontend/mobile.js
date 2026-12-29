@@ -4,6 +4,7 @@ const cache = (key, value) => { try { localStorage.setItem('cv-mobile-' + key, J
 const cached = key => { try { return JSON.parse(localStorage.getItem('cv-mobile-' + key)); } catch { return null; } };
 let online = true, state = {}, books = [], songs = [], media = {items:[],saved:[],history:[]};
 let songOffset = 0, songTotal = 0, currentSong = null, currentMedia = null, editorSong = null, editorDraft = null, importQueue = [], searchTimer;
+let songVisible = 6;
 let songDatabase, songSyncing = false;
 function offlineStore() {
   if (!songDatabase) songDatabase = new Promise((resolve, reject) => {
@@ -282,8 +283,8 @@ $('bible-exit').onclick = async () => {
   catch (error) { notice(error.message); }
 };
 
-async function loadSongs(reset = false) {
-  if (reset) { songOffset = 0; songs = []; }
+async function loadSongs(reset = false, preserveVisible = false) {
+  if (reset) { songOffset = 0; songs = []; if (!preserveVisible) songVisible = 6; }
   const params = new URLSearchParams({q:$('song-search').value,offset:songOffset,language:$('song-language').value,filter:$('song-filter').value});
   try {
     const result = await request('songs?' + params);
@@ -300,16 +301,13 @@ async function loadSongs(reset = false) {
   renderSongs();
 }
 function renderSongs() {
-  $('song-list').replaceChildren(...songs.map(song => {
-    const row = node('div', null, 'item song-list-item');
-    const title = button(song.title, async () => {
+  $('song-list').replaceChildren(...songs.slice(0, songVisible).map(song => {
+    return button(song.title, async () => {
       await openSong(song.id);
       await projectSongStanza(currentSong, 1);
     }, 'song-list-title');
-    row.append(title, node('div', song.language, 'item-sub'));
-    return row;
   }));
-  $('song-more').hidden = songOffset >= songTotal;
+  $('song-more').hidden = songVisible >= songTotal;
 }
 async function openSong(id) {
   try { currentSong = await request('mobile/song/' + id); await storeSongPage([currentSong]); }
@@ -375,7 +373,11 @@ $('song-form').onsubmit = async event => {
 $('song-search').oninput = () => { clearTimeout(searchTimer); searchTimer = setTimeout(() => loadSongs(true), 250); };
 $('song-language').onchange = () => loadSongs(true);
 $('song-filter').onchange = () => loadSongs(true);
-$('song-more').onclick = () => loadSongs();
+$('song-more').onclick = () => {
+  songVisible += 6;
+  if (songVisible > songs.length && songs.length < songTotal) loadSongs();
+  else renderSongs();
+};
 
 async function loadMedia() { try { media = await request('mobile/media-library'); cache('media', media); } catch { media = cached('media') || media; } renderMedia(); }
 function renderMedia() {
@@ -455,7 +457,7 @@ async function init() {
         }
       });
     }
-    if (!$('songs').hidden && songOffset <= 80) loadSongs(true);
+    if (!$('songs').hidden && songOffset <= 80) loadSongs(true, true);
     if (!$('media').hidden) loadMedia();
     if (!songSyncing && Date.now() - (cached('songs-synced-at') || 0) > 5 * 60 * 1000) syncSongLibrary();
   }, 6000);
