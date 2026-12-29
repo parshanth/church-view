@@ -1,4 +1,5 @@
 const $ = id => document.getElementById(id);
+const mediaKeyboard = createMediaKeyboard($('live-text'), $('tamil-keyboard'), $('keyboard-suggestions'), $('keyboard-hint'));
 const cache = (key, value) => { try { localStorage.setItem('cv-mobile-' + key, JSON.stringify(value)); } catch {} };
 const cached = key => { try { return JSON.parse(localStorage.getItem('cv-mobile-' + key)); } catch { return null; } };
 let online = true, state = {}, books = [], songs = [], media = {items:[],saved:[],history:[]};
@@ -236,13 +237,21 @@ function openMedia(item) {
   actions.append(button('Use as background',() => call('media/background',{id:item.id})));
   actions.append(button('Delete',async () => { if (confirm('Delete this media entry?')) { await call('mobile/media-action',{name:'delete',id:item.id,base_version:item._version}); await loadMedia(); box.hidden=true; } }));
   if (item.mime.startsWith('video/')) actions.append(button('Play',() => call('media/playback',{playing:true})),button('Pause',() => call('media/playback',{playing:false})),button('Restart',() => call('media/playback',{position:0,playing:true})));
+  if (item.mime.startsWith('video/')) {
+    actions.append(button('Mute',() => call('media/playback',{muted:true})),button('Unmute',() => call('media/playback',{muted:false})),button('Loop',() => call('media/playback',{loop:true})));
+    const seek = node('input'); seek.type='range'; seek.min='0'; seek.max=String(item.duration || 1); seek.step='1'; seek.setAttribute('aria-label','Seek video'); seek.onchange=()=>call('media/playback',{position:Number(seek.value)}).catch(error=>notice(error.message)); box.append(seek);
+    const volume = node('input'); volume.type='range'; volume.min='0'; volume.max='1'; volume.step='.05'; volume.value='1'; volume.setAttribute('aria-label','Video volume'); volume.onchange=()=>call('media/playback',{volume:Number(volume.value)}).catch(error=>notice(error.message)); box.append(volume);
+  }
+  const fit = node('select'); fit.setAttribute('aria-label','Image fitting'); for (const value of ['fit','fill','stretch']) { const option=node('option',value); option.value=value; fit.append(option); } fit.onchange=()=>call('media/playback',{fit:fit.value}).catch(error=>notice(error.message)); box.append(fit);
   box.append(actions); box.scrollIntoView({behavior:'smooth'});
 }
 $('media-search').oninput = renderMedia; $('media-filter').onchange = renderMedia; $('media-category').onchange = renderMedia;
 $('media-upload').onchange = async event => { for (const file of event.target.files) { try { if (!online) throw Error('Connect to upload media.'); const response = await fetch('/api/media/import',{method:'POST',headers:{'X-Filename':encodeURIComponent(file.name),'Content-Type':'application/octet-stream'},body:file}); const result=await response.json(); if (!response.ok) throw Error(result.error); notice(file.name + ' added.'); } catch (error) { notice(error.message); } } event.target.value=''; await loadMedia(); };
-$('text-display').onclick = () => call('media/text',{text:$('live-text').value,record:true}).catch(error => notice(error.message));
-$('text-save').onclick = async () => { const name=prompt('Name for saved text'); if (name) { try { await call('media/save-text',{name,text:$('live-text').value}); await loadMedia(); } catch(error){notice(error.message);} } };
+$('text-display').onclick = () => call('media/text',{text:mediaKeyboard.projectionText(),record:true}).catch(error => notice(error.message));
+$('text-save').onclick = async () => { mediaKeyboard.commit(); const name=prompt('Name for saved text'); if (name) { try { await call('media/save-text',{name,text:$('live-text').value}); await loadMedia(); } catch(error){notice(error.message);} } };
 $('text-load').onclick = () => { const item=media.saved.find(row=>row.id===$('saved-text').value); if(item) $('live-text').value=item.text; };
+$('text-rename').onclick = async () => { const item=media.saved.find(row=>row.id===$('saved-text').value); if(!item)return; const name=prompt('Rename saved text',item.name); if(name)try{await call('media/rename-text',{id:item.id,name});await loadMedia();}catch(error){notice(error.message);} };
+$('text-delete').onclick = async () => { const item=media.saved.find(row=>row.id===$('saved-text').value); if(!item||!confirm('Delete this saved text?'))return; try{await call('media/delete-text',{id:item.id});await loadMedia();}catch(error){notice(error.message);} };
 $('media-clear').onclick = () => call('media/clear',{}).catch(error => notice(error.message));
 $('media-restore').onclick = () => call('media/restore',{}).catch(error => notice(error.message));
 
