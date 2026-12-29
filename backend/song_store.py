@@ -378,6 +378,12 @@ class SongStore:
         with self.lock, self.connect() as db:
             old_transliterations = {}
             if song_id:
+                if 'base_stanzas' in data:
+                    current = self.get(song_id)
+                    if (current['stanzas'] != data['base_stanzas'] or
+                            current['title'] != data.get('base_title') or
+                            current['language'] != data.get('base_language')):
+                        raise ValueError('Song changed on another device. Copy your edits before reopening it.')
                 old=db.execute('SELECT id FROM songs WHERE id=?',(song_id,)).fetchone()
                 if not old: raise ValueError('Song not found.')
                 for previous in db.execute('SELECT lyrics,transliteration FROM stanzas WHERE song_id=? ORDER BY sort_order',(song_id,)):

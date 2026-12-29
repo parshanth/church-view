@@ -49,20 +49,42 @@ class MobileHandler(Handler):
         if parsed.path == '/mobile/pair':
             supplied = parse_qs(parsed.query).get('token', [''])[0]
             if hmac.compare_digest(supplied, self.mobile_token):
-                self.send_response(302)
-                self.send_header('Set-Cookie', 'church_view_mobile=' + self.mobile_token + '; HttpOnly; SameSite=Strict; Path=/')
-                self.send_header('Location', '/mobile.html')
+                page = b"""<!doctype html><meta name="viewport" content="width=device-width">
+<meta name="referrer" content="no-referrer"><title>Church View</title>
+<p>Connecting to Church View...</p>
+<script>
+history.replaceState(null, '', '/mobile/pair');
+fetch('/api/books').then(response => {
+  if (!response.ok) throw Error();
+  location.replace('/mobile.html');
+}).catch(() => document.querySelector('p').textContent =
+  'Open the QR link in Safari or Chrome with cookies enabled. Scan again from Connect phone.');
+</script>"""
+                self.send_response(200)
+                self.send_header('Content-Type', 'text/html; charset=utf-8')
+                self.send_header('Content-Length', str(len(page)))
+                self.send_header('Set-Cookie', 'church_view_mobile=' + self.mobile_token + '; HttpOnly; SameSite=Lax; Path=/')
                 self.send_header('Cache-Control', 'no-store')
                 self.end_headers()
+                self.wfile.write(page)
                 return
         if not self.paired():
             self.respond({'error': 'Scan the pairing code on Church View.'}, 403)
             return
+        if parsed.path == '/api/mobile/bible':
+            self.respond({lang: {name: book['chapters'] for name, book in store.books.items()}
+                          for lang, store in self.app.stores.items()})
+            return
         if parsed.path == '/api/mobile/song-page':
             try:
                 offset = max(0, int(parse_qs(parsed.query).get('offset', ['0'])[0]))
-                listing = self.app.songs.search(offset=offset, limit=100)
-                self.respond({'songs': [self.app.songs.get(item['id']) for item in listing['songs']],
+                with self.app.songs.lock:
+                    listing = self.app.songs.search(offset=offset, limit=100)
+                    songs = []
+                    for item in listing['songs']:
+                        song = self.app.songs.get(item['id'])
+                        songs.append(song | {'_version': song_version(song), 'last_projected': item['last_projected']})
+                self.respond({'songs': songs,
                               'total': listing['total'], 'offset': offset})
             except (ValueError, TypeError) as exc:
                 self.respond({'error': str(exc)}, 400)
@@ -82,6 +104,10 @@ class MobileHandler(Handler):
             self.respond(library)
             return
         super().do_GET()
+
+    def changed(self, section):
+        with self.app.lock:
+            self.app.update(**{section + '_changed': secrets.token_hex(8)})
 
     def do_POST(self):
         if not self.paired():
@@ -106,7 +132,9 @@ class MobileHandler(Handler):
                         if not hmac.compare_digest(str(data.get('base_version', '')), song_version(current)):
                             self.respond({'error': 'This media entry changed on the computer. Reopen it before editing.'}, 409)
                             return
-                        self.respond(module.action(name, data))
+                        result = module.action(name, data)
+                        self.changed('media')
+                        self.respond(result)
                     return
                 song_id = data.get('id')
                 with self.app.songs.lock:
@@ -119,14 +147,26 @@ class MobileHandler(Handler):
                         if not song_id:
                             raise ValueError('Choose a song to delete.')
                         self.app.songs.delete(song_id)
+                        self.changed('songs')
                         self.respond({'ok': True})
                     else:
                         saved = self.app.songs.save(data | {'reuse_exact': True}, song_id)
+                        self.changed('songs')
                         self.respond(saved | {'_version': song_version(saved)})
             except (ValueError, TypeError, KeyError) as exc:
                 self.respond({'error': str(exc)}, 400)
             return
+        if self.path == '/api/mobile/close':
+            if self.headers.get('Origin') != 'http://' + self.headers.get('Host'):
+                return self.respond({'error': 'Origin not allowed.'}, 403)
+            self.app.blank()
+            self.changed('close')
+            return self.respond({'ok': True})
         super().do_POST()
+        if self.path in ('/api/media/import', '/api/media/save-text', '/api/media/rename-text', '/api/media/delete-text'):
+            self.changed('media')
+        elif self.path == '/api/songs/favourite':
+            self.changed('songs')
 
 
 def start_mobile_server(app):
@@ -136,7 +176,11 @@ def start_mobile_server(app):
         return None, None
     token = secrets.token_urlsafe(24)
     try:
-        server = ThreadingHTTPServer(('0.0.0.0', 0), partial(MobileHandler, app=app, token=token))
+        handler = partial(MobileHandler, app=app, token=token)
+        try:
+            server = ThreadingHTTPServer((address, 8766), handler)
+        except OSError:
+            server = ThreadingHTTPServer((address, 0), handler)
     except OSError:
         return None, None
     url = f'http://{address}:{server.server_port}/mobile/pair?token={token}'

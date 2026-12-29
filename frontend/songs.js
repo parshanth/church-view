@@ -48,6 +48,17 @@ async function load(reset=true) {
   } catch (error) { el('song-notice').textContent=error.message; }
 }
 window.loadSongs = () => load(true);
+window.refreshPhoneSongs = async () => {
+  await load(true);
+  if (!selected || selected.temporary) return;
+  const prior = selected;
+  try {
+    const fresh = await call('songs/'+prior.id);
+    if(selected===prior){selected=fresh; renderSelected();}
+  } catch(error){
+    if(selected===prior && error.message.includes('not found')){selected=null;renderSelected();}
+  }
+};
 function renderTemporary(songs){
   el('song-temporary-section').hidden=!songs.length;
   const box=el('song-temporary-list');box.replaceChildren();
@@ -148,7 +159,10 @@ function syncEditor() {
     card.append(top,area,actions);box.append(card);
   });
 }
+let editingBase = {};
 function openEditor(song) {
+  editingBase = song?.id && !song.temporary ? {base_title:song.title,base_language:song.language,
+    base_stanzas:JSON.parse(JSON.stringify(song.stanzas))} : {};
   editingId=song && !song.temporary ? song.id : null;el('song-dialog-title').textContent=song?(song.temporary?'Save Temporary Song':'Edit Song'):'Add Song';
   el('song-form-title').value=song?.title || '';el('song-form-language').value=song?.language || 'Tamil';
   el('song-form-lyrics').value=song?.stanzas?.map(s=>s.lyrics).join('\n\n') || '';el('song-form-error').textContent='';
@@ -306,7 +320,7 @@ el('song-clean-undo').onclick=()=>{
   cleanUndo=null;el('song-clean-undo').disabled=true;el('song-form-error').textContent='Cleaning undone.';
 };
 el('song-add-stanza').onclick=()=>{editor.push({lyrics:'',stanza_type:'Unlabelled stanza'});syncEditor();el('song-form-stanzas').lastElementChild?.querySelector('textarea')?.focus()};
-function editorData(){return {id:editingId,title:el('song-form-title').value,language:el('song-form-language').value,
+function editorData(){return {...editingBase,id:editingId,title:el('song-form-title').value,language:el('song-form-language').value,
   stanzas:editor,source_url:el('song-source-url').value,attribution:el('song-attribution').value,import_format:importFormat}}
 async function saveEditor(intent='open'){
   try {

@@ -7,8 +7,13 @@ let songOffset = 0, songTotal = 0, currentSong = null, currentMedia = null, edit
 let songDatabase, songSyncing = false;
 function offlineStore() {
   if (!songDatabase) songDatabase = new Promise((resolve, reject) => {
-    const opening = indexedDB.open('church-view-mobile', 1);
-    opening.onupgradeneeded = () => opening.result.createObjectStore('songs', {keyPath:'id'});
+    const opening = indexedDB.open('church-view-mobile', 2);
+    opening.onupgradeneeded = () => {
+      const db = opening.result;
+      if (!db.objectStoreNames.contains('songs')) db.createObjectStore('songs', {keyPath:'id'});
+      db.createObjectStore('content');
+      db.createObjectStore('pending', {keyPath:'key', autoIncrement:true});
+    };
     opening.onsuccess = () => resolve(opening.result);
     opening.onerror = () => reject(opening.error);
   });
@@ -36,7 +41,7 @@ async function syncSongLibrary() {
       if (page.songs.length === 0) break;
       await new Promise(resolve => setTimeout(resolve, 40));
     } while (online && offset < total);
-    if (offset >= total) {
+    if (offset === total && received.size === total) {
       const db = await offlineStore();
       const existing = await storedSongs();
       await new Promise((resolve, reject) => { const transaction = db.transaction('songs','readwrite'); const store = transaction.objectStore('songs'); existing.forEach(song => { if (!received.has(song.id)) store.delete(song.id); }); transaction.oncomplete = resolve; transaction.onerror = () => reject(transaction.error); });
@@ -49,7 +54,7 @@ function node(tag, text, className) { const item = document.createElement(tag); 
 function button(text, action, className) { const item = node('button', text, className); item.type = 'button'; item.onclick = async () => { try { await action(); } catch (error) { notice(error.message); } }; return item; }
 function request(path, data) { return fetch('/api/' + path, data === undefined ? {cache:'no-store'} : {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).then(async response => { const value = await response.json(); if (!response.ok) throw Error(value.error || 'Connection failed.'); return value; }); }
 async function call(path, data) { if (!online) throw Error('Connect to Church View to make changes.'); const result = await request(path, data); await refreshState(); return result; }
-function setConnection(value) { online = value; $('connection').textContent = value ? 'Connected to computer' : 'Offline browsing'; }
+function setConnection(value) { if(value && !online) flush().catch(error=>notice(error.message)); online = value; $('connection').textContent = value ? 'Connected to computer' : 'Offline browsing'; }
 
 for (const tab of document.querySelectorAll('nav button')) tab.onclick = () => {
   for (const button of document.querySelectorAll('nav button')) button.classList.toggle('active', button === tab);
@@ -60,71 +65,119 @@ for (const tab of document.querySelectorAll('nav button')) tab.onclick = () => {
 
 function renderState(next) {
   const changed = next.revision !== state.revision;
+  const previous = state;
   state = next;
-  $('live').textContent = next.live ? 'Live · ' + next.live : next.screen_black ? 'Screen black' : 'Display clear';
-  if (changed) {
-    if (document.activeElement !== $('book') && next.book) $('book').value = next.book;
-    fillChapters(false);
-    if (document.activeElement !== $('chapter') && next.chapter) $('chapter').value = String(next.chapter);
-    fillVerses(false);
-    if (document.activeElement !== $('verse') && next.verse) $('verse').value = String(next.verse);
-    if (document.activeElement !== $('language')) $('language').value = next.translation || 'ta';
-    if (next.song_live && currentSong?.id === next.song_live.song_id) renderSongDetail();
+  $('live').textContent = next.screen_black ? 'Screen black' : next.live ? 'Live · ' + next.live : 'Display clear';
+  if (changed && (next.book !== previous.book || next.chapter !== previous.chapter ||
+      next.verse !== previous.verse || next.translation !== previous.translation || previous.revision == null)) {
+    if (!bibleEdit && next.book) {
+      $('book').value = next.book;
+      bookSearch.value = next.book;
+      $('chapter').value = next.chapter || '';
+      fillChapters();
+      $('verse').value = next.verse || '';
+    }
   }
+  if (currentSong && JSON.stringify(previous.song_live)!==JSON.stringify(next.song_live)) renderSongDetail();
 }
 async function refreshState() { try { const next = await request('state'); setConnection(true); renderState(next); cache('state', next); } catch { setConnection(false); } }
 async function poll() { await refreshState(); setTimeout(poll, 600); }
 
+const bookSearch = $('book-search');
+let bibleTimer, bibleRequest = 0, bibleEdit = false;
+function matchingBooks(value) {
+  const query = value.trim().toLocaleLowerCase();
+  if (!query) return [];
+  return books.filter(book => book.name.toLocaleLowerCase().startsWith(query) ||
+    book.tamil.toLocaleLowerCase().startsWith(query));
+}
+function showBookMatches() {
+  const matches = matchingBooks(bookSearch.value);
+  const panel = $('book-suggestions');
+  panel.replaceChildren(...matches.map(book => button(book.name + ' · ' + book.tamil, () => chooseBook(book))));
+  panel.hidden = !matches.length;
+  const exact = books.find(book => book.name.toLocaleLowerCase() === bookSearch.value.trim().toLocaleLowerCase() ||
+    book.tamil === bookSearch.value.trim());
+  if (exact) {
+    $('book').value = exact.name;
+    fillChapters();
+  } else if ($('book').value) {
+    $('book').value = '';
+    $('chapter').value = '';
+    $('verse').value = '';
+    fillChapters();
+  }
+  scheduleBibleDisplay();
+}
+function chooseBook(book) {
+  bookSearch.value = book.name;
+  $('book').value = book.name;
+  $('book-suggestions').hidden = true;
+  $('chapter').value = '';
+  $('verse').value = '';
+  fillChapters();
+  $('chapter').focus();
+}
 function fillBooks() {
-  $('book').replaceChildren(...books.map(book => { const option = node('option', book.name + ' · ' + book.tamil); option.value = book.name; return option; }));
-  if (state.book) $('book').value = state.book;
-  fillChapters(false);
+  const book = books.find(item => item.name === state.book);
+  if (book && !bibleEdit) {
+    $('book').value = book.name;
+    bookSearch.value = book.name;
+  }
+  fillChapters();
 }
-function fillChapters(reset = true) {
+function fillChapters() {
   const book = books.find(item => item.name === $('book').value);
-  const old = reset ? '' : $('chapter').value || String(state.chapter || '');
-  $('chapter').replaceChildren(node('option', 'Chapter'));
-  for (let i = 1; i <= (book?.chapters.length || 0); i++) { const option = node('option', i); option.value = String(i); $('chapter').append(option); }
-  $('chapter').value = old;
-  fillVerses(reset);
+  $('chapter-options').replaceChildren();
+  for (let i = 1; i <= (book?.chapters.length || 0); i++) {
+    const option = node('option'); option.value = String(i); $('chapter-options').append(option);
+  }
+  $('chapter').max = String(book?.chapters.length || 1);
+  fillVerses();
 }
-function fillVerses(reset = true) {
+function fillVerses() {
   const book = books.find(item => item.name === $('book').value);
   const chapter = Number($('chapter').value);
-  const count = book?.chapters[chapter - 1] || 0;
-  const old = reset ? '' : $('verse').value || String(state.verse || '');
-  $('verse').replaceChildren(node('option', 'Verse'));
-  for (let i = 1; i <= count; i++) { const option = node('option', i); option.value = String(i); $('verse').append(option); }
-  $('verse').value = old;
-  loadVerses();
+  const en = book?.chapters[chapter - 1] || 0;
+  const ta = book?.tamil_chapters[chapter - 1] || 0;
+  const count = Math.min(en, ta);
+  $('verse-options').replaceChildren();
+  for (let i = 1; i <= count; i++) {
+    const option = node('option'); option.value = String(i); $('verse-options').append(option);
+  }
+  $('verse').max = String(count || 1);
 }
-async function loadVerses() {
-  const book = $('book').value, chapter = Number($('chapter').value), language = $('language').value;
-  if (!book || !chapter) { $('verse-list').replaceChildren(); return; }
-  const key = 'verses-' + book + '-' + chapter + '-' + language;
-  let verses = cached(key) || [];
-  try { verses = await request('chapter-verses?' + new URLSearchParams({book,chapter,language})); cache(key, verses); } catch {}
-  if (book !== $('book').value || chapter !== Number($('chapter').value)) return;
-  $('verse-list').replaceChildren(...verses.map(item => {
-    const text = Object.values(item.texts).join(' / ');
-    const row = button(item.verse + '  ' + text, async () => { $('verse').value = String(item.verse); await selectVerse(true); }, 'verse-row');
-    return row;
-  }));
+function validBibleReference() {
+  const book = books.find(item => item.name === $('book').value);
+  const chapter = Number($('chapter').value), verse = Number($('verse').value);
+  return book && Number.isInteger(chapter) && chapter >= 1 && chapter <= book.chapters.length &&
+    Number.isInteger(verse) && verse >= 1 && verse <= Math.min(book.chapters[chapter - 1], book.tamil_chapters[chapter - 1]) ?
+    {book:book.name, chapter, verse} : null;
 }
-async function selectVerse(live) {
-  const book = $('book').value, chapter = Number($('chapter').value), verse = Number($('verse').value);
-  if (!book || !chapter || !verse) throw Error('Choose a book, chapter and verse.');
-  if ($('language').value !== state.translation) await call('mode', {language:$('language').value});
-  await call('select', {book,chapter,verse});
-  if (live) await call('go-live', {});
-  notice(live ? 'Verse is live.' : 'Verse selected.');
+function scheduleBibleDisplay() {
+  clearTimeout(bibleTimer);
+  const reference = validBibleReference();
+  $('bible-status').textContent = reference ? 'Displaying verse…' : 'Choose a valid book, chapter and verse.';
+  if (!reference) return;
+  const request = ++bibleRequest;
+  bibleTimer = setTimeout(async () => {
+    if (!online || request !== bibleRequest || JSON.stringify(reference) !== JSON.stringify(validBibleReference())) {
+      $('bible-status').textContent = 'Connect to Church View to display a verse.';
+      return;
+    }
+    try {
+      await call('select', reference);
+      $('bible-status').textContent = reference.book + ' ' + reference.chapter + ':' + reference.verse + ' is displayed.';
+      bibleEdit = false;
+    } catch (error) { $('bible-status').textContent = error.message; }
+  }, 350);
 }
-$('book').onchange = () => fillChapters();
-$('chapter').onchange = () => fillVerses();
-$('language').onchange = loadVerses;
-$('verse-select').onclick = () => selectVerse(false).catch(error => notice(error.message));
-$('verse-live').onclick = () => selectVerse(true).catch(error => notice(error.message));
-$('verse-blank').onclick = () => call('blank', {}).catch(error => notice(error.message));
+bookSearch.addEventListener('input', () => { bibleEdit = true; showBookMatches(); });
+bookSearch.addEventListener('focus', showBookMatches);
+bookSearch.addEventListener('blur', () => setTimeout(() => $('book-suggestions').hidden = true, 150));
+$('chapter').addEventListener('input', () => { bibleEdit = true; $('verse').value = ''; fillVerses(); scheduleBibleDisplay(); });
+$('verse').addEventListener('input', () => { bibleEdit = true; scheduleBibleDisplay(); });
+$('verse').addEventListener('change', scheduleBibleDisplay);
 
 async function loadSongs(reset = false) {
   if (reset) { songOffset = 0; songs = []; }
@@ -161,11 +214,12 @@ function renderSongDetail() {
   const actions = node('div', null, 'actions');
   actions.append(button(song.favourite ? '★ Favourite' : '☆ Favourite', async () => { await call('songs/favourite',{id:song.id,favourite:!song.favourite}); await openSong(song.id); }));
   actions.append(button('Edit', () => openEditor(song)));
-  actions.append(button('Delete', async () => { if (!confirm('Delete this song from Church View?')) return; await call('mobile/song-delete',{id:song.id,base_version:song._version}); currentSong = null; box.hidden = true; await loadSongs(true); }));
+  actions.append(button('Delete', async () => { if (!confirm('Delete this song from Church View?')) return; await writeChange('mobile/song-delete',{id:song.id,base_version:song._version}); currentSong = null; box.hidden = true; await loadSongs(true); }));
   actions.append(button('Previous stanza', () => call('songs/stanza-step',{step:-1})));
   actions.append(button('Next stanza', () => call('songs/stanza-step',{step:1})));
   actions.append(button('Clear', () => call('songs/clear',{})));
   actions.append(button('Black', () => call('songs/black',{})));
+  actions.append(button('Previous slide',()=>call('songs/step',{step:-1})),button('Next slide',()=>call('songs/step',{step:1})));
   box.append(actions);
   for (const stanza of song.stanzas) {
     const row = node('div', null, 'item');
@@ -196,9 +250,12 @@ $('song-form').onsubmit = async event => {
   try {
     const stanzas = $('edit-lyrics').value.trim().split(/\n\s*\n/).filter(Boolean).map((lyrics, index) =>
       ({lyrics,stanza_type:editorDraft?.stanzas[index]?.stanza_type || 'Unlabelled stanza'}));
-    const saved = await call('mobile/song-save',{id:editorSong?.id,base_version:editorSong?._version,
+    const draft = {id:editorSong?.id,base_version:editorSong?._version,
       title:$('edit-title').value,language:$('edit-language').value,stanzas,
-      source_url:editorDraft?.source_url,attribution:editorDraft?.attribution,import_format:editorDraft?.import_format});
+      source_url:editorDraft?.source_url,attribution:editorDraft?.attribution,import_format:editorDraft?.import_format};
+    const saved = await writeChange('mobile/song-save',draft);
+    if (!saved) { $('song-editor').close(); return; }
+    await storeSongPage([saved]);
     $('song-editor').close(); await loadSongs(true); currentSong = saved; renderSongDetail(); notice('Song saved to the computer.');
     if (importQueue.length) openEditor(importQueue.shift());
   } catch (error) { notice(error.message); }
@@ -210,6 +267,7 @@ $('song-more').onclick = () => loadSongs();
 
 async function loadMedia() { try { media = await request('mobile/media-library'); cache('media', media); } catch { media = cached('media') || media; } renderMedia(); }
 function renderMedia() {
+  const selectedText = $('saved-text').value;
   const category = $('media-category').value;
   $('media-category').replaceChildren(node('option','All categories'));
   $('media-category').firstChild.value = '';
@@ -226,16 +284,26 @@ function renderMedia() {
   $('saved-text').replaceChildren(node('option','Saved text'));
   $('saved-text').firstChild.value = '';
   for (const item of media.saved) { const option = node('option',item.name); option.value = item.id; $('saved-text').append(option); }
+  $('saved-text').value = selectedText || '';
 }
 function openMedia(item) {
   currentMedia = item; const box = $('media-detail'); box.hidden = false; box.replaceChildren(node('h2',item.display_name));
-  const preview = node(item.mime.startsWith('video/') ? 'video' : 'img'); preview.src = item.url; if (preview.tagName === 'VIDEO') preview.controls = true; box.append(preview);
+  const preview = node(item.mime.startsWith('video/') ? 'video' : 'img'); preview.src = item.url;
+  stored('content','get',item.checksum).then(blob=>{
+    if(blob && preview.isConnected) preview.src=URL.createObjectURL(blob);
+  }).catch(()=>{}); if (preview.tagName === 'VIDEO') preview.controls = true; box.append(preview);
   const actions = node('div',null,'actions');
-  actions.append(button('Rename',async () => { const value = prompt('Display name',item.display_name); if (value) { await call('mobile/media-action',{name:'rename',id:item.id,value,base_version:item._version}); await loadMedia(); box.hidden=true; } }));
-  actions.append(button('Category',async () => { const value = prompt('Category',item.category); if (value !== null) { await call('mobile/media-action',{name:'category',id:item.id,value,base_version:item._version}); await loadMedia(); box.hidden=true; } }));
-  actions.append(button(item.favourite?'Remove favourite':'Favourite',async () => { await call('mobile/media-action',{name:'favourite',id:item.id,value:!item.favourite,base_version:item._version}); await loadMedia(); box.hidden=true; }));
+  actions.append(button('Download for offline use', async()=>{
+    const response=await fetch(item.url);
+    if(!response.ok) throw Error('Download failed');
+    await stored('content','put',await response.blob(),item.checksum);
+    notice('Downloaded to this phone.');
+  }));
+  actions.append(button('Rename',async () => { const value = prompt('Display name',item.display_name); if (value) { await writeChange('mobile/media-action',{name:'rename',id:item.id,value,base_version:item._version}); await loadMedia(); box.hidden=true; } }));
+  actions.append(button('Category',async () => { const value = prompt('Category',item.category); if (value !== null) { await writeChange('mobile/media-action',{name:'category',id:item.id,value,base_version:item._version}); await loadMedia(); box.hidden=true; } }));
+  actions.append(button(item.favourite?'Remove favourite':'Favourite',async () => { await writeChange('mobile/media-action',{name:'favourite',id:item.id,value:!item.favourite,base_version:item._version}); await loadMedia(); box.hidden=true; }));
   actions.append(button('Use as background',() => call('media/background',{id:item.id})));
-  actions.append(button('Delete',async () => { if (confirm('Delete this media entry?')) { await call('mobile/media-action',{name:'delete',id:item.id,base_version:item._version}); await loadMedia(); box.hidden=true; } }));
+  actions.append(button('Delete',async () => { if (confirm('Delete this media entry?')) { await writeChange('mobile/media-action',{name:'delete',id:item.id,base_version:item._version}); await loadMedia(); box.hidden=true; } }));
   if (item.mime.startsWith('video/')) actions.append(button('Play',() => call('media/playback',{playing:true})),button('Pause',() => call('media/playback',{playing:false})),button('Restart',() => call('media/playback',{position:0,playing:true})));
   if (item.mime.startsWith('video/')) {
     actions.append(button('Mute',() => call('media/playback',{muted:true})),button('Unmute',() => call('media/playback',{muted:false})),button('Loop',() => call('media/playback',{loop:true})));
@@ -246,7 +314,7 @@ function openMedia(item) {
   box.append(actions); box.scrollIntoView({behavior:'smooth'});
 }
 $('media-search').oninput = renderMedia; $('media-filter').onchange = renderMedia; $('media-category').onchange = renderMedia;
-$('media-upload').onchange = async event => { for (const file of event.target.files) { try { if (!online) throw Error('Connect to upload media.'); const response = await fetch('/api/media/import',{method:'POST',headers:{'X-Filename':encodeURIComponent(file.name),'Content-Type':'application/octet-stream'},body:file}); const result=await response.json(); if (!response.ok) throw Error(result.error); notice(file.name + ' added.'); } catch (error) { notice(error.message); } } event.target.value=''; await loadMedia(); };
+$('media-upload').onchange = async event => { for (const file of event.target.files) { try { if (!online) { await enqueue('media/import',file); continue; } const response = await fetch('/api/media/import',{method:'POST',headers:{'X-Filename':encodeURIComponent(file.name),'Content-Type':'application/octet-stream'},body:file}); const result=await response.json(); if (!response.ok) throw Error(result.error); notice(file.name + ' added.'); } catch (error) { notice(error.message); } } event.target.value=''; await loadMedia(); };
 $('text-display').onclick = () => call('media/text',{text:mediaKeyboard.projectionText(),record:true}).catch(error => notice(error.message));
 $('text-save').onclick = async () => { mediaKeyboard.commit(); const name=prompt('Name for saved text'); if (name) { try { await call('media/save-text',{name,text:$('live-text').value}); await loadMedia(); } catch(error){notice(error.message);} } };
 $('text-load').onclick = () => { const item=media.saved.find(row=>row.id===$('saved-text').value); if(item) $('live-text').value=item.text; };
@@ -257,14 +325,151 @@ $('media-restore').onclick = () => call('media/restore',{}).catch(error => notic
 
 async function init() {
   state = cached('state') || {}; books = cached('books') || []; songs = cached('songs') || []; media = cached('media') || media;
-  if (books.length) fillBooks(); renderState(state); renderSongs(); renderMedia();
+  const initial=state; state={}; if (books.length) fillBooks(); renderState(initial); renderSongs(); renderMedia();
   try { books = await request('books'); cache('books',books); fillBooks(); } catch {}
-  await refreshState(); await loadSongs(true); poll(); syncSongLibrary();
+  await refreshState(); poll(); syncSongLibrary(); loadSongs(true);
+  restoreOffline().catch(error=>notice(error.message));
   setInterval(() => {
     if (!online) return;
-    if (!$('songs').hidden) loadSongs(true);
+    if (!$('songs').hidden && currentSong && !$('song-editor').open) {
+      const prior=currentSong;
+      request('mobile/song/'+prior.id).then(fresh=>{
+        if(currentSong===prior && prior._version!==fresh._version){
+          currentSong=fresh; renderSongDetail(); storeSongPage([fresh]);
+        }
+      }).catch(error=>{
+        if(currentSong===prior && error.message.includes('not found')){
+          currentSong=null; $('song-detail').hidden=true;
+        }
+      });
+    }
+    if (!$('songs').hidden && songOffset <= 80) loadSongs(true);
     if (!$('media').hidden) loadMedia();
     if (!songSyncing && Date.now() - (cached('songs-synced-at') || 0) > 5 * 60 * 1000) syncSongLibrary();
   }, 6000);
 }
+let bibleCopy, flushing=false;
+let liveToken=null, liveTimer, frozen=false;
+const liveButton=button('Start Live',async()=>{
+  if(liveToken){ stopLive(); return; }
+  const result=await call('media/text',{text:mediaKeyboard.projectionText(),record:true});
+  liveToken=result.token;
+  liveButton.textContent='Stop Live';
+  freezeButton.disabled=false;
+});
+function stopLive(){
+  clearTimeout(liveTimer);
+  liveToken=null;
+  frozen=false;
+  liveButton.textContent='Start Live';
+  freezeButton.textContent='Freeze';
+  freezeButton.disabled=true;
+}
+function sendLive(){
+  clearTimeout(liveTimer);
+  if(!liveToken || frozen) return;
+  liveTimer=setTimeout(async()=>{
+    try{await call('media/text',{text:mediaKeyboard.projectionText(),record:true,token:liveToken});}
+    catch(error){stopLive();notice(error.message);}
+  },180);
+}
+const freezeButton=button('Freeze',()=>{
+  frozen=!frozen;
+  freezeButton.textContent=frozen?'Resume':'Freeze';
+  sendLive();
+});
+freezeButton.disabled=true;
+$('text-display').after(liveButton,freezeButton);
+$('live-text').addEventListener('input',event=>{if(!event.isComposing)sendLive();});
+const pendingBox=node('section',null,'card');
+pendingBox.hidden=true;
+document.querySelector('main').prepend(pendingBox);
+
+async function stored(table,method,...args) {
+  const db=await offlineStore();
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction(table,method.startsWith('get')?'readonly':'readwrite');
+    const op=tx.objectStore(table)[method](...args);
+    tx.oncomplete=()=>resolve(op.result);
+    tx.onabort=()=>reject(tx.error || Error('Storage unavailable'));
+  });
+}
+
+async function showPending(){
+  const rows=await stored('pending','getAll');
+  pendingBox.hidden=!rows.length;
+  pendingBox.replaceChildren(node('h2','Pending changes'));
+  for(const row of rows){
+    const line=node('div',null,'item');
+    line.append(node('strong',row.data.title || row.data.name || row.path),
+      node('p',row.error || 'Waiting for connection'));
+    if(row.data.stanzas){
+      const copy=node('textarea');
+      copy.readOnly=true;
+      copy.value=row.data.stanzas.map(s=>s.lyrics).join('\n\n');
+      line.append(copy);
+    } else if(row.data.value!=null) line.append(node('p',String(row.data.value)));
+    if(row.error) line.append(button('Retry',async()=>{
+      if(!online || flushing || !confirm('Check the library first. Retrying an interrupted upload may add a duplicate. Continue?')) return;
+      row.error='';
+      await stored('pending','put',row);
+      await flush();
+    }));
+    line.append(button('Discard',async()=>{
+      if(!flushing && confirm('Discard this pending change?')){
+        await stored('pending','delete',row.key);
+        await showPending();
+      }
+    }));
+    pendingBox.append(line);
+  }
+}
+
+async function enqueue(path,data){
+  await stored('pending','add',{path,data});
+  await showPending();
+  notice('Saved on this phone until reconnect.');
+}
+
+async function writeChange(path,data){
+  if(!online) return enqueue(path,data);
+  return call(path,data);
+}
+
+async function flush(){
+  if(flushing) return;
+  flushing=true;
+  try {
+    for(const row of await stored('pending','getAll')){
+      if(!online || row.error) continue;
+      row.error='Delivery uncertain. Check the computer before retrying.';
+      await stored('pending','put',row);
+      try {
+        if(row.path==='media/import'){
+          const response=await fetch('/api/media/import',{method:'POST',headers:{'X-Filename':encodeURIComponent(row.data.name)},body:row.data});
+          if(!response.ok) throw Error('Upload failed. Review before retrying.');
+        } else {
+          const result=await request(row.path,row.data);
+          if(result._version) await storeSongPage([result]);
+          if(row.path==='mobile/song-delete') await stored('songs','delete',row.data.id);
+        }
+        await stored('pending','delete',row.key);
+      } catch(error){
+        row.error=error.message;
+        await stored('pending','put',row);
+      }
+    }
+    await showPending();
+  } finally { flushing=false; }
+}
+
+async function restoreOffline(){
+  bibleCopy=await stored('content','get','bible');
+  await flush();
+  if(online){
+    bibleCopy=await request('mobile/bible');
+    await stored('content','put',bibleCopy,'bible');
+  }
+}
+
 init();

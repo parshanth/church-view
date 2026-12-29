@@ -128,6 +128,9 @@ function render(next) {
   if ($('controls').hidden && changed) {
     window.scrollTo(0, 0);
   }
+  if (next.songs_changed !== state.songs_changed ) window.refreshPhoneSongs?.();
+  if (next.media_changed !== state.media_changed && activeView === 'media') window.loadMedia?.();
+  if (next.close_changed !== state.close_changed && !next.live && projectorOpen) $('close-screen').onclick();
   state = next;
   applyThemeColor(next.theme_color || DEFAULT_THEME_COLOR);
   $('theme-color').value = next.theme_color || DEFAULT_THEME_COLOR;

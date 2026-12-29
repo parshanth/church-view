@@ -56,9 +56,13 @@ class MobileBridgeTests(unittest.TestCase):
         connection = HTTPConnection('127.0.0.1', self.server.server_port)
         connection.request('GET', '/mobile/pair?token=' + self.token)
         response = connection.getresponse()
-        self.assertEqual(response.status, 302)
-        cookie = response.getheader('Set-Cookie', '').split(';')[0]
-        response.read()
+        self.assertEqual(response.status, 200)
+        set_cookie = response.getheader('Set-Cookie', '')
+        self.assertIn('SameSite=Lax', set_cookie)
+        cookie = set_cookie.split(';')[0]
+        page = response.read()
+        self.assertIn(b"location.replace('/mobile.html')", page)
+        self.assertNotIn(self.token.encode(), page)
         connection.close()
         self.assertTrue(cookie.startswith('church_view_mobile='))
         books = json.load(self.get('/api/books', cookie))
@@ -98,6 +102,11 @@ class MobileBridgeTests(unittest.TestCase):
             'title':'Local test song','language':'English',
             'stanzas':[{'lyrics':'Changed line','stanza_type':'Verse'}]}, cookie))
         self.assertNotEqual(changed['_version'], first_version)
+        page = json.load(self.get('/api/mobile/song-page?offset=0', cookie))
+        self.assertEqual(page['songs'][0]['_version'], changed['_version'])
+        with self.assertRaisesRegex(ValueError, 'changed on another device'):
+            self.app.songs.save(dict(saved, base_stanzas=saved['stanzas'],
+                                     base_title=saved['title'], base_language=saved['language']), saved['id'])
         with self.assertRaises(HTTPError) as conflict:
             self.post('/api/mobile/song-delete', {'id':saved['id'],'base_version':first_version}, cookie)
         self.assertEqual(conflict.exception.code, 409)
