@@ -2,25 +2,38 @@ CHURCH VIEW   /   Windows x64 preview
 
 1. Extract the entire ZIP to a local folder. Double-click Church View.exe.
    Keep the runtime folder beside the EXE. No Python setup is needed.
-2. Connect the projector. Press Windows + P, then choose Extend.
-3. Click Second screen. If the window stays on the laptop, drag it to the
-   projector or use Windows + Shift + Right Arrow. Double-click the black
-   window or press F there to enter full screen.
+   If the desktop window cannot start, double-click
+   Open Church View in Browser.cmd instead. Keep its command window open;
+   press Enter there when finished to stop the microphone and local server.
+   To retry native mode after a Python.Runtime error, use the Unblock checkbox
+   in the ZIP's Properties if Windows shows it, then extract again.
+2. Connect the projector, choose a verse, then click Go live. In desktop mode, Church
+   View switches Windows to Extend if needed and opens the projector window
+   full screen on the other display.
+3. If Windows cannot find the projector, press Windows + P and choose Extend,
+   then click Go live again. If the window stays on the laptop, drag it
+   to the projector or use Windows + Shift + Right Arrow. Double-click the
+   projector window or press F there to enter full screen.
 4. Tamil listening starts automatically. Choose Tamil, English or both for
-   display. Choose or say a book. Type a chapter, then a verse. Pause briefly
-   or press Enter between numbers. Previous verse and Next verse step across
-   chapters and books. Manual selections go live immediately.
-5. Auto live starts off. Spoken references fill the selectors. Press Enter
-   in Verse to confirm one. Enable Auto live to send complete single spoken
-   references automatically. Speech recognition can make mistakes. Rehearse
-   first and use manual mode if the room is noisy.
-6. Blank clears the projector and switches off Auto live. Only verse hides
+   display. Choose or say a book. Type a chapter, then a verse. Type each number
+   in one burst and the selection applies automatically. Previous verse and Next verse step across
+   chapters and books. Manual and spoken selections stay in the operator preview.
+5. Press Go live to send the selected verse to the projector. The button then
+   says Go black; press it to make the projector black. Press Go live again to
+   show the currently selected verse. Close shuts the projector window only.
+   Speech recognition can make mistakes. Check each verse before Go live.
+6. Only verse hides
    the controls on the laptop. Tap the laptop screen or press Esc to return.
-7. Click Stop listening when finished. Close both windows to exit. The local
-   server and microphone shut down when the operator window closes.
+   In Settings, use Add image or video to choose a JPEG, PNG, WebP, MP4 or
+   WebM background. Videos loop silently. Saved backgrounds are kept in
+   runtime/media and can be selected again in Settings. Keep this folder
+   writable and copy it with the app when moving to another computer.
+7. Click Stop listening when finished. In desktop mode, close the operator
+   window to exit. In browser mode, press Enter in its command window to exit.
 
-Church View opens its own desktop windows. Windows requires Microsoft
-WebView2 Runtime and .NET Framework 4.6.2 or newer. If WebView2 is missing,
+Native desktop mode requires Microsoft WebView2 Runtime and .NET Framework
+4.6.2 or newer. Browser mode uses the default browser on the laptop.
+If WebView2 is missing,
 install it from https://developer.microsoft.com/microsoft-edge/webview2/
 before launching the application.
 
@@ -33,3 +46,18 @@ profile. Never share this folder as part of an app distribution.
 Pilot build for testing. No phone connection is enabled. See the information
 icon and runtime/bible_data/ATTRIBUTION.md for Bible credits. Third-party
 notices and the speech model credit are included in the runtime folder.
+
+UPDATING AN EXISTING INSTALLATION
+
+1. Close Church View. Open %APPDATA% in File Explorer and back up the
+   entire Church View folder. It contains songs.sqlite3 (added and edited
+   songs) and media-library (imported files, saved text and history).
+2. Extract the new ZIP into a separate folder. Start it under the same
+   Windows user account. It will open the existing Songs and Media library.
+3. If you customized backgrounds or the design color in Settings, back up
+   the old app's runtime\media separately. To carry those settings forward,
+   copy that folder's contents to the new app's runtime\media while the app
+   is closed. Keep the old app folder until you have verified the update.
+
+When moving to another PC or Windows account, copy the backed-up Church View
+user-data folder into that account's %APPDATA% while Church View is closed.

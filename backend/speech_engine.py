@@ -72,3 +72,27 @@ class TamilIndicConformer:
         stream.accept_waveform(16000, audio)
         self.model.decode_stream(stream)
         return stream.result.text.strip()
+
+
+class TamilCTC:
+    """Hugging Face CTC checkpoint used by the optional training experiment."""
+
+    def __init__(self, directory):
+        import torch
+        from transformers import AutoModelForCTC, AutoProcessor
+        self.torch = torch
+        self.processor = AutoProcessor.from_pretrained(str(directory), local_files_only=True)
+        self.model = AutoModelForCTC.from_pretrained(str(directory), local_files_only=True).eval()
+        from .keyword_engine import KeywordEngine
+        self.engine = KeywordEngine.acoustic_engine(self.processor, self.model, 'ta')
+        self.last_acoustics = {}
+
+    def transcribe(self, audio):
+        from .keyword_engine import word_spans
+        inputs = self.processor(audio, sampling_rate=16000, return_tensors='pt')
+        with self.torch.no_grad():
+            scores = self.model(**inputs).logits.log_softmax(-1)
+            ids = scores.argmax(-1)
+        spans = word_spans(ids[0].tolist(), self.processor.tokenizer, self.engine['blank'])
+        self.last_acoustics = {'ta': (scores[0], spans, self.engine)}
+        return self.processor.batch_decode(ids)[0].strip()

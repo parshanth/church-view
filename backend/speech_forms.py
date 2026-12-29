@@ -9,31 +9,34 @@ import unicodedata
 # Cardinal pronunciation variants, not approximate matches to arbitrary words.
 # Shared by CTC, Whisper transcript parsing and typed examples.
 TAMIL_CARDINAL_FORMS = {
-    1: ('ஒன்று', 'ஒன்னு', 'ஒண்ணு', 'ஒனு'),
-    2: ('இரண்டு', 'ரெண்டு'),
-    3: ('மூன்று', 'மூணு', 'மூனு'),
+    1: ('ஒன்று', 'ஒன்னு', 'ஒண்ணு', 'ஒனு', 'ஒண்டு', 'ஒன்டு'),
+    2: ('இரண்டு', 'ரெண்டு', 'ரண்டு', 'இண்டு'),
+    3: ('மூன்று', 'மூணு', 'மூனு', 'மோனு'),
     4: ('நான்கு', 'நாலு'),
     5: ('ஐந்து', 'அஞ்சு', 'அஞ்சி'),
     6: ('ஆறு', 'ஆரு'),
     7: ('ஏழு', 'ஏளு', 'ஏலு'),
     8: ('எட்டு',),
-    9: ('ஒன்பது', 'ஒம்பது', 'ஒம்புது', 'ஒம்போது'),
+    9: ('ஒன்பது', 'ஒம்பது', 'ஒம்புது', 'ஒம்போது', 'ஒபது'),
     10: ('பத்து',),
-    11: ('பதினொன்று', 'பதினொன்னு'),
-    12: ('பன்னிரண்டு', 'பன்னிரெண்டு'),
+    11: ('பதினொன்று', 'பதினொன்னு', 'பதுனொன்னு', 'அதனொன்னு'),
+    12: ('பன்னிரண்டு', 'பன்னிரெண்டு', 'பன்னண்டு'),
     13: ('பதின்மூன்று', 'பதிமூணு', 'பதின்மூணு'),
     14: ('பதினான்கு', 'பதினாலு'),
     15: ('பதினைந்து', 'பதினஞ்சு', 'பதினஞ்சி'),
     16: ('பதினாறு', 'பதினாரு'),
     17: ('பதினேழு', 'பதினேளு'),
     18: ('பதினெட்டு',),
-    19: ('பத்தொன்பது', 'பத்தொம்பது', 'பத்தொம்புது'),
+    19: ('பத்தொன்பது', 'பத்தொம்பது', 'பத்தொம்புது', 'பத்தொபபது', 'பத்தும்போது'),
     20: ('இருபது', 'இருவது'),
 }
 TAMIL_CARDINALS = {word: value for value, forms in TAMIL_CARDINAL_FORMS.items() for word in forms}
 
 # Romanized Tamil is useful for typed examples and mixed-script transcripts.
 ROMAN_FORMS = {
+    'ebreyar': 'எபிரெயர்', 'ebireyar': 'எபிரெயர்',
+    'aposthalar': 'அப்போஸ்தலர்', 'apposthalar': 'அப்போஸ்தலர்',
+    'nadapadigal': 'நடபடிகள்', 'eelu': 'ஏழு',
     'aelu': 'ஏழு', 'etu': 'எட்டு', 'ombothu': 'ஒம்பது',
     'pathinonu': 'பதினொன்று', 'panendu': 'பன்னிரண்டு',
     'pathinarru': 'பதினாறு',
@@ -49,6 +52,7 @@ ROMAN_FORMS = {
     'nyayathibathigal': 'நியாயாதிபதிகள்', 'niyayathibathigal': 'நியாயாதிபதிகள்',
     'nyaayaathibathigal': 'நியாயாதிபதிகள்',
     'sangetham': 'சங்கீதம்', 'sangeetham': 'சங்கீதம்', 'sangeedham': 'சங்கீதம்',
+    'yakobu': 'யாக்கோபு', 'yaakobu': 'யாக்கோபு',
     'nanku': 'நான்கு', 'naanku': 'நான்கு', 'nangu': 'நான்கு',
     'aindhu': 'ஐந்து', 'aindu': 'ஐந்து',
     'yelu': 'ஏழு', 'elu': 'ஏழு', 'onbadhu': 'ஒன்பது', 'ombadhu': 'ஒம்பது',
@@ -141,10 +145,16 @@ def roman_word(word):
                 compound = ' ' in translated and all(w in _tamil_numeric_tokens for w in translated.split())
                 if translated != tail and (tail in _roman_numeric_tokens or compound):
                     return tamil + ' ' + translated
+    # Adjacent spoken chapter and verse numbers can be transcribed as one word.
+    pairs = {(ROMAN_FORMS[word[:i]], ROMAN_FORMS[word[i:]])
+             for i in range(1, len(word))
+             if word[:i] in _roman_numeric_tokens and word[i:] in _roman_numeric_tokens}
+    if len(pairs) == 1:
+        return ' '.join(next(iter(pairs)))
     return word
 
-CHAPTER_WORDS = {'chapter', 'chapters', 'அதிகாரம்', 'அதிகாரத்தில்', 'அதிகாரத்திலே', 'அதிகாரத்தை'}
-VERSE_WORDS = {'verse', 'verses', 'வசனம்', 'வசனங்கள்', 'வசனத்தை', 'வசனத்தில்', 'வசனத்திலே', 'வசனத்திலிருந்து'}
+CHAPTER_WORDS = {'chapter', 'chapters', 'சாப்டர்', 'சேப்டர்', 'அதிகாரம்', 'அதிகாரத்தில்', 'அதிகாரத்திலே', 'அதிகாரத்தை'}
+VERSE_WORDS = {'verse', 'verses', 'வெர்ஸ்', 'வர்ஸ்', 'வசனம்', 'வசனங்கள்', 'வசனத்தை', 'வசனத்தில்', 'வசனத்திலே', 'வசனத்திலிருந்து'}
 # Tamil compound stems can occur without the final ம் in connected speech.
 CHAPTER_WORDS.add('அதிகாரம்'[:-2])
 VERSE_WORDS.add('வசனம்'[:-2])
@@ -163,6 +173,18 @@ def normalize_spoken_text(text):
                   'லேவியராகமம்', text)
     text = re.sub(r'(?<![\w\u0b80-\u0bff])ஆதி\s+ஆாகமான்(?![\w\u0b80-\u0bff])',
                   'ஆதியாகமம்', text)
+    text = re.sub(r'(?<![\w\u0b80-\u0bff])(?:மத்தையு|மத்தேோ|மத்தேயோ|மத்தேவு|மத்தேயு)(?![\w\u0b80-\u0bff])', 'மத்தேயு', text)
+    text = re.sub(r'இருபத்(?:த)?\s+ஒன்ன(?=\s|$)', 'இருபத்தி ஒன்னு', text)
+    text = re.sub(r'இருபத்(?:த)?\s+', 'இருபத்தி ', text)
+    text = re.sub(r'(?<![\w\u0b80-\u0bff])யோ\s+வன்(?=\s|$)', 'யோவான்', text)
+    text = re.sub(r'(?<![\w\u0b80-\u0bff])(ஒன்ற|இரண்ட|மூன்ற)ி(?=யோவான்)', r'\1ு ', text)
+    text = text.replace('யுூதா', 'யூதா')
+    for joined, separated in {
+        'ஒன்றுரெண்டு': 'ஒன்று இரண்டு', 'ஒன்றிரண்டு': 'ஒன்று இரண்டு',
+        'ஒன்றொன்னு': 'ஒன்று ஒன்னு', 'மூணுநாலு': 'மூணு நாலு',
+        'மூன்றுநான்கு': 'மூன்று நான்கு', 'ஒண்ணுரெண்டு': 'ஒண்ணு ரெண்டு',
+    }.items():
+        text = text.replace(joined, separated)
     text = text.replace('கொறிந்தியர்', 'கொரிந்தியர்').replace('பதிின்மூன்று', 'பதின்மூன்று')
     text = re.sub(r'யோவான்\s+சுபசேஷ(?=\s)', 'யோவான் சுவிசேஷம்', text)
     # Spoken teen prefixes sometimes arrive as separate words. Only join a
@@ -172,6 +194,7 @@ def normalize_spoken_text(text):
     # Optional spoken labels are grammar, not part of the number itself.
     text = re.sub(r'\b(chapters?|verses?)\s+number\b', r'\1', text)
     text = re.sub(r'\bcolon\b', ':', text)
+    text = re.sub(r'(?<!\d)(\d+)\.(\d+)(?!\d)', r'\1:\2', text)
     text = text.replace('–', '-').replace('—', '-')
     text = re.sub(r'\b(?:a|an)\s+hundred\b', 'one hundred', text)
     # Preserve English compound numbers; handle Roman suffixes attached to digits.

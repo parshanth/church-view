@@ -7,3 +7,5 @@ torch>=2.2,<3
 transformers>=4.40,<6
 sherpa-onnx==2.0.4
 pywebview==6.2.1
+pypdf==7.4.2
+pyobjc-framework-Vision==13.1; sys_platform == "darwin"

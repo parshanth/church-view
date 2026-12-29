@@ -1,0 +1,365 @@
+{
+  "index": {
+    "count": 9822,
+    "indexed_songs": 9822,
+    "indexed_stanzas": 49156,
+    "indexing_progress": {
+      "done": 0,
+      "total": 0
+    },
+    "importing": false,
+    "import_result": {
+      "imported": 0,
+      "skipped": 9822,
+      "error": null
+    },
+    "source_available": true
+  },
+  "cases": [
+    {
+      "label": "Exact Tamil title",
+      "query": "என்னை மறவா இயேசு நாதா",
+      "expected_ids": [
+        1467,
+        1481
+      ],
+      "expected_stanza": 1,
+      "top_ids": [
+        1467,
+        1481,
+        1482
+      ],
+      "top_stanza": 1,
+      "top1": true,
+      "top5": true,
+      "stanza_correct": true,
+      "latency_ms": 134.57
+    },
+    {
+      "label": "Partial Tamil title",
+      "query": "என்னை மறவா",
+      "expected_ids": [
+        1467,
+        1481
+      ],
+      "expected_stanza": 1,
+      "top_ids": [
+        1467,
+        1481,
+        1482,
+        1390,
+        2306
+      ],
+      "top_stanza": 1,
+      "top1": true,
+      "top5": true,
+      "stanza_correct": true,
+      "latency_ms": 131.69
+    },
+    {
+      "label": "Tamil title in Latin",
+      "query": "ennai marava yesu natha",
+      "expected_ids": [
+        1467,
+        1481
+      ],
+      "expected_stanza": 1,
+      "top_ids": [
+        1467,
+        1481,
+        1482
+      ],
+      "top_stanza": 1,
+      "top1": true,
+      "top5": true,
+      "stanza_correct": true,
+      "latency_ms": 69.21
+    },
+    {
+      "label": "Repeated vowel",
+      "query": "ennai maravaa yesu naathaa",
+      "expected_ids": [
+        1467,
+        1481
+      ],
+      "expected_stanza": 1,
+      "top_ids": [
+        1481,
+        1467,
+        1482
+      ],
+      "top_stanza": 1,
+      "top1": true,
+      "top5": true,
+      "stanza_correct": true,
+      "latency_ms": 69.76
+    },
+    {
+      "label": "Misspelling",
+      "query": "ennay maravaa",
+      "expected_ids": [
+        1467,
+        1481
+      ],
+      "expected_stanza": 1,
+      "top_ids": [
+        1467,
+        1481,
+        1482,
+        1390,
+        2306
+      ],
+      "top_stanza": 1,
+      "top1": true,
+      "top5": true,
+      "stanza_correct": true,
+      "latency_ms": 70.44
+    },
+    {
+      "label": "Exact English title",
+      "query": "Alas And Did My Savior Bleed",
+      "expected_ids": [
+        7
+      ],
+      "expected_stanza": 1,
+      "top_ids": [
+        7
+      ],
+      "top_stanza": 1,
+      "top1": true,
+      "top5": true,
+      "stanza_correct": true,
+      "latency_ms": 93.77
+    },
+    {
+      "label": "Partial English title",
+      "query": "Savior Bleed",
+      "expected_ids": [
+        7
+      ],
+      "expected_stanza": 1,
+      "top_ids": [
+        7
+      ],
+      "top_stanza": 1,
+      "top1": true,
+      "top5": true,
+      "stanza_correct": true,
+      "latency_ms": 60.87
+    },
+    {
+      "label": "Second stanza English",
+      "query": "Would He devote that sacred head",
+      "expected_ids": [
+        7
+      ],
+      "expected_stanza": 2,
+      "top_ids": [
+        7
+      ],
+      "top_stanza": 2,
+      "top1": true,
+      "top5": true,
+      "stanza_correct": true,
+      "latency_ms": 54.85
+    },
+    {
+      "label": "Third stanza English",
+      "query": "Was it for crimes that I have done",
+      "expected_ids": [
+        7
+      ],
+      "expected_stanza": 3,
+      "top_ids": [
+        7
+      ],
+      "top_stanza": 3,
+      "top1": true,
+      "top5": true,
+      "stanza_correct": true,
+      "latency_ms": 59.98
+    },
+    {
+      "label": "Final stanza English",
+      "query": "Here Lord I give myself away",
+      "expected_ids": [
+        7
+      ],
+      "expected_stanza": 10,
+      "top_ids": [
+        7
+      ],
+      "top_stanza": 10,
+      "top1": true,
+      "top5": true,
+      "stanza_correct": true,
+      "latency_ms": 69.83
+    },
+    {
+      "label": "Second stanza Tamil",
+      "query": "வல்ல ஜீவ வாக்குத்தத்தங்கள்",
+      "expected_ids": [
+        1467,
+        1481
+      ],
+      "expected_stanza": 2,
+      "top_ids": [
+        1467,
+        1481
+      ],
+      "top_stanza": 2,
+      "top1": true,
+      "top5": true,
+      "stanza_correct": true,
+      "latency_ms": 129.29
+    },
+    {
+      "label": "Third stanza Tamil",
+      "query": "பயப்படாதே வலக்கரத்தாலே",
+      "expected_ids": [
+        1467,
+        1481
+      ],
+      "expected_stanza": 3,
+      "top_ids": [
+        1467,
+        1481
+      ],
+      "top_stanza": 3,
+      "top1": true,
+      "top5": true,
+      "stanza_correct": true,
+      "latency_ms": 122.36
+    },
+    {
+      "label": "Final stanza Tamil",
+      "query": "என்னை முற்றும் ஒப்புவித்தேனே",
+      "expected_ids": [
+        1467,
+        1481
+      ],
+      "expected_stanza": 8,
+      "top_ids": [
+        1467,
+        1481
+      ],
+      "top_stanza": 8,
+      "top1": true,
+      "top5": true,
+      "stanza_correct": true,
+      "latency_ms": 136.33
+    },
+    {
+      "label": "Tamil lyrics in Latin",
+      "query": "payapadathe valakarathale",
+      "expected_ids": [
+        1467,
+        1481
+      ],
+      "expected_stanza": 3,
+      "top_ids": [
+        1467,
+        1481
+      ],
+      "top_stanza": 3,
+      "top1": true,
+      "top5": true,
+      "stanza_correct": true,
+      "latency_ms": 59.94
+    },
+    {
+      "label": "Mixed query",
+      "query": "என்னை marava",
+      "expected_ids": [
+        1467,
+        1481
+      ],
+      "expected_stanza": 1,
+      "top_ids": [
+        1467,
+        1481,
+        1482,
+        1390,
+        2306
+      ],
+      "top_stanza": 1,
+      "top1": true,
+      "top5": true,
+      "stanza_correct": true,
+      "latency_ms": 133.59
+    },
+    {
+      "label": "Tamil phrase",
+      "query": "என் கிருபை உனக்குப் போதும்",
+      "expected_ids": [
+        1345
+      ],
+      "expected_stanza": 1,
+      "top_ids": [
+        1345,
+        2097
+      ],
+      "top_stanza": 1,
+      "top1": true,
+      "top5": true,
+      "stanza_correct": true,
+      "latency_ms": 127.86
+    },
+    {
+      "label": "English stanza three",
+      "query": "Shepherds why this jubilee",
+      "expected_ids": [
+        8
+      ],
+      "expected_stanza": 3,
+      "top_ids": [
+        8
+      ],
+      "top_stanza": 3,
+      "top1": true,
+      "top5": true,
+      "stanza_correct": true,
+      "latency_ms": 56.27
+    },
+    {
+      "label": "English stanza final",
+      "query": "See within a manger laid",
+      "expected_ids": [
+        8
+      ],
+      "expected_stanza": 5,
+      "top_ids": [
+        8
+      ],
+      "top_stanza": 5,
+      "top1": true,
+      "top5": true,
+      "stanza_correct": true,
+      "latency_ms": 56.2
+    },
+    {
+      "label": "Shared title",
+      "query": "ஆத்துமாவே நன்றி சொல்லு",
+      "expected_ids": [
+        967,
+        970,
+        971
+      ],
+      "expected_stanza": 1,
+      "top_ids": [
+        967,
+        970,
+        971
+      ],
+      "top_stanza": 1,
+      "top1": true,
+      "top5": true,
+      "stanza_correct": true,
+      "latency_ms": 154.22
+    }
+  ],
+  "top1": 19,
+  "top5": 19,
+  "stanza_correct": 19,
+  "count": 19
+}

@@ -4,10 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Church View · Projector</title>
-  <link rel="stylesheet" href="/style.css">
-  <script src="/projector.js" defer></script>
+  <link rel="icon" type="image/png" href="/icon.png">
+  <link rel="stylesheet" href="/style.css?v=20261220-projector-glass">
+  <script src="/theme.js?v=20261220-theme1" defer></script>
+  <script src="/verse_fit.js" defer></script>
+  <link rel="stylesheet" href="/media.css">
+  <script src="/media_projector.js" defer></script>
+  <script src="/projector.js?v=20261219-slide-transition1" defer></script>
 </head>
 <body class="projector">
+  <video id="projector-background-video" class="background-video" autoplay muted loop playsinline hidden></video>
   <main id="passage" aria-live="polite" hidden>
     <h1 id="reference-title"></h1>
     <div id="verse-text"></div>

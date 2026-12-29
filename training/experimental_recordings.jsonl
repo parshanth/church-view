@@ -1,0 +1,99 @@
+{"audio": "speaker-1-0001.wav", "text": "ஆதியாகமம்", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-Genesis", "duration": 2.281}
+{"audio": "speaker-1-0002.wav", "text": "யாத்திராகமம்", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-Exodus", "duration": 2.239}
+{"audio": "speaker-1-0003.wav", "text": "லேவியராகமம்", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-Leviticus", "duration": 2.495}
+{"audio": "speaker-1-0004.wav", "text": "எண்ணாகமம்", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-Numbers", "duration": 2.793}
+{"audio": "speaker-1-0005.wav", "text": "உபாகமம்", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-Deuteronomy", "duration": 1.705}
+{"audio": "speaker-1-0006.wav", "text": "யோசுவா", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-Joshua", "duration": 2.068}
+{"audio": "speaker-1-0007.wav", "text": "நியாயாதிபதிகள்", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-Judges", "duration": 2.772}
+{"audio": "speaker-1-0008.wav", "text": "ரூத்", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-Ruth", "duration": 2.217}
+{"audio": "speaker-1-0009.wav", "text": "ஒன்று சாமுவேல்", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-1 Samuel", "duration": 2.473}
+{"audio": "speaker-1-0010.wav", "text": "இரண்டு சாமுவேல்", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-2 Samuel", "duration": 2.047}
+{"audio": "speaker-1-0011.wav", "text": "ஒன்று இராஜாக்கள்", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-1 Kings", "duration": 2.772}
+{"audio": "speaker-1-0012.wav", "text": "இரண்டு இராஜாக்கள்", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-2 Kings", "duration": 2.58}
+{"audio": "speaker-1-0013.wav", "text": "ஒன்று நாளாகமம்", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-1 Chronicles", "duration": 2.217}
+{"audio": "speaker-1-0014.wav", "text": "இரண்டு நாளாகமம்", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-2 Chronicles", "duration": 2.281}
+{"audio": "speaker-1-0015.wav", "text": "எஸ்றா", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-Ezra", "duration": 1.513}
+{"audio": "speaker-1-0016.wav", "text": "நெகேமியா", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-Nehemiah", "duration": 2.495}
+{"audio": "speaker-1-0017.wav", "text": "எஸ்தர்", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-Esther", "duration": 1.577}
+{"audio": "speaker-1-0018.wav", "text": "யோபு", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-Job", "duration": 1.833}
+{"audio": "speaker-1-0019.wav", "text": "சங்கீதம்", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-Psalms", "duration": 2.26}
+{"audio": "speaker-1-0020.wav", "text": "நீதிமொழிகள்", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-Proverbs", "duration": 1.641}
+{"audio": "speaker-1-0021.wav", "text": "பிரசங்கி", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-Ecclesiastes", "duration": 1.705}
+{"audio": "speaker-1-0022.wav", "text": "உன்னதப்பாட்டு", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-Song of Solomon", "duration": 1.812}
+{"audio": "speaker-1-0023.wav", "text": "ஏசாயா", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-Isaiah", "duration": 1.599}
+{"audio": "speaker-1-0024.wav", "text": "எரேமியா", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-Jeremiah", "duration": 1.577}
+{"audio": "speaker-1-0025.wav", "text": "புலம்பல்", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-Lamentations", "duration": 2.431}
+{"audio": "speaker-1-0026.wav", "text": "எசேக்கியேல்", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-Ezekiel", "duration": 2.58}
+{"audio": "speaker-1-0027.wav", "text": "தானியேல்", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-Daniel", "duration": 1.129}
+{"audio": "speaker-1-0028.wav", "text": "ஓசியா", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-Hosea", "duration": 1.897}
+{"audio": "speaker-1-0029.wav", "text": "யோவேல்", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-Joel", "duration": 1.748}
+{"audio": "speaker-1-0030.wav", "text": "ஆமோஸ்", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-Amos", "duration": 1.705}
+{"audio": "speaker-1-0031.wav", "text": "ஒபதியா", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-Obadiah", "duration": 2.409}
+{"audio": "speaker-1-0032.wav", "text": "யோனா", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-Jonah", "duration": 2.516}
+{"audio": "speaker-1-0033.wav", "text": "மீகா", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-Micah", "duration": 2.559}
+{"audio": "speaker-1-0034.wav", "text": "நாகூம்", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-Nahum", "duration": 2.559}
+{"audio": "speaker-1-0035.wav", "text": "ஆபகூக்", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-Habakkuk", "duration": 2.431}
+{"audio": "speaker-1-0036.wav", "text": "செப்பனியா", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-Zephaniah", "duration": 2.751}
+{"audio": "speaker-1-0037.wav", "text": "ஆகாய்", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-Haggai", "duration": 2.324}
+{"audio": "speaker-1-0038.wav", "text": "சகரியா", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-Zechariah", "duration": 2.58}
+{"audio": "speaker-1-0039.wav", "text": "மல்கியா", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-Malachi", "duration": 2.153}
+{"audio": "speaker-1-0040.wav", "text": "மத்தேயு", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-Matthew", "duration": 2.26}
+{"audio": "speaker-1-0041.wav", "text": "மாற்கு", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-Mark", "duration": 1.663}
+{"audio": "speaker-1-0042.wav", "text": "லூக்கா", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-Luke", "duration": 2.537}
+{"audio": "speaker-1-0043.wav", "text": "யோவான்", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-John", "duration": 2.175}
+{"audio": "speaker-1-0044.wav", "text": "அப்போஸ்தலர்", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-Acts", "duration": 2.367}
+{"audio": "speaker-1-0045.wav", "text": "ரோமர்", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-Romans", "duration": 2.409}
+{"audio": "speaker-1-0046.wav", "text": "ஒன்று கொரிந்தியர்", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-1 Corinthians", "duration": 2.217}
+{"audio": "speaker-1-0047.wav", "text": "இரண்டு கொரிந்தியர்", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-2 Corinthians", "duration": 2.132}
+{"audio": "speaker-1-0048.wav", "text": "கலாத்தியர்", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-Galatians", "duration": 1.748}
+{"audio": "speaker-1-0049.wav", "text": "எபேசியர்", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-Ephesians", "duration": 2.665}
+{"audio": "speaker-1-0050.wav", "text": "பிலிப்பியர்", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-Philippians", "duration": 2.644}
+{"audio": "speaker-1-0051.wav", "text": "கொலோசெயர்", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-Colossians", "duration": 2.729}
+{"audio": "speaker-1-0052.wav", "text": "ஒன்று தெசலோனிக்கேயர்", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-1 Thessalonians", "duration": 3.412}
+{"audio": "speaker-1-0053.wav", "text": "இரண்டு தெசலோனிக்கேயர்", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-2 Thessalonians", "duration": 3.497}
+{"audio": "speaker-1-0054.wav", "text": "ஒன்று தீமோத்தேயு", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-1 Timothy", "duration": 3.177}
+{"audio": "speaker-1-0055.wav", "text": "இரண்டு தீமோத்தேயு", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-2 Timothy", "duration": 2.9}
+{"audio": "speaker-1-0056.wav", "text": "தீத்து", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-Titus", "duration": 2.623}
+{"audio": "speaker-1-0057.wav", "text": "பிலேமோன்", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-Philemon", "duration": 2.815}
+{"audio": "speaker-1-0058.wav", "text": "எபிரெயர்", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-Hebrews", "duration": 2.196}
+{"audio": "speaker-1-0059.wav", "text": "யாக்கோபு", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-James", "duration": 1.983}
+{"audio": "speaker-1-0060.wav", "text": "ஒன்று பேதுரு", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-1 Peter", "duration": 1.791}
+{"audio": "speaker-1-0061.wav", "text": "இரண்டு பேதுரு", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-2 Peter", "duration": 2.815}
+{"audio": "speaker-1-0062.wav", "text": "ஒன்று யோவான்", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-1 John", "duration": 2.836}
+{"audio": "speaker-1-0063.wav", "text": "இரண்டு யோவான்", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-2 John", "duration": 2.836}
+{"audio": "speaker-1-0064.wav", "text": "மூன்று யோவான்", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-3 John", "duration": 2.879}
+{"audio": "speaker-1-0065.wav", "text": "யூதா", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-Jude", "duration": 2.943}
+{"audio": "speaker-1-0066.wav", "text": "வெளிப்படுத்தின விசேஷம்", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-book-Revelation", "duration": 3.497}
+{"audio": "speaker-1-0067.wav", "text": "ஒன்று", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-number-1", "duration": 1.812}
+{"audio": "speaker-1-0068.wav", "text": "இரண்டு", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-number-2", "duration": 1.833}
+{"audio": "speaker-1-0069.wav", "text": "மூன்று", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-number-3", "duration": 2.025}
+{"audio": "speaker-1-0070.wav", "text": "நான்கு", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-number-4", "duration": 2.729}
+{"audio": "speaker-1-0071.wav", "text": "ஐந்து", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-number-5", "duration": 2.388}
+{"audio": "speaker-1-0072.wav", "text": "ஆறு", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-number-6", "duration": 2.324}
+{"audio": "speaker-1-0073.wav", "text": "ஏழு", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-number-7", "duration": 2.153}
+{"audio": "speaker-1-0074.wav", "text": "எட்டு", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-number-8", "duration": 2.388}
+{"audio": "speaker-1-0075.wav", "text": "ஒன்பது", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-number-9", "duration": 2.431}
+{"audio": "speaker-1-0076.wav", "text": "பத்து", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-number-10", "duration": 2.153}
+{"audio": "speaker-1-0077.wav", "text": "பதினொன்று", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-number-11", "duration": 3.305}
+{"audio": "speaker-1-0078.wav", "text": "பன்னிரண்டு", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-number-12", "duration": 2.793}
+{"audio": "speaker-1-0079.wav", "text": "பதின்மூன்று", "speaker": "speaker-1", "split": "train", "language": "ta", "prompt_id": "ta-number-13", "duration": 2.665}
+{"audio": "speaker-1-0080.wav", "text": "பதினான்கு", "speaker": "speaker-1", "split": "validation", "language": "ta", "prompt_id": "ta-number-14", "duration": 2.729}
+{"audio": "speaker-1-0081.wav", "text": "பதினைந்து", "speaker": "speaker-1", "split": "validation", "language": "ta", "prompt_id": "ta-number-15", "duration": 2.537}
+{"audio": "speaker-1-0082.wav", "text": "பதினாறு", "speaker": "speaker-1", "split": "validation", "language": "ta", "prompt_id": "ta-number-16", "duration": 2.452}
+{"audio": "speaker-1-0083.wav", "text": "பதினேழு", "speaker": "speaker-1", "split": "validation", "language": "ta", "prompt_id": "ta-number-17", "duration": 3.028}
+{"audio": "speaker-1-0084.wav", "text": "பதினெட்டு", "speaker": "speaker-1", "split": "validation", "language": "ta", "prompt_id": "ta-number-18", "duration": 2.751}
+{"audio": "speaker-1-0085.wav", "text": "பத்தொன்பது", "speaker": "speaker-1", "split": "validation", "language": "ta", "prompt_id": "ta-number-19", "duration": 2.665}
+{"audio": "speaker-1-0086.wav", "text": "இருபது", "speaker": "speaker-1", "split": "validation", "language": "ta", "prompt_id": "ta-number-20", "duration": 2.217}
+{"audio": "speaker-1-0087.wav", "text": "இருபது ஒன்று", "speaker": "speaker-1", "split": "validation", "language": "ta", "prompt_id": "ta-number-21", "duration": 2.324}
+{"audio": "speaker-1-0088.wav", "text": "இருபது இரண்டு", "speaker": "speaker-1", "split": "validation", "language": "ta", "prompt_id": "ta-number-22", "duration": 1.599}
+{"audio": "speaker-1-0089.wav", "text": "இருபது மூன்று", "speaker": "speaker-1", "split": "validation", "language": "ta", "prompt_id": "ta-number-23", "duration": 1.791}
+{"audio": "speaker-1-0090.wav", "text": "இருபது நான்கு", "speaker": "speaker-1", "split": "validation", "language": "ta", "prompt_id": "ta-number-24", "duration": 1.663}
+{"audio": "speaker-1-0091.wav", "text": "இருபது ஐந்து", "speaker": "speaker-1", "split": "validation", "language": "ta", "prompt_id": "ta-number-25", "duration": 2.345}
+{"audio": "speaker-1-0092.wav", "text": "இருபது ஆறு", "speaker": "speaker-1", "split": "validation", "language": "ta", "prompt_id": "ta-number-26", "duration": 2.281}
+{"audio": "speaker-1-0093.wav", "text": "இருபது ஏழு", "speaker": "speaker-1", "split": "validation", "language": "ta", "prompt_id": "ta-number-27", "duration": 2.729}
+{"audio": "speaker-1-0094.wav", "text": "இருபது எட்டு", "speaker": "speaker-1", "split": "validation", "language": "ta", "prompt_id": "ta-number-28", "duration": 2.665}
+{"audio": "speaker-1-0095.wav", "text": "இருபது ஒன்பது", "speaker": "speaker-1", "split": "validation", "language": "ta", "prompt_id": "ta-number-29", "duration": 2.217}
+{"audio": "speaker-1-0096.wav", "text": "முப்பது", "speaker": "speaker-1", "split": "validation", "language": "ta", "prompt_id": "ta-number-30", "duration": 2.047}
+{"audio": "speaker-1-0097.wav", "text": "முப்பது ஒன்று", "speaker": "speaker-1", "split": "validation", "language": "ta", "prompt_id": "ta-number-31", "duration": 2.132}
+{"audio": "speaker-1-0098.wav", "text": "முப்பது இரண்டு", "speaker": "speaker-1", "split": "validation", "language": "ta", "prompt_id": "ta-number-32", "duration": 1.897}
+{"audio": "speaker-1-0099.wav", "text": "முப்பது மூன்று", "speaker": "speaker-1", "split": "validation", "language": "ta", "prompt_id": "ta-number-33", "duration": 1.855}

@@ -13,7 +13,7 @@ class DisplayEvent:
     book: str | None = None
 
 
-def unclear(message='Book or numbers unclear. Please repeat the book, chapter and verse.'):
+def unclear(message=''):
     return DisplayEvent(message, ('unclear', message), 0)
 
 
@@ -109,7 +109,8 @@ class DisplayState:
         if self.last and now - self.last_time < self.cooldown:
             # An overlapping audio tail cannot downgrade a completed reference
             # or replace a stronger book with an unrelated weak suggestion.
-            if event.priority < self.last.priority:
+            new_book = event.priority == 2 and event.book and event.book != self.last.book
+            if event.priority < self.last.priority and not new_book:
                 return None
             if event.priority == self.last.priority == 1 and event.book != self.last.book:
                 return None

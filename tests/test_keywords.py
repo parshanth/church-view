@@ -7,6 +7,7 @@ import torch
 
 from backend.keyword_engine import Candidate, KeywordEngine, aliases, word_spans
 from backend.audio_stream import Segmenter
+from backend.acoustic_preview import number_suggestion
 from backend.listen import DuplicateFilter
 from backend.vocabulary import BIBLE_BOOKS
 
@@ -27,7 +28,7 @@ class Tokenizer:
 
 def fixture(language):
     entries = list(aliases(language))
-    tokenizer = Tokenizer([entry[2] for entry in entries] + ['THREE SAMUEL FOUR JOHN FIVE CORINTHIANS மழை இன்று நான்காம் ஐந்து'])
+    tokenizer = Tokenizer([entry[2] for entry in entries] + ['THREE SAMUEL FOUR JOHN FIVE CORINTHIANS மழை இன்று நான்காம் ஐந்து நாலு அஞ்சு கஞ்சி'])
     candidates = [Candidate(book, tamil, alias, tuple(tokenizer(alias).input_ids)) for book, tamil, alias in entries]
     return dict(language=language, processor=SimpleNamespace(tokenizer=tokenizer), candidates=candidates, blank=0)
 
@@ -43,6 +44,52 @@ def evidence(text, tokenizer):
 
 
 class KeywordTest(unittest.TestCase):
+    def test_matthew_partial_checks_unclear_verse_against_audio(self):
+        from backend.web import Application
+        from backend.reference_parser import Reference, ReferenceSession
+        engine = fixture('ta')
+        tokenizer = engine['processor'].tokenizer
+        tokenizer.unk_token_id = 1
+        text = 'மத்தையு நாலு கஞ்சி'
+        scores, words = evidence(text, tokenizer)
+        # A near-tied initial vowel supports அஞ்சி even though கஞ்சி won
+        # the unrestricted transcript. Preserve that transcript in the UI.
+        verse = words[-1]
+        window = scores[verse.start:verse.end]
+        window[window.argmax(-1) == tokenizer.ids['க'], tokenizer.ids['அ']] = -.1
+        app = Application()
+        for previous in ('', 'Matthew 4', 'John 3'):
+            session = ReferenceSession()
+            if previous:
+                session.feed(previous)
+            event, heard, live = app.acoustic_preview((scores, words, engine), session, 'Matthew')
+            self.assertEqual(event.key, ('references', (Reference('Matthew', 4, 5),)))
+            self.assertEqual(heard, text)
+            self.assertFalse(live)
+
+    def test_numbers_after_pause_use_pending_book(self):
+        from backend.web import Application
+        from backend.reference_parser import Reference, ReferenceSession
+        engine = fixture('ta')
+        tokenizer = engine['processor'].tokenizer
+        tokenizer.unk_token_id = 1
+        scores, words = evidence('நாலு அஞ்சு', tokenizer)
+        session = ReferenceSession()
+        session.feed('Matthew')
+        event, _, _ = Application().acoustic_preview((scores, words, engine), session, None)
+        self.assertEqual(event.key, ('references', (Reference('Matthew', 4, 5),)))
+
+    def test_number_preview_uses_acoustic_evidence(self):
+        engine = fixture('en')
+        tokenizer = engine['processor'].tokenizer
+        tokenizer.unk_token_id = 1
+        lp, words = evidence('THREE SIXTEAN', tokenizer)
+        # The greedy path chose A, but E has almost equal acoustic support.
+        wrong = tokenizer.ids['A']
+        self.assertIsNone(number_suggestion((lp, words, engine), 0))
+        lp[lp.argmax(-1) == wrong, tokenizer.ids['E']] = -.1
+        self.assertEqual(number_suggestion((lp, words, engine), 0), 'three SIXTEEN')
+
     @classmethod
     def setUpClass(cls):
         torch.set_num_threads(1)

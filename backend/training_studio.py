@@ -38,17 +38,23 @@ def prompts():
     for lang in ('ta', 'en'):
         for book, tamil in BIBLE_BOOKS.items():
             name = tamil if lang == 'ta' else book
+            if lang == 'ta' and name[:1].isdigit():
+                prefix, tail = name.split(' ', 1)
+                name = number(int(prefix), 'ta') + ' ' + tail
             rows.append({'id': f'{lang}-book-{book}', 'language': lang, 'category': 'book', 'text': name, 'book': book})
         for n in range(1, 151):
             rows.append({'id': f'{lang}-number-{n}', 'language': lang, 'category': 'number', 'text': number(n, lang), 'number': n})
     colloquial = [('ஒன்னு ரெண்டு', 'ta'), ('மூணு நாலு', 'ta'), ('அஞ்சு ஆறு', 'ta'),
                   ('முப்பத்தி ஒன்னு', 'ta'), ('முப்பத்தி ஒம்பது', 'ta'), ('இருபத்தி ஒன்று', 'ta'),
-                  ('onu rendu', 'ta'), ('moonu naalu', 'ta'), ('mupathi onu', 'ta'), ('mupathi ombothu', 'ta')]
+                  ('onu rendu', 'mixed'), ('moonu naalu', 'mixed'), ('mupathi onu', 'mixed'), ('mupathi ombothu', 'mixed')]
     for i, (text, lang) in enumerate(colloquial):
         rows.append({'id': f'ta-colloquial-{i}', 'language': lang, 'category': 'colloquial', 'text': text})
     for lang in ('ta', 'en'):
         for book, tamil in BIBLE_BOOKS.items():
             name = tamil if lang == 'ta' else book
+            if lang == 'ta' and name[:1].isdigit():
+                prefix, tail = name.split(' ', 1)
+                name = number(int(prefix), 'ta') + ' ' + tail
             rows.append({'id': f'{lang}-ref-{book}', 'language': lang, 'category': 'reference',
                          'text': f'{name} {number(1, lang)} {number(2, lang)}', 'book': book})
     rows += [
@@ -106,6 +112,7 @@ class Handler(SimpleHTTPRequestHandler):
                 if shutil.which('ffmpeg') is None:
                     raise ValueError('ffmpeg is required to convert browser recordings to 16 kHz mono WAV. Install it with: brew install ffmpeg')
                 speaker, split, text, language, prompt_id = (data.get(k, '').strip() for k in ('speaker', 'split', 'text', 'language', 'prompt_id'))
+                speaker = speaker or 'speaker-1'
                 if not speaker or split not in ('train', 'validation', 'test') or not text or language not in ('ta', 'en', 'mixed'):
                     raise ValueError('Speaker, split, language and transcript are required.')
                 validate_transcript(text, language)

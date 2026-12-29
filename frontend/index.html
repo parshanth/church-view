@@ -4,94 +4,187 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#050505">
   <title>Church View · Scripture</title>
-  <link rel="stylesheet" href="/style.css">
-  <script src="/app.js" defer></script>
+  <link rel="icon" type="image/png" href="/icon.png">
+  <link rel="stylesheet" href="/style.css?v=20261220-songs-layout">
+  <script src="/theme.js?v=20261220-theme1" defer></script>
+  <script src="/verse_fit.js" defer></script>
+  <script src="/app.js?v=20261220-songs-layout" defer></script>
+  <link rel="stylesheet" href="/media.css">
+  <script src="/media_keyboard.js" defer></script>
+  <script src="/media.js" defer></script>
+  <script src="/songs.js?v=20261219-songs-compact1" defer></script>
 </head>
 <body>
   <main class="reader">
     <header id="controls">
       <div class="presentation">
         <div class="output">
-          <button id="display" title="Open the congregation window on an extended display">
+          <span id="live" role="status">Screen black</span>
+          <nav class="view-switch" aria-label="Display content">
+            <button id="bible-view" type="button" aria-pressed="true">Bible</button>
+            <button id="songs-view" type="button" aria-pressed="false">Songs</button>
+            <button id="media-view" type="button" aria-pressed="false">Media</button>
+          </nav>
+        </div>
+        <div id="song-header-controls" hidden>
+          <span id="song-header-live" role="status">No song live</span>
+          <button id="song-previous" type="button" aria-label="Previous stanza" title="Previous stanza · Left arrow">‹ Prev</button>
+          <button id="song-next" type="button" aria-label="Next stanza" title="Next stanza · Right arrow">Next ›</button>
+          <button id="song-clear" type="button" title="Clear lyrics, keep background">Clear</button>
+          <button id="song-black" type="button" title="Toggle black screen">Black</button>
+          <button id="song-close" type="button" title="Close projector window">Close</button>
+        </div>
+        <div class="actions">
+          <select id="translation" aria-label="Translation">
+            <option value="ta">தமிழ்</option>
+            <option value="en">English</option>
+            <option value="both">தமிழ் + English</option>
+          </select>
+          <select id="model" aria-label="Recognition model" title="Recognition model">
+            <option value="original">Original model</option>
+            <option value="trained">My trained model</option>
+          </select>
+          <button id="microphone" disabled>Stop listening</button>
+          <span id="listening-status" role="status"></span>
+          <button id="fullscreen" aria-label="Toggle full screen" title="Toggle full screen">
             <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="2" y="3" width="20" height="14" rx="2"/>
-              <path d="M12 17v4M8 21h8"/>
+              <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>
             </svg>
-            Second screen
           </button>
-          <span id="live" role="status">Screen blank</span>
+          <a href="/attribution.html" target="_blank" rel="noopener" aria-label="Bible sources" title="Bible sources">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 11v5m0-9v.3"/>
+            </svg>
+          </a>
+          <button id="only-verse" disabled title="Show only the reference and verse. Tap or press Escape to return.">Only verse</button>
+          <button id="settings-toggle" type="button" aria-expanded="false" aria-controls="settings">Settings</button>
         </div>
         <div class="switches">
-          <button id="auto-live" role="switch" aria-checked="false" disabled
-                  title="When on, complete spoken references go live. Manual verse selections always go live.">
-            <span aria-hidden="true"></span>Auto live
-          </button>
-          <button id="blank" disabled title="Clear the second screen and turn off Auto live">Blank</button>
+          <button id="close-screen" type="button" title="Close the second screen">Close</button>
         </div>
       </div>
       <p id="display-help" role="status" hidden></p>
       <div class="reference">
         <label>Book
-          <select id="book"><option value="" disabled>—</option></select>
+          <input id="book-search" type="search" role="combobox" aria-label="Search Bible books"
+                 aria-autocomplete="list" aria-expanded="false" aria-controls="book-results"
+                 placeholder="Type a book name…" autocomplete="off" spellcheck="false">
+          <input id="book" type="hidden">
+          <div id="book-results" role="listbox" hidden></div>
         </label>
-        <label>Chapter
-          <select id="chapter" aria-keyshortcuts="[" title="Press [ to focus Chapter. Type a number or choose from the list." disabled><option value="">—</option></select>
-        </label>
-        <label>Verse
-          <select id="verse" aria-keyshortcuts="]" title="Press ] to focus Verse. Type or choose a verse to send it live. Enter confirms a spoken verse." disabled><option value="">—</option></select>
-        </label>
-      </div>
-      <div class="verse-nav">
-        <button id="previous" disabled><span aria-hidden="true">‹</span> Previous verse</button>
-        <button id="next" disabled>Next verse <span aria-hidden="true">›</span></button>
-      </div>
-      <div class="actions">
-        <select id="translation" aria-label="Translation">
-          <option value="ta">தமிழ்</option>
-          <option value="en">English</option>
-          <option value="both">தமிழ் + English</option>
-        </select>
-        <button id="microphone" disabled>Stop listening</button>
-        <span id="listening-status" role="status"></span>
-        <button id="fullscreen" aria-label="Toggle full screen" title="Toggle full screen">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>
-          </svg>
-        </button>
-        <a href="/attribution.html" target="_blank" rel="noopener" aria-label="Bible sources" title="Bible sources">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="9"/>
-            <path d="M12 11v5m0-9v.3"/>
-          </svg>
-        </a>
-        <button id="only-verse" disabled title="Show only the reference and verse. Tap or press Escape to return.">Only verse</button>
-      </div>
-      <p id="message" role="status"></p>
-      <details>
-        <summary>Recognition details</summary>
-        <p id="detected-book"></p>
-        <p id="heard"></p>
-        <p id="recognition-speed"></p>
-        <p id="memory-status"></p>
-        <p id="saved-count">Saved corrections</p>
-        <p>These examples remember matching transcripts. They do not retrain the speech model.</p>
-        <ul id="saved-examples"></ul>
-        <div class="actions">
-        <button id="correct" disabled>Correct recognition</button>
-        <button id="save-correction" hidden>Save example</button>
-        <button id="cancel-correction" hidden>Cancel correction</button>
+        <div class="number-picker">
+          <label for="chapter">Chapter</label>
+          <button id="chapter" type="button" role="combobox" aria-haspopup="listbox" aria-controls="chapter-options" aria-expanded="false" aria-keyshortcuts="[ ArrowLeft ArrowRight" title="Type a number, choose from the list, or use Left and Right for the previous or next chapter." disabled>—</button>
+          <div id="chapter-options" class="number-options" role="listbox" aria-label="Chapter" hidden></div>
         </div>
-        <p id="correction-help" hidden>Choose the correct book, chapter and verse above, then save. The recording and transcript are stored locally.</p>
-      </details>
+        <div class="number-picker">
+          <label for="verse">Verse</label>
+          <button id="verse" type="button" role="combobox" aria-haspopup="listbox" aria-controls="verse-options" aria-expanded="false" aria-keyshortcuts="] ArrowLeft ArrowRight" title="Type a number, choose from the list, or use Left and Right for the previous or next verse." disabled>—</button>
+          <div id="verse-options" class="number-options" role="listbox" aria-label="Verse" hidden></div>
+        </div>
+      </div>
+      <div class="bible-navigation-row">
+        <div class="verse-nav">
+          <button id="previous" disabled><span aria-hidden="true">‹</span> Previous verse</button>
+          <button id="next" disabled>Next verse <span aria-hidden="true">›</span></button>
+          <button id="list-verses" type="button" aria-controls="verse-list" aria-expanded="false" aria-pressed="false" disabled>List verses</button>
+        </div>
+        <section id="recent-verses" class="recent-verses" aria-label="Recent verses">
+          <div id="recent-bubbles" class="recent-bubbles"></div>
+          <button id="recent-more" type="button" hidden>See more</button>
+        </section>
+        <details class="recognition-details">
+          <summary aria-label="Recognition details">Recognition</summary>
+          <div class="recognition-popover">
+            <label>Microphone <meter id="mic-level" min="0" max="1" value="0"></meter></label>
+            <p id="detected-book"></p>
+            <p id="book-score" role="status"></p>
+            <p id="heard"></p>
+            <p id="recognition-speed"></p>
+            <p id="memory-status" hidden></p>
+            <p id="saved-count" hidden>Saved corrections</p>
+            <ul id="saved-examples" hidden></ul>
+            <div class="actions">
+              <button id="correct" disabled>Correct recognition</button>
+              <button id="save-correction" hidden>Save example</button>
+              <button id="cancel-correction" hidden>Cancel correction</button>
+            </div>
+            <p id="correction-help" hidden>Choose the correct book, chapter and verse above, then save. The recording and transcript are stored locally.</p>
+          </div>
+        </details>
+      </div>
+      <dialog id="recent-dialog"><div class="recent-dialog-heading"><h2>Recent verses</h2><button id="recent-dialog-close" type="button" aria-label="Close">×</button></div><div id="recent-dialog-items" class="recent-dialog-items"></div></dialog>
+      <section id="verse-list" aria-label="Chapter verses" hidden>
+        <div class="verse-list-heading"><strong id="verse-list-title">Verses</strong></div>
+        <div id="verse-items" role="list"></div>
+      </section>
+      <p id="message" role="status"></p>
     </header>
     <section id="stage" aria-live="polite" aria-atomic="true">
+      <video id="stage-background-video" class="background-video" autoplay muted loop playsinline hidden></video>
       <article id="passage" hidden>
         <h1 id="reference-title"></h1>
         <div id="verse-text"></div>
       </article>
     </section>
+    <section id="songs-panel" hidden>
+      <aside class="song-library">
+        <div class="song-toolbar"><h2>Songs</h2><div><button id="song-add">Add Song</button><button id="song-clipboard" type="button" aria-label="Import from clipboard" title="Import from clipboard"><svg class="clipboard-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h6a2 2 0 0 1 2 2v1h2v12H5V8h2V7a2 2 0 0 1 2-2Zm0 3h6V7H9v1Zm-2 2v8h10v-8H7Z"/><path d="M9 13h6m-6 3h4"/></svg></button></div></div>
+        <input id="song-search" type="search" placeholder="Search titles or lyrics (M)" aria-label="Search songs" aria-keyshortcuts="M">
+        <div class="song-import-actions"><button id="song-online" type="button">Search Online</button><button id="song-quick" type="button" hidden>Quick Add Song</button><button id="song-file" type="button" hidden>Import File</button><input id="song-file-input" type="file" accept=".txt,.pdf,.docx,.csv,.json,.db,.sqlite,.sqlite3,.png,.jpg,.jpeg,.webp" multiple hidden></div>
+        <p id="song-search-help" class="song-search-help" hidden>No local match. Search online or add the song manually.</p>
+        <section id="song-browser-tools" class="song-browser-tools" hidden aria-label="Song browser controls">
+          <div class="song-toolbar"><strong>Song Browser</strong><button id="song-browser-close" type="button">Close</button></div>
+          <input id="song-browser-address" type="text" placeholder="Search or paste a website URL" aria-label="Song browser search or URL">
+          <div class="song-import-actions"><button id="song-browser-back" type="button">←</button><button id="song-browser-forward" type="button">→</button><button id="song-browser-refresh" type="button">Refresh</button><button id="song-browser-go" type="button">Go</button><button id="song-browser-select" type="button">Import Selected Text</button><button id="song-browser-external" type="button">Open Externally</button></div>
+          <p id="song-browser-status" role="status"></p>
+        </section>
+        <select id="song-filter" aria-label="Song library filter"><option value="all">All Songs</option><option value="favourites">Favourites</option><option value="recent">Recently Used</option></select>
+        <select id="song-language" aria-label="Filter songs by language"><option value="">All languages</option><option selected>Tamil</option><option>English</option><option>Mixed</option><option>Other</option></select>
+        <p id="song-count" role="status"></p><div id="song-list"></div>
+        <section id="song-temporary-section" hidden><h3>Temporary songs</h3><div id="song-temporary-list"></div></section>
+        <button id="song-more" hidden>Load more</button>
+      </aside>
+      <section class="song-lyrics">
+        <div class="song-toolbar"><h2 id="song-title">Choose a song</h2><div><button id="song-save-temp" hidden>Save Permanently</button> <button id="song-favourite" disabled>☆ Favourite</button> <button id="song-edit" disabled>Edit</button> <button id="song-delete" disabled>Delete</button></div></div>
+        <p id="song-notice" role="status"></p><div id="song-stanzas"></div>
+      </section>
+    </section>
+    <dialog id="song-dialog"><form method="dialog" id="song-form"><div class="song-toolbar"><h2 id="song-dialog-title">Add Song</h2><button type="button" id="song-cancel">×</button></div>
+      <label>Title<input id="song-form-title" maxlength="300" required></label>
+      <label>Language<select id="song-form-language"><option>Tamil</option><option>English</option><option>Mixed</option><option>Other</option></select></label>
+      <label>Lyrics<textarea id="song-form-lyrics" rows="12" placeholder="Paste complete lyrics here"></textarea></label>
+      <div class="song-import-actions"><button id="song-clean" type="button">Clean and Detect Stanzas</button><button id="song-clean-undo" type="button" disabled>Undo Cleaning</button></div>
+      <details id="song-original-details" hidden><summary>Original imported text</summary><textarea id="song-original" rows="8" readonly></textarea></details>
+      <details id="song-source-details"><summary>Source information</summary><label>Source URL<input id="song-source-url" type="url" placeholder="https://…"></label><label>Attribution or permission note<input id="song-attribution" maxlength="2000"></label></details>
+      <p>Stanza preview · edit, reorder, split or merge below</p><div id="song-form-stanzas"></div>
+      <button type="button" id="song-add-stanza">Add stanza</button><div id="song-duplicate-review" hidden></div><p id="song-form-error" role="alert"></p>
+      <div class="song-import-actions"><button type="button" id="song-cancel-bottom">Cancel</button><button type="button" id="song-bulk-apply" hidden>Apply to Batch</button><button type="submit" id="song-save-open">Save and Open</button><button type="button" id="song-save-project">Save and Project</button><button type="button" id="song-use-temporary">Use Temporarily</button></div>
+    </form></dialog>
+    <dialog id="song-bulk-dialog"><div class="song-toolbar"><h2>Review imported songs</h2><button id="song-bulk-close" type="button">×</button></div><p id="song-bulk-count"></p><div id="song-bulk-items"></div><button id="song-bulk-more" type="button">Show more</button><p id="song-bulk-status" role="status"></p><div class="song-import-actions"><button id="song-bulk-save" type="button">Import selected songs</button><button id="song-bulk-cancel" type="button">Cancel</button></div></dialog>
     <button id="return" hidden>Show controls</button>
   </main>
+  <div id="settings" class="settings-overlay" hidden>
+    <section class="settings-panel" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="settings-heading"><h2 id="settings-title">Settings</h2><button id="settings-close" type="button" aria-label="Close settings">Close</button></div>
+      <h3>Bible screen background</h3>
+      <div id="background-gallery" class="background-gallery"></div>
+      <div class="actions">
+        <label for="background-file" class="background-upload">Add image or video</label>
+        <input id="background-file" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" multiple hidden>
+        <button id="background-clear" type="button">Use default background</button>
+      </div>
+      <p id="background-status" role="status"></p>
+      <h3>Design color</h3>
+      <div id="theme-color-controls">
+        <label for="theme-color">Choose a premium theme color<input id="theme-color" type="color" value="#1e6b4d"></label>
+        <button id="theme-color-reset" type="button">Reset green</button>
+      </div>
+      <p id="theme-color-status" role="status"></p>
+    </section>
+  </div>
 </body>
 </html>

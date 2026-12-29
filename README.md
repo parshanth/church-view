@@ -1,17 +1,33 @@
 # Church View
 
-Church View is an offline Bible presenter with separate operator and projector windows. The portable Windows x64 preview includes Tamil speech recognition and both Tamil and English Bible text. Recognition is experimental. Test it before a service and keep Auto live off when results are uncertain.
+Church View is an offline Bible presenter with separate operator and projector windows. The portable Windows x64 preview includes Tamil speech recognition and both Tamil and English Bible text. Recognition is experimental. Check the selected verse before showing it on the projector.
+
+## Start Church View
+
+On this Mac, double-click **Open Church View.command** in the project folder. It opens the operator window and starts the local backend. Choose a verse and click **Go live** to open the projector window. Close the operator window to stop the app. If macOS asks for microphone access, allow it for Terminal.
+
+To start the same app from Terminal instead, run `./Open\ Church\ View.command` from the project folder. The existing `backend/.venv` is required; see [Setup](#setup) if it is missing.
+
+On Windows, send `dist/Church-View-Windows-x64-preview-2026-12-19-r10.zip` to the other laptop, extract the entire ZIP, and double-click **Church View.exe**.
+If Windows blocks the desktop window, use **Open Church View in Browser.cmd** from the extracted folder. The browser option keeps a command window open until you press Enter to exit.
+
+For frontend changes, start with `frontend/index.html` (main screen), `frontend/style.css` (appearance), and `frontend/app.js` (interactions). The second screen uses `frontend/projector.html` and `frontend/projector.js`.
+
+The commands below are for development and diagnostics; the launcher above is the normal way to run the app.
 
 ## Windows portable preview
 
+In **Settings → Bible screen background**, choose **Add image or video** and select a local JPEG, PNG, WebP, MP4, or WebM file. The selection appears on the operator preview and the second screen. Videos play silently and loop. Select a saved thumbnail to switch backgrounds, or choose **Use default background** for the ash-to-black design. The app copies chosen files into `media/` beside the source code, or into `runtime/media/` in the extracted Windows package. New Windows ZIP builds include the project's `media/` folder and its selected background. Keep the extracted Windows folder writable to add backgrounds there.
+
 Church View now uses native desktop windows through pywebview. No external
 browser is launched. The projector opens as a second application window.
-Windows needs WebView2 Runtime and .NET Framework 4.6.2 or newer.
+The Church View logo is used for the Windows executable and browser tab.
+Native desktop mode needs WebView2 Runtime and .NET Framework 4.6.2 or newer. The browser option uses the laptop's default browser.
 Closing the operator window closes the projector and stops the backend.
 
-Extract the entire ZIP in `dist` and double-click **Church View.exe**. Press Windows + P and choose Extend. Click **Second screen**, move the black window to the projector if necessary and double-click it for full screen.
+Extract the Windows ZIP and double-click **Church View.exe**. Connect the projector, choose a verse, and click **Go live**. The desktop app tries to switch Windows to Extend if needed, then opens the projector window full screen on the other display. If Windows cannot detect it, press Windows + P, choose Extend, and try again.
 
-Listening starts automatically. A spoken book focuses Chapter, then entering a chapter focuses Verse. Pause briefly or use Enter between numbers. Manual verse selections and Previous / Next verse go live immediately. Speech fills the selectors in both modes. With Auto live off, press Enter in Verse to confirm a spoken reference. With it on, complete single spoken references go live automatically. Blank clears the output and disables Auto live.
+Listening starts automatically. A spoken book focuses Chapter, then entering a chapter focuses Verse. Type multi-digit numbers in one burst. Choose a verse and press **Go live** to start projection. While the Bible projector is live, choosing another complete verse updates it automatically. A book or chapter alone leaves the current projected verse in place. The button becomes **Go black**; press it to make the projector black. Press **Go live** again to show the currently selected verse. **Close** shuts the projector window without closing the operator app.
 
 To build the preview from source, install Zig 0.14.1 on PATH, use Python 3.11+ with pip and install the Tamil model described below. Run `python installer/build_windows.py`. The build downloads the pinned embedded Python and Windows wheels. The archive excludes recordings, corrections and reports. Windows hardware testing and signing are pending. For a local desktop preview run `backend/.venv/bin/python -m backend.desktop`. The original full recognition pipeline remains available through `backend.web`.
 
@@ -255,3 +271,31 @@ done
 ```
 
 Start the local server with `backend/.venv/bin/python -m backend.web --language ta`.
+
+## Songs (Phase 1)
+
+Open **Songs** in the main navigation. Search by title or a phrase from the original lyrics, then choose a song. Click a stanza to project it; browsing other songs leaves the current projection in place. Projector controls sit at the right of the top header, and the lyrics area shows compact stanza cards. The live stanza has a gold outline.
+
+Songs opens with the Tamil filter selected; choose **All languages** to browse the full library. The projector shows song lyrics without a title. Left and Right move to the previous and next projected stanza, and **Close Projector** closes the second window. Up and Down move the operator's stanza selection; Enter projects it, and Space advances the presentation slide.
+
+**Add Song** accepts a complete pasted song, using one or more blank lines between stanzas. The preview lets you edit, label, reorder, split, merge, add and remove stanzas before saving. The song library is stored in the operating system's user data directory (`~/Library/Application Support/Church View/songs.sqlite3` on macOS, `%APPDATA%\Church View\songs.sqlite3` on Windows, or `$XDG_DATA_HOME/church-view/songs.sqlite3` on Linux). Back up that file to preserve local changes when moving computers.
+
+The bundled `songs.db` is an immutable source library. At startup Church View imports new source IDs in the background into the writable database. Existing edits, locally added songs and deletions survive restarts and application updates. The Windows portable package includes `runtime/songs.db`; the macOS source launcher uses the copy beside `backend/` in the project folder. No internet connection is needed for the song library.
+
+### Legacy Tamil song text
+
+Some rows in the supplied library were stored in TamilBible/Tamil-Ananthi Bamini-style font codes. Church View converts clearly encoded stanzas to Unicode Tamil during import, and repairs matching, unedited imported stanzas on the next launch. The source `songs.db` is unchanged. Rows from the Nyishi, Hindi, Malayalam, Bengali, Kannada and Spanish collections are marked **Other**; use the Songs language filter to narrow the library. The offline converter is vendored from `tamil-legacy-fonts` 0.1.0 (MIT); its license is in `tamil_legacy_fonts/LICENSE`.
+
+## Smart song importing (Phase 3)
+
+The Quick Add Song, Import Clipboard and Import File controls are temporarily hidden from the Songs sidebar to keep it compact. The clipboard shortcut and image OCR language selector are also removed from the visible interface. Manual song entry and Search Online remain available.
+
+Search the local library first. **Search Online** uses the current search text only when you click it. In the native desktop app, a separate Church View browser window opens external pages without the application's Python bridge. Its Back, Forward, Refresh, address and Import Selected Text controls stay in the Songs panel. Select only lyrics you have permission to use; the import preview records the page URL. Some sites block embedded browsers or scripted selection. In the browser fallback, the site opens externally and you can copy text into **Import Clipboard**.
+
+**Quick Add Song** accepts pasted lyrics and offers Save and Open, Save and Project, or Use Temporarily. Save and Open and Use Temporarily leave the current projection alone. Temporary songs are kept in memory for this session, appear in their own library section, and can be saved permanently later. **Import Clipboard** reads the clipboard only when clicked; its shortcut defaults to Ctrl/Cmd + Shift + V and can be changed or turned off in Songs.
+
+**Import File** accepts TXT, text based PDF, DOCX, CSV, JSON, compatible SQLite song databases, and PNG/JPG/WEBP images. Text based documents with explicit `Song:` or `Title:` headings can contain several songs. CSV requires `title` and `lyrics` columns. JSON accepts a song object or a `songs` list, including Church View stanza records. The bulk review shows detected songs, duplicates and selection; you can review, split or merge before importing. Imported songs are indexed by the existing offline search immediately.
+
+The review editor shows the original text beside the cleaned text and lets you undo cleaning. Cleaning removes only clear navigation, URL and social link lines. It recognises common Verse, Chorus, Bridge, Pallavi and Saranam headings while preserving repeated lyrics. Check every imported stanza before saving; document extraction and OCR can be incomplete. The original `songs.db` and existing user edits are never overwritten by a file preview.
+
+Image OCR uses Tesseract with Tamil and English language data if it is available locally. On macOS, English-only OCR also works through the local Vision framework. The current Windows portable ZIP does not contain a Tesseract binary or Tamil language data; Tamil image import reports that limitation and leaves manual entry available. No OCR result is projected or saved without review.

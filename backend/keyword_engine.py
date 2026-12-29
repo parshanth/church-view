@@ -169,6 +169,10 @@ class KeywordEngine:
         # No network fallback: downloading models is a separate approved setup step.
         processor = AutoProcessor.from_pretrained(model_name, local_files_only=True)
         model = AutoModelForCTC.from_pretrained(model_name, local_files_only=True).eval()
+        self.engines.append(self.acoustic_engine(processor, model, language))
+
+    @staticmethod
+    def acoustic_engine(processor, model, language):
         tokenizer = processor.tokenizer
         blank = model.config.pad_token_id
         if blank != tokenizer.pad_token_id or not 0 <= blank < model.config.vocab_size:
@@ -183,13 +187,14 @@ class KeywordEngine:
             candidates.append(Candidate(book, tamil, alias, tuple(ids)))
         if {c.book for c in candidates} != set(BIBLE_BOOKS):
             raise ValueError(f'{language}: incomplete canonical book coverage')
-        self.engines.append(dict(language=language, processor=processor, model=model,
-                                 candidates=candidates, blank=blank))
         LOGGER.debug('%s: %d spoken aliases for 66 books loaded', language, len(candidates))
+        return dict(language=language, processor=processor, model=model,
+                    candidates=candidates, blank=blank)
 
     @torch.inference_mode()
     def detect(self, audio, sample_rate=16000, debug=False, suggest=False):
         start = time.perf_counter()
+        self.last_acoustics = {}
         audio = np.asarray(audio)
         if sample_rate != 16000 or audio.ndim != 1 or not np.issubdtype(audio.dtype, np.floating):
             raise ValueError('Expected mono float PCM at 16000 Hz, normalized to [-1, 1]')
@@ -214,6 +219,8 @@ class KeywordEngine:
             lp = engine['model'](**inputs).logits[0].log_softmax(-1).cpu()
             path = lp.argmax(-1).tolist()
             words = word_spans(path, engine['processor'].tokenizer, engine['blank'])
+            if debug:
+                self.last_acoustics[engine['language']] = (lp, words, engine)
             matches, decisions = self._spot(lp, words, engine, len(padded) / 16000)
             if not matches:
                 matches.extend(self._family_review(lp, words, engine, len(padded) / 16000))
@@ -278,7 +285,7 @@ class KeywordEngine:
                     exact = (text.replace(' ', '').casefold() == candidate.alias.replace(' ', '').casefold()
                              if lang == 'ta' else text.casefold() == candidate.alias.casefold())
                     # Short names are too ambiguous to fuzzy-correct safely.
-                    if not exact and (similarity < 70 or len(text.replace(' ', '')) < 5):
+                    if not exact and (similarity < 85 or len(text.replace(' ', '')) < 5):
                         continue
                     first, last = words[i].start, words[i + size - 1].end
                     window = lp[first:last]
@@ -331,7 +338,8 @@ class KeywordEngine:
             i += size
         return matches, decisions
 
-    def _best_guess(self, lp, words, engine):
+    @staticmethod
+    def _best_guess(lp, words, engine):
         """Display-only best available hypothesis, independent of acceptance.
 
         Shortlist by spelling/phonetics, rank by within-model acoustic evidence.

@@ -46,6 +46,7 @@ NUMBERS.update({'நூறு': 100, 'நூற்று': 100})
 # Common spoken/ASR spellings, kept explicit rather than fuzzy-matching numbers.
 NUMBERS.update({'ஒண்ணு': 1, 'ரெண்டு': 2, 'நாலு': 4, 'அஞ்சு': 5, 'நூற்றி': 100})
 NUMBERS.update(TAMIL_CARDINALS)
+NUMBERS['நானாம்'] = 4
 NUMBERS.update(TA_CONNECTORS)
 NUMBERS.update(tamil_tens_forms(TA_CONNECTORS))
 for word, value in list(NUMBERS.items()):
@@ -117,7 +118,21 @@ MARKERS.update(CHAPTER_WORDS | VERSE_WORDS | ORDINAL_SUFFIXES)
 RANGES = {'to', 'through', '-', 'முதல்'}
 ALIASES = {unicodedata.normalize('NFC', alias).casefold(): book for book, tamil in BIBLE_BOOKS.items() for alias in (book, tamil)}
 ALIASES.update({'நியாதிபதிகள்': 'Judges', 'நியாயதிபதிகள்': 'Judges', 'psalm': 'Psalms', 'song of songs': 'Song of Solomon', 'revelations': 'Revelation', 'வெளிப்படுத்துதல்': 'Revelation', 'வெளிப்படுத்தின': 'Revelation', 'சங்கீதங்கள்': 'Psalms', 'அப்போஸ்தலர் நடபடிகள்': 'Acts', 'அப்போஸ்தலருடைய நடபடிகள்': 'Acts'})
+# Observed Tamil ASR split of யாக்கோபு; keep this correction exact.
+ALIASES['ஏ கோபு'] = 'James'
 REVERSE = {tamil: english for english, tamil in BIBLE_BOOKS.items()}
+
+
+def split_spoken_pair(word):
+    # Keep known compound numbers intact. Split only unambiguous word pairs.
+    if len(word) < 5 or len(word) > 50 or word in NUMBERS or word.isdigit():
+        return [word]
+    pairs = {}
+    for i in range(2, len(word) - 1):
+        first, second = word[:i], word[i:]
+        if first in NUMBERS and second in NUMBERS and first not in TA_CONNECTORS:
+            pairs[NUMBERS[first], NUMBERS[second]] = [first, second]
+    return next(iter(pairs.values())) if len(pairs) == 1 else [word]
 
 
 def tokenize(text):
@@ -125,7 +140,8 @@ def tokenize(text):
     text = ''.join(str(unicodedata.digit(c)) if c.isdigit() else c for c in text)
     text = re.sub(r'(\d+)(?:st|nd|rd|th|ஆம்|ம்|ஆவது|வது)(?=\s|$|[.,:;])', r'\1', text)
     text = re.sub(r'(?<=[a-z])-(?=[a-z])', ' ', text)
-    return [grammar_marker(word) for word in re.findall(r'\d+|[^\W\d_]+[\u0300-\u036f\u0b80-\u0bff]*|[:-]', text, re.UNICODE)]
+    tokens = re.findall(r'\d+|[^\W\d_]+[\u0300-\u036f\u0b80-\u0bff]*|[:-]', text, re.UNICODE)
+    return [grammar_marker(word) for token in tokens for word in split_spoken_pair(token)]
 
 
 def book_at(words, start):
@@ -134,7 +150,7 @@ def book_at(words, start):
     if start:
         previous = words[start - 1]
         number = int(previous) if previous.isdigit() else number_word_value(previous)
-        if number is not None and 1 <= number <= 9:
+        if (number is not None and 1 <= number <= 9) or previous.endswith('ன்காம்'):
             return None
     for size in range(min(4, len(words) - start), 0, -1):
         part = words[start:start + size]
@@ -150,17 +166,30 @@ def book_at(words, start):
         book = ALIASES.get(' '.join(part))
         if book:
             return book, size
-    # ASR may split a single Tamil book name into consecutive fragments.
-    for size in (3, 2):
+    # Only join Tamil fragments in a book position. Preserve numbered families.
+    for size in range(min(4, len(words) - start), 0, -1):
         end = start + size
         parts = words[start:end]
-        if len(parts) != size or not all(re.fullmatch('[அ-௿]+', part)
+        if not (start == 0 and end == len(words)) and not (
+                end < len(words) and (words[end] in MARKERS or number_at(words, end))):
+            continue
+        prefix = number_word_value(parts[0])
+        if prefix in (1, 2, 3):
+            parts = parts[1:]
+        if not parts or not all(re.fullmatch('[அ-௿]+', part)
                 and number_word_value(part) is None and part not in MARKERS for part in parts):
             continue
-        if end < len(words) and (words[end] in MARKERS or number_at(words, end)):
-            tamil = match_book(''.join(parts), threshold=88)
-            if tamil:
-                return REVERSE[tamil], size
+        name = ''.join(parts)
+        if prefix is None:
+            for variant in sorted(TAMIL_CARDINALS, key=len, reverse=True):
+                if TAMIL_CARDINALS[variant] <= 3 and name.startswith(variant) and len(name) >= len(variant) + 4:
+                    prefix = TAMIL_CARDINALS[variant]
+                    name = name[len(variant):]
+                    break
+        candidate = f'{prefix} {name}' if prefix else name
+        tamil = match_book(candidate, threshold=80 if len(name) >= 6 else 88)
+        if tamil:
+            return REVERSE[tamil], size
     # A distinctive pronunciation can start a reference across a pause.
     prefix = PREFIXES.get(words[start])
     name_index = start + 1 if prefix else start

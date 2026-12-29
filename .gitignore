@@ -7,3 +7,4 @@ tests/audio/
 build/
 dist/
 reports/live_*.jsonl
+training/checkpoints/**/model.safetensors

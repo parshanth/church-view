@@ -18,6 +18,10 @@ class NaturalReferencesTest(unittest.TestCase):
             'John மூன்றாம் அதிகாரம் பதினாறாம் வசனம்': Reference('John', 3, 16),
             'யோவான் chapter three verse sixteen': Reference('John', 3, 16),
             'யோவான் சுவிசேஷம் மூணு பதினாறு': Reference('John', 3, 16),
+            'yaakobu rendurendu': Reference('James', 2, 2),
+            'yakobu rendu rendu': Reference('James', 2, 2),
+            'யாக்கோபு ரெண்டுரெண்டு': Reference('James', 2, 2),
+            'ஏ கோபு ரெண்டு ரெண்டு': Reference('James', 2, 2),
             'Romans 8:28–30': Reference('Romans', 8, 28, 30),
             'ஒன்னு சாமுவேல் 2 ஆம் அதிகாரம் மூணாம் வசனம் முதல் அஞ்சாம் வசனம் வரை': Reference('1 Samuel', 2, 3, 5),
         }

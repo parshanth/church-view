@@ -5,8 +5,9 @@
     "downloaded": "2026-12-13"
   },
   "ta_irvtam.json": {
-    "sha256": "907e315989ae6a197b767ef4941326179f8166686da454275a92e1eb613cee51",
-    "source": "https://raw.githubusercontent.com/thiagobodruk/bible/master/json/ta_irvtam.json",
-    "downloaded": "2026-12-13"
+    "sha256": "19e8454cc8a3b88cb1738d1ffa11afec20744939ce7e575689fc76d53e459e46",
+    "source": "Church-App/mobile/church_management/assets/bible (Arul John)",
+    "license": "MIT (see CHURCH_APP_BIBLE_LICENSE)",
+    "downloaded": "2026-12-20"
   }
 }
