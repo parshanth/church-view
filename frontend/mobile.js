@@ -314,7 +314,6 @@ function renderSongs() {
   $('song-list').replaceChildren(...songs.slice(0, songVisible).map(song => {
     return button(song.title, async () => {
       await openSong(song.id);
-      await projectSongStanza(currentSong, 1);
     }, 'song-list-title');
   }));
   $('song-more').hidden = songVisible >= songTotal;
