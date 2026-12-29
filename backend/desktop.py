@@ -70,6 +70,10 @@ class WindowAPI:
         if window:
             window.toggle_fullscreen()
 
+    def mobile_pair_url(self):
+        if self._role == 'operator':
+            return getattr(self._shell.app, 'mobile_pair_url', None)
+
     def open_projector(self):
         if self._role == 'operator':
             return self._shell.open_projector()
@@ -229,6 +233,11 @@ def main():
     bundled = ROOT / 'models' / 'indicconformer-ta'
     model = bundled if bundled.is_dir() else Path.home() / '.church-view/models/indicconformer-ta'
     app = Application('auto', tamil_model=args.tamil_ctc_model or model)
+    from .mobile_bridge import start_mobile_server
+    mobile_server, app.mobile_pair_url = start_mobile_server(app)
+    if mobile_server:
+        mobile_thread = threading.Thread(target=mobile_server.serve_forever, daemon=True)
+        mobile_thread.start()
     with ThreadingHTTPServer(('127.0.0.1', 0), partial(Handler, app=app)) as server:
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
@@ -237,6 +246,10 @@ def main():
             webview.start(gui='edgechromium' if sys.platform == 'win32' else None)
         finally:
             app.stop.set()
+            if mobile_server:
+                mobile_server.shutdown()
+                mobile_thread.join(timeout=3)
+                mobile_server.server_close()
             server.shutdown()
             thread.join(timeout=3)
             if app.worker:

@@ -299,3 +299,10 @@ Search the local library first. **Search Online** uses the current search text o
 The review editor shows the original text beside the cleaned text and lets you undo cleaning. Cleaning removes only clear navigation, URL and social link lines. It recognises common Verse, Chorus, Bridge, Pallavi and Saranam headings while preserving repeated lyrics. Check every imported stanza before saving; document extraction and OCR can be incomplete. The original `songs.db` and existing user edits are never overwritten by a file preview.
 
 Image OCR uses Tesseract with Tamil and English language data if it is available locally. On macOS, English-only OCR also works through the local Vision framework. The current Windows portable ZIP does not contain a Tesseract binary or Tamil language data; Tamil image import reports that limitation and leaves manual entry available. No OCR result is projected or saved without review.
+# Phone connection (Windows desktop)
+
+Start the Windows desktop application, connect the PC and phone to the same Wi-Fi, and choose **Connect phone** in the desktop window. Scan the displayed QR code with the phone camera. Allow Church View through Windows Firewall on **private networks** if Windows asks. The phone opens the mobile interface in its browser; the Windows application remains responsible for the projector.
+
+The phone uses the same Bible, Songs, Media, and projection state as the desktop. Pairing is valid for the current desktop session. The desktop's original localhost server remains local; a separate authenticated listener accepts paired phones. Restarting Church View changes the pairing code.
+
+The phone downloads song content into browser storage for offline browsing. Connected edits and uploads go directly to the Windows application. Offline changes are disabled until a safe conflict workflow is available. The phone browser must remain connected to control the projector, and the PC must stay open.

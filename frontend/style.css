@@ -529,3 +529,11 @@ meter::-moz-meter-bar { background: var(--ok); }
 @media(max-width:50rem) { .reader.songs-mode:not(.verse-only) { height:auto; overflow:visible; } #songs-panel { flex:1 1 auto; grid-template-columns:1fr; grid-template-rows:auto auto; } .song-library { max-height:18rem; } #song-stanzas { grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr)); } }
 @media(max-width:40rem) { #song-header-controls { justify-content:flex-start; } #song-header-live { max-width:100%; flex-basis:100%; } }
 @media(prefers-reduced-motion:reduce) { .stanza-card.projected { animation:none; } }
+.mobile-pair-dialog { border:1px solid #668b77; border-radius:18px; background:#10241b; color:white; padding:24px; max-width:min(92vw,420px); box-shadow:0 24px 80px #0009; }
+.mobile-pair-dialog::backdrop { background:#000a; }
+.mobile-pair-header { display:flex; align-items:center; justify-content:space-between; gap:20px; }
+.mobile-pair-header h2 { margin:0; }
+.mobile-pair-header button { font-size:1.6rem; }
+.mobile-pair-code { background:#fff; border-radius:10px; width:max-content; max-width:100%; margin:18px auto; padding:8px; overflow:hidden; }
+.mobile-pair-code svg { display:block; max-width:100%; height:auto; }
+.mobile-pair-help { font-size:.9rem; line-height:1.5; }

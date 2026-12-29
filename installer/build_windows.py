@@ -106,12 +106,12 @@ def build(args, work):
         with ZipFile(wheel) as bundle:
             bundle.extractall(runtime)
     (runtime / 'backend').mkdir(exist_ok=True)
-    for module in (*MODULES, 'media_module', 'media_transliteration'):
+    for module in (*MODULES, 'media_module', 'media_transliteration', 'mobile_bridge'):
         shutil.copy2(ROOT / 'backend' / (module + '.py'), runtime / 'backend')
     shutil.copytree(ROOT / 'tamil_legacy_fonts', runtime / 'tamil_legacy_fonts',
                     dirs_exist_ok=True, ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
     (runtime / 'frontend').mkdir(exist_ok=True)
-    for name in ('app.js', 'songs.js', 'style.css', 'index.html', 'icon.png', 'attribution.html', 'projector.html', 'projector.js', 'verse_fit.js', 'theme.js', 'media.js', 'media.css', 'media_projector.js', 'media_keyboard.js'):
+    for name in ('app.js', 'songs.js', 'style.css', 'index.html', 'icon.png', 'attribution.html', 'projector.html', 'projector.js', 'verse_fit.js', 'theme.js', 'media.js', 'media.css', 'media_projector.js', 'media_keyboard.js', 'mobile.html', 'mobile.css', 'mobile.js', 'mobile_pair.js', 'qrcode.js'):
         shutil.copy2(ROOT / 'frontend' / name, runtime / 'frontend')
     if (ROOT / 'songs.db').is_file():
         shutil.copy2(ROOT / 'songs.db', runtime / 'songs.db')
