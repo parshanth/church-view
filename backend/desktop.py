@@ -224,6 +224,9 @@ class Desktop:
 
 
 def main():
+    if sys.platform == 'win32':
+        import ctypes
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID('BethelView.Desktop')
     import webview
     from .web import Application, Handler, ROOT
     parser = argparse.ArgumentParser(description=__doc__)
@@ -243,7 +246,8 @@ def main():
         thread.start()
         try:
             Desktop(webview, f'http://127.0.0.1:{server.server_port}', app)
-            webview.start(gui='edgechromium' if sys.platform == 'win32' else None)
+            webview.start(gui='edgechromium' if sys.platform == 'win32' else None,
+                          icon=str(ROOT / 'bethel-view.ico') if sys.platform == 'win32' else None)
         finally:
             app.stop.set()
             if mobile_server:

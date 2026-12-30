@@ -58,6 +58,7 @@ def build(args, work):
     shutil.copy2(INSTALLER / 'START-HERE.txt', app)
     shutil.copy2(INSTALLER / 'Open Church View in Browser.cmd', app)
     shutil.copy2(INSTALLER / 'pythonw.exe.config', runtime)
+    shutil.copy2(INSTALLER / 'church-view.ico', runtime / 'bethel-view.ico')
     if not args.base_zip:
         archive = args.python_zip or work / 'python.zip'
         if not args.python_zip:

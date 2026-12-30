@@ -1,4 +1,4 @@
-"""Authenticated local-network access to the existing Church View application."""
+"""Authenticated local-network access to the existing Bethel View application."""
 from functools import partial
 from http.server import ThreadingHTTPServer
 import hashlib
@@ -50,8 +50,8 @@ class MobileHandler(Handler):
             supplied = parse_qs(parsed.query).get('token', [''])[0]
             if hmac.compare_digest(supplied, self.mobile_token):
                 page = b"""<!doctype html><meta name="viewport" content="width=device-width">
-<meta name="referrer" content="no-referrer"><title>Church View</title>
-<p>Connecting to Church View...</p>
+<meta name="referrer" content="no-referrer"><title>Bethel View</title>
+<p>Connecting to Bethel View...</p>
 <script>
 history.replaceState(null, '', '/mobile/pair');
 fetch('/api/books').then(response => {
@@ -69,7 +69,7 @@ fetch('/api/books').then(response => {
                 self.wfile.write(page)
                 return
         if not self.paired():
-            self.respond({'error': 'Scan the pairing code on Church View.'}, 403)
+            self.respond({'error': 'Scan the pairing code on Bethel View.'}, 403)
             return
         if parsed.path == '/api/mobile/bible':
             self.respond({lang: {name: book['chapters'] for name, book in store.books.items()}
@@ -111,7 +111,7 @@ fetch('/api/books').then(response => {
 
     def do_POST(self):
         if not self.paired():
-            self.respond({'error': 'Scan the pairing code on Church View.'}, 403)
+            self.respond({'error': 'Scan the pairing code on Bethel View.'}, 403)
             return
         if self.path in ('/api/mobile/song-save', '/api/mobile/song-delete', '/api/mobile/media-action'):
             if self.headers.get('Origin') not in (None, f"http://{self.headers.get('Host')}"):

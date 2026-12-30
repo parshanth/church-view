@@ -13,12 +13,12 @@
     dialog.showModal();
     try {
       const url = await window.pywebview?.api?.mobile_pair_url();
-      if (!url) throw Error('Phone connection is unavailable. Check that Wi-Fi is on, then restart Church View.');
+      if (!url) throw Error('Phone connection is unavailable. Check that Wi-Fi is on, then restart Bethel View.');
       const qr = qrcode(0, 'M');
       qr.addData(url);
       qr.make();
       code.innerHTML = qr.createSvgTag(10, 40);
-      help.textContent = 'If scanning fails, check the Windows Firewall prompt and allow Church View on private networks.';
+      help.textContent = 'If scanning fails, check the Windows Firewall prompt and allow Bethel View on private networks.';
     } catch (error) {
       help.textContent = error.message || 'Could not create the pairing code.';
     }

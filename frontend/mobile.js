@@ -54,7 +54,7 @@ function notice(message) { $('notice').textContent = message; clearTimeout(notic
 function node(tag, text, className) { const item = document.createElement(tag); if (text != null) item.textContent = text; if (className) item.className = className; return item; }
 function button(text, action, className) { const item = node('button', text, className); item.type = 'button'; item.onclick = async () => { try { await action(); } catch (error) { notice(error.message); } }; return item; }
 function request(path, data) { return fetch('/api/' + path, data === undefined ? {cache:'no-store'} : {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).then(async response => { const value = await response.json(); if (!response.ok) throw Error(value.error || 'Connection failed.'); return value; }); }
-async function call(path, data) { if (!online) throw Error('Connect to Church View to make changes.'); const result = await request(path, data); await refreshState(); return result; }
+async function call(path, data) { if (!online) throw Error('Connect to Bethel View to make changes.'); const result = await request(path, data); await refreshState(); return result; }
 function setConnection(value) { if(value && !online) flush().catch(error=>notice(error.message)); online = value; $('connection').textContent = value ? 'Connected to computer' : 'Offline browsing'; }
 
 for (const tab of document.querySelectorAll('nav button')) tab.onclick = () => {
@@ -161,7 +161,7 @@ function scheduleBibleDisplay() {
   const request = ++bibleRequest;
   bibleTimer = setTimeout(async () => {
     if (!online || request !== bibleRequest || JSON.stringify(reference) !== JSON.stringify(validBibleReference())) {
-      $('bible-status').textContent = 'Connect to Church View to display a verse.';
+      $('bible-status').textContent = 'Connect to Bethel View to display a verse.';
       return;
     }
     try {
@@ -353,7 +353,7 @@ async function openSong(id) {
   renderSongDetail(); $('song-detail').scrollIntoView({behavior:'smooth'});
 }
 async function projectSongStanza(song, stanzaNumber) {
-  if (!song || !online) throw Error('Connect to Church View to display a song.');
+  if (!song || !online) throw Error('Connect to Bethel View to display a song.');
   await call('songs/project', {id:song.id,stanza:stanzaNumber,slide:0});
   notice(song.title + ' is displayed.');
 }
@@ -363,7 +363,7 @@ function renderSongDetail() {
   const actions = node('div', null, 'actions');
   actions.append(button(song.favourite ? '★ Favourite' : '☆ Favourite', async () => { await call('songs/favourite',{id:song.id,favourite:!song.favourite}); await openSong(song.id); }));
   actions.append(button('Edit', () => openEditor(song)));
-  actions.append(button('Delete', async () => { if (!confirm('Delete this song from Church View?')) return; await writeChange('mobile/song-delete',{id:song.id,base_version:song._version}); currentSong = null; box.hidden = true; await loadSongs(true); }));
+  actions.append(button('Delete', async () => { if (!confirm('Delete this song from Bethel View?')) return; await writeChange('mobile/song-delete',{id:song.id,base_version:song._version}); currentSong = null; box.hidden = true; await loadSongs(true); }));
   actions.append(button('Previous stanza', () => call('songs/stanza-step',{step:-1})));
   actions.append(button('Next stanza', () => call('songs/stanza-step',{step:1})));
   actions.append(button('Clear', () => call('songs/clear',{})));
@@ -381,7 +381,7 @@ function openEditor(song = null) { editorSong = song?.id ? song : null; editorDr
 $('song-add').onclick = () => openEditor();
 $('song-cancel').onclick = () => { $('song-editor').close(); if (importQueue.length) openEditor(importQueue.shift()); };
 $('song-import-file').onchange = async event => {
-  if (!online) { notice('Connect to Church View to import songs.'); return; }
+  if (!online) { notice('Connect to Bethel View to import songs.'); return; }
   for (const file of event.target.files) {
     try {
       const response = await fetch('/api/songs/import/file',{method:'POST',headers:{'Content-Type':'application/octet-stream','X-Filename':encodeURIComponent(file.name)},body:file});
